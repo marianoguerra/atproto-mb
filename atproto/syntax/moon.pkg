@@ -1,0 +1,18 @@
+// The atproto identifier syntaxes, as opaque types with validating
+// constructors. Deliberately dependency-free -- not even moonbitlang/core
+// beyond the builtins -- because everything here is a pure function over a
+// string, and the whole library's portability rests on this package having no
+// reason to reach for a socket, a clock or a filesystem.
+//
+// Validation is procedural rather than regex-driven, which follows the
+// reference implementation: @atproto/syntax ships BOTH an `ensureValidX` that
+// walks the string and reports WHICH rule failed, and an `ensureValidXRegex`
+// that only answers yes or no. The messages here are the former's, verbatim,
+// because a caller who is told "Handle part too long (max 63 chars)" can fix
+// their input and one who is told "does not match" cannot.
+import {
+}
+
+import {
+  "moonbitlang/core/test",
+} for "test"

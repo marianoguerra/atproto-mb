@@ -1,0 +1,62 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> $GITHUB_PATH
+
+      - run: moon version --all && moon update
+
+      # `moon check` does not recurse into workspace members, so each module is
+      # checked in its own directory.
+      - name: check (library)
+        run: moon check --deny-warn
+        working-directory: atproto
+
+      - name: check (transport)
+        run: moon check --deny-warn --target native
+        working-directory: http
+
+      - name: check (ext)
+        run: moon check --deny-warn --target native
+        working-directory: ext
+
+      # The library is dependency-free precisely so that this passes. If it ever
+      # fails, something in atproto/ has grown an import it should not have.
+      - name: every backend
+        run: |
+          for t in wasm wasm-gc js native; do
+            moon check --target "$t"
+          done
+        working-directory: atproto
+
+      - name: generated types are current
+        run: ext/scripts/gen.sh --check
+
+      - name: interfaces are current
+        run: |
+          moon info --target all
+          git diff --exit-code
+
+      - name: formatted
+        run: |
+          moon fmt
+          git diff --exit-code
+
+      - name: test
+        run: moon test
+
+      - name: test (native)
+        run: moon test --target native

@@ -1,0 +1,19 @@
+// The generated types, exercised against real payloads.
+//
+// The generator compiling is not the same claim as the generated code being
+// right. These tests decode payloads of the shape a PDS actually returns and
+// assert the four properties the whole design rests on: formats become types,
+// unions dispatch on `$type`, unknown fields survive, and a record round-trips
+// byte for byte.
+//
+// In `ext` because the generated packages are large and the round-trip check
+// reads them all; the properties themselves are backend-independent.
+import {
+}
+
+import {
+  "marianoguerra/atproto/data",
+  "marianoguerra/atproto/lex/app_bsky",
+  "marianoguerra/atproto/lex/com_atproto",
+  "marianoguerra/atproto/syntax",
+} for "test"

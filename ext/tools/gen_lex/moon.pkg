@@ -1,0 +1,19 @@
+// The Lexicon code generator.
+//
+// Written in MoonBit rather than a shell or Python script for two reasons: CI
+// then needs no second toolchain, and the generator reads its input through
+// `@lexicon` -- the same parser the library ships -- so the schema types are
+// exercised by being used rather than only by their own tests.
+//
+// Unlike slack's `gen_methods`, this writes FILES rather than printing to
+// stdout: it emits 253 of them, and a shell redirect does not scale to that.
+// `ext/scripts/gen.sh` drives it and diffs the result.
+import {
+  "marianoguerra/atproto/lexicon",
+  "moonbitlang/core/env",
+  "moonbitlang/x/fs",
+}
+
+supported_targets = "+native"
+
+pkgtype(kind: "executable")

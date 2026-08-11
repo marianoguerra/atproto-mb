@@ -1,0 +1,14 @@
+// A scripted transport, published rather than hidden in a test tree.
+//
+// An app built on this library needs exactly this to test itself, and would
+// otherwise write it again, slightly worse -- which is the same reason
+// `@slack/testing` is published. It costs the library nothing: no dependency,
+// every backend.
+import {
+  "marianoguerra/atproto/xrpc",
+  "moonbitlang/core/encoding/utf8",
+}
+
+import {
+  "moonbitlang/core/test",
+} for "test"

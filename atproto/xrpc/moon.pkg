@@ -1,0 +1,20 @@
+// The XRPC wire protocol, and the transport seam.
+//
+// Everything here is pure: building a request, reading a response envelope,
+// deciding what a status means. None of it needs a socket, which is why
+// `Transport` is a trait declared HERE rather than next to an implementation --
+// the same arrangement `slack/api` uses, and for the same reason. It is what
+// lets the whole protocol layer be tested on every backend with no runtime.
+//
+// `utf8` is not optional. MoonBit strings are UTF-16, so percent-encoding and
+// Content-Length both have to go through the UTF-8 byte sequence, or a query
+// parameter carrying one accented character silently mis-encodes.
+import {
+  "marianoguerra/atproto/data",
+  "marianoguerra/atproto/syntax",
+  "moonbitlang/core/encoding/utf8",
+}
+
+import {
+  "moonbitlang/core/test",
+} for "test"

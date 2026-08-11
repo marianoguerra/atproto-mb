@@ -1,0 +1,24 @@
+// A thin facade over the packages that do the work.
+//
+// MoonBit re-exports types and traits but NOT enum constructors, so this is for
+// spelling `@atproto.Did` in a signature. To BUILD one you still import
+// `marianoguerra/atproto/syntax` and say `@syntax.Did::parse(...)` -- which is
+// the honest shape of it, and why the README's examples import the packages
+// directly.
+//
+// The README's runnable examples live in this package, which is why its
+// test-import block is wider than its source one.
+import {
+  "marianoguerra/atproto/data",
+  "marianoguerra/atproto/identity",
+  "marianoguerra/atproto/syntax",
+  "marianoguerra/atproto/xrpc",
+}
+
+import {
+  "marianoguerra/atproto/data",
+  "marianoguerra/atproto/identity",
+  "marianoguerra/atproto/syntax",
+  "marianoguerra/atproto/testing",
+  "marianoguerra/atproto/xrpc",
+} for "test"

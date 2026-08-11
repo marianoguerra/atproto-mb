@@ -1,0 +1,21 @@
+// The client: a session, and the 199 typed calls.
+//
+// The only package that composes the others. Everything below it is pure --
+// `@xrpc` builds a request, `@data` decodes a body, `@lex/*` says what the
+// bodies are -- and this is where a transport gets handed one and asked to
+// send it.
+//
+// The generated call surface lives here too, in `generated_*.mbt`, because a
+// call is a method on `Client` and MoonBit methods live with their type.
+import {
+  "marianoguerra/atproto/data",
+  "marianoguerra/atproto/identity",
+  "marianoguerra/atproto/lex/app_bsky",
+  "marianoguerra/atproto/lex/com_atproto",
+  "marianoguerra/atproto/syntax",
+  "marianoguerra/atproto/xrpc",
+}
+
+import {
+  "moonbitlang/core/test",
+} for "test"

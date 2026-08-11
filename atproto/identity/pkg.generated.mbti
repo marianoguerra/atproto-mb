@@ -1,0 +1,52 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "marianoguerra/atproto/identity"
+
+import {
+  "marianoguerra/atproto/data",
+  "marianoguerra/atproto/syntax",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const PDS_SERVICE_ID : String = "#atproto_pds"
+
+pub const PDS_SERVICE_TYPE : String = "AtprotoPersonalDataServer"
+
+pub const SIGNING_KEY_ID : String = "#atproto"
+
+// Errors
+
+// Types and methods
+pub(all) struct DidDocument {
+  id : @syntax.Did
+  also_known_as : Array[String]
+  verification_method : Array[VerificationMethod]
+  service : Array[Service]
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn DidDocument::from_lex(@data.LexValue, path? : String) -> Self raise @data.DecodeError
+pub fn DidDocument::handle(Self) -> @syntax.Handle?
+pub fn DidDocument::pds_endpoint(Self) -> String?
+pub fn DidDocument::service_endpoint(Self, String, type_? : String) -> String?
+pub fn DidDocument::signing_key(Self) -> VerificationMethod?
+pub fn DidDocument::to_lex(Self) -> @data.LexValue
+pub fn DidDocument::verify_handle(Self, @syntax.Handle) -> Bool
+
+pub(all) struct Service {
+  id : String
+  type_ : String
+  service_endpoint : String
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+
+pub(all) struct VerificationMethod {
+  id : String
+  type_ : String
+  controller : String
+  public_key_multibase : String?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+
+// Type aliases
+
+// Traits

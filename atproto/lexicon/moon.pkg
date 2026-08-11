@@ -1,0 +1,20 @@
+// The Lexicon schema language, as data types.
+//
+// This is the input to the code generator in `ext/tools/gen_lex`, which is why
+// it lives in the published library rather than beside the generator: parsing
+// through a package that ships means the schema types are exercised by being
+// used, and a caller who wants to read a Lexicon at runtime -- to validate a
+// record against a schema fetched from a server, say -- has the same types the
+// generator did.
+//
+// It models the language, not the data. A `LexString` is the DESCRIPTION of a
+// string field (its format, its length bounds); the string itself is a
+// `@data.LexValue`.
+import {
+  "marianoguerra/atproto/data",
+  "marianoguerra/atproto/syntax",
+}
+
+import {
+  "moonbitlang/core/test",
+} for "test"

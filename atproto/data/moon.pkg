@@ -1,0 +1,21 @@
+// The atproto data model: the value type every record and every response is
+// made of, and the codec that gets it out of JSON.
+//
+// `moonbitlang/core/json` is imported HERE and nowhere above. That is the point
+// of this package: `Json` appears in no public signature it exports, so no
+// caller of this library ever holds one. The boundary is `LexValue::parse` and
+// `LexValue::stringify`, and everything above deals in `LexValue`.
+//
+// `string` is imported for `parse_int64`, and it is not optional. JSON numbers arrive as `Double`, and the atproto
+// data model has no floats -- only integers, up to 53 bits. Reading them back
+// through the original text is the only way to get an `Int64` that has not been
+// through a `Double`.
+import {
+  "marianoguerra/atproto/syntax",
+  "moonbitlang/core/json",
+  "moonbitlang/core/string",
+}
+
+import {
+  "moonbitlang/core/test",
+} for "test"

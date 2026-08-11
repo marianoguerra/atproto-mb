@@ -1,0 +1,21 @@
+// Async tests for the transport seam.
+//
+// These live here rather than beside the code because `@xrpc.Transport::send`
+// is `async`, and an `async test` needs `moonbitlang/async` imported -- which
+// `marianoguerra/atproto` may not have, on pain of losing three backends.
+//
+// Named `sending` rather than `transport`, because a package's own name is in
+// scope as an alias and a package called `transport` would shadow
+// `@transport` from `marianoguerra/atproto-http`.
+import {
+}
+
+import {
+  "marianoguerra/atproto-http/transport",
+  "marianoguerra/atproto/testing",
+  "marianoguerra/atproto/syntax",
+  "marianoguerra/atproto/xrpc",
+  "moonbitlang/async",
+} for "test"
+
+supported_targets = "+native"

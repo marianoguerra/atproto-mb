@@ -1,0 +1,155 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "marianoguerra/atproto/lexicon"
+
+import {
+  "marianoguerra/atproto/data",
+  "marianoguerra/atproto/syntax",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn document_of_lex(@data.LexValue) -> LexiconDoc raise LexiconError
+
+pub fn parse_document(String) -> LexiconDoc raise LexiconError
+
+// Errors
+pub(all) suberror LexiconError {
+  LexiconError(path~ : String, reason~ : String)
+} derive(Eq, @debug.Debug)
+pub fn LexiconError::describe_error(Self) -> String
+pub fn LexiconError::path(Self) -> String
+pub fn LexiconError::reason(Self) -> String
+pub impl Show for LexiconError
+
+// Types and methods
+pub(all) struct LexArray {
+  description : String?
+  items : LexType
+  min_length : Int?
+  max_length : Int?
+} derive(Eq, @debug.Debug)
+
+pub(all) struct LexBlob {
+  description : String?
+  accept : Array[String]?
+  max_size : Int64?
+} derive(Eq, @debug.Debug)
+
+pub(all) struct LexBoolean {
+  description : String?
+  default_ : Bool?
+  const_ : Bool?
+} derive(Eq, @debug.Debug)
+
+pub(all) struct LexBytes {
+  description : String?
+  min_length : Int?
+  max_length : Int?
+} derive(Eq, @debug.Debug)
+
+pub(all) struct LexError {
+  name : String
+  description : String?
+} derive(Eq, @debug.Debug)
+
+pub(all) struct LexInteger {
+  description : String?
+  default_ : Int64?
+  minimum : Int64?
+  maximum : Int64?
+  enum_ : Array[Int64]?
+  const_ : Int64?
+} derive(Eq, @debug.Debug)
+
+pub(all) struct LexMethod {
+  description : String?
+  parameters : LexObject?
+  input : LexPayload?
+  output : LexPayload?
+  errors : Array[LexError]
+} derive(Eq, @debug.Debug)
+
+pub(all) struct LexObject {
+  description : String?
+  required : Array[String]
+  nullable : Array[String]
+  properties : Array[(String, LexType)]
+} derive(Eq, @debug.Debug)
+
+pub(all) struct LexPayload {
+  encoding : String
+  description : String?
+  schema : LexType?
+} derive(Eq, @debug.Debug)
+
+pub(all) struct LexString {
+  format : StringFormat?
+  description : String?
+  default_ : String?
+  min_length : Int?
+  max_length : Int?
+  min_graphemes : Int?
+  max_graphemes : Int?
+  enum_ : Array[String]?
+  const_ : String?
+  known_values : Array[String]?
+} derive(Eq, @debug.Debug)
+
+pub(all) enum LexType {
+  Boolean(LexBoolean)
+  Integer(LexInteger)
+  Str(LexString)
+  Unknown
+  Bytes(LexBytes)
+  CidLink
+  Object(LexObject)
+  Array_(LexArray)
+  Ref(String)
+  Union(refs~ : Array[String], closed~ : Bool)
+  Blob(LexBlob)
+  Token(description~ : String?)
+  Record(key~ : RecordKeyKind, record~ : LexObject, description~ : String?)
+  Query(LexMethod)
+  Procedure(LexMethod)
+  Subscription(description~ : String?, parameters~ : LexObject?, message~ : LexType?, errors~ : Array[LexError])
+  PermissionSet(@data.LexValue)
+} derive(Eq, @debug.Debug)
+pub fn LexType::is_top_level(Self) -> Bool
+pub fn LexType::kind(Self) -> String
+pub fn LexType::must_be_main(Self) -> Bool
+
+pub(all) struct LexiconDoc {
+  id : @syntax.Nsid
+  revision : Int64?
+  description : String?
+  defs : Array[(String, LexType)]
+} derive(Eq, @debug.Debug)
+pub fn LexiconDoc::def_named(Self, String) -> LexType?
+pub fn LexiconDoc::main(Self) -> LexType?
+
+pub(all) enum RecordKeyKind {
+  Any
+  Tid
+  Nsid
+  Literal(String)
+} derive(Eq, @debug.Debug)
+
+pub(all) enum StringFormat {
+  Datetime
+  Uri
+  AtUri
+  Did
+  Handle
+  AtIdentifier
+  Nsid
+  Cid
+  Language
+  Tid
+  RecordKey
+} derive(Eq, @debug.Debug)
+pub fn StringFormat::name(Self) -> String
+pub fn StringFormat::of_name(String) -> Self?
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,151 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "marianoguerra/atproto/data"
+
+import {
+  "marianoguerra/atproto/syntax",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn base64_decode(String) -> Bytes?
+
+pub fn base64_encode(Bytes) -> String
+
+pub fn[T] expect_array(LexValue, String, (LexValue, String) -> T raise DecodeError) -> Array[T] raise DecodeError
+
+pub fn expect_bool(LexValue, String) -> Bool raise DecodeError
+
+pub fn expect_bytes(LexValue, String) -> Bytes raise DecodeError
+
+pub fn[T] expect_format(LexValue, String, (String) -> T raise @syntax.SyntaxError) -> T raise DecodeError
+
+pub fn expect_int(LexValue, String) -> Int64 raise DecodeError
+
+pub fn expect_link(LexValue, String) -> @syntax.Cid raise DecodeError
+
+pub fn expect_string(LexValue, String) -> String raise DecodeError
+
+pub fn field_path(String, String) -> String
+
+pub fn fields_of(Map[String, LexValue]) -> Map[String, LexValue]
+
+pub fn index_path(String, Int) -> String
+
+pub fn merge_extra(Map[String, LexValue], Map[String, LexValue]) -> LexValue
+
+pub fn object_fields(LexValue, path? : String) -> Map[String, LexValue] raise DecodeError
+
+pub fn[T] put_array(Map[String, LexValue], String, Array[T]?, (T) -> LexValue) -> Unit
+
+pub fn put_bool(Map[String, LexValue], String, Bool?) -> Unit
+
+pub fn put_int(Map[String, LexValue], String, Int64?) -> Unit
+
+pub fn put_lex(Map[String, LexValue], String, LexValue?) -> Unit
+
+pub fn[T] put_nullable(Map[String, LexValue], String, Nullable[T], (T) -> LexValue) -> Unit
+
+pub fn[T] put_object(Map[String, LexValue], String, T?, (T) -> LexValue) -> Unit
+
+pub fn put_string(Map[String, LexValue], String, String?) -> Unit
+
+pub fn put_string_array(Map[String, LexValue], String, Array[String]?) -> Unit
+
+pub fn[T] require_array(Map[String, LexValue], String, path? : String, (LexValue, String) -> T raise DecodeError) -> Array[T] raise DecodeError
+
+pub fn require_bool(Map[String, LexValue], String, path? : String) -> Bool raise DecodeError
+
+pub fn require_bytes(Map[String, LexValue], String, path? : String) -> Bytes raise DecodeError
+
+pub fn[T] require_format(Map[String, LexValue], String, path? : String, (String) -> T raise @syntax.SyntaxError) -> T raise DecodeError
+
+pub fn require_int(Map[String, LexValue], String, path? : String) -> Int64 raise DecodeError
+
+pub fn require_lex(Map[String, LexValue], String, path? : String) -> LexValue raise DecodeError
+
+pub fn require_link(Map[String, LexValue], String, path? : String) -> @syntax.Cid raise DecodeError
+
+pub fn[T] require_object(Map[String, LexValue], String, path? : String, (LexValue, String) -> T raise DecodeError) -> T raise DecodeError
+
+pub fn require_string(Map[String, LexValue], String, path? : String) -> String raise DecodeError
+
+pub fn tagged(LexValue, String) -> LexValue
+
+pub fn[T] take_array(Map[String, LexValue], String, path? : String, (LexValue, String) -> T raise DecodeError) -> Array[T]? raise DecodeError
+
+pub fn take_bool(Map[String, LexValue], String) -> Bool?
+
+pub fn take_bytes(Map[String, LexValue], String) -> Bytes?
+
+pub fn[T] take_format(Map[String, LexValue], String, path? : String, (String) -> T raise @syntax.SyntaxError) -> T? raise DecodeError
+
+pub fn take_int(Map[String, LexValue], String) -> Int64?
+
+pub fn take_lex(Map[String, LexValue], String) -> LexValue?
+
+pub fn take_link(Map[String, LexValue], String) -> @syntax.Cid?
+
+pub fn[T] take_nullable(Map[String, LexValue], String, path? : String, (LexValue, String) -> T raise DecodeError) -> Nullable[T] raise DecodeError
+
+pub fn[T] take_object(Map[String, LexValue], String, path? : String, (LexValue, String) -> T raise DecodeError) -> T? raise DecodeError
+
+pub fn take_string(Map[String, LexValue], String) -> String?
+
+pub fn take_string_array(Map[String, LexValue], String, path? : String) -> Array[String]? raise DecodeError
+
+// Errors
+pub(all) suberror DecodeError {
+  DecodeError(path~ : String, reason~ : String)
+} derive(Eq, @debug.Debug)
+pub fn DecodeError::describe_error(Self) -> String
+pub fn DecodeError::path(Self) -> String
+pub fn DecodeError::reason(Self) -> String
+pub impl Show for DecodeError
+
+// Types and methods
+pub(all) enum BlobRef {
+  Typed(cid~ : @syntax.Cid, mime_type~ : String, size~ : Int64)
+  Legacy(cid~ : @syntax.Cid, mime_type~ : String)
+} derive(Eq, @debug.Debug)
+pub fn BlobRef::cid(Self) -> @syntax.Cid
+pub fn BlobRef::from_lex(LexValue, path? : String) -> Self raise DecodeError
+pub fn BlobRef::is_legacy(Self) -> Bool
+pub fn BlobRef::mime_type(Self) -> String
+pub fn BlobRef::size(Self) -> Int64?
+pub fn BlobRef::to_lex(Self) -> LexValue
+
+pub(all) enum LexValue {
+  Null
+  Bool(Bool)
+  Int(Int64)
+  Str(String)
+  Bytes(Bytes)
+  Link(@syntax.Cid)
+  Arr(Array[LexValue])
+  Obj(Map[String, LexValue])
+} derive(Eq, @debug.Debug)
+pub fn LexValue::as_array(Self) -> Array[Self]?
+pub fn LexValue::as_bool(Self) -> Bool?
+pub fn LexValue::as_bytes(Self) -> Bytes?
+pub fn LexValue::as_int(Self) -> Int64?
+pub fn LexValue::as_link(Self) -> @syntax.Cid?
+pub fn LexValue::as_object(Self) -> Map[String, Self]?
+pub fn LexValue::as_string(Self) -> String?
+pub fn LexValue::get(Self, String) -> Self?
+pub fn LexValue::kind(Self) -> String
+pub fn LexValue::parse(String) -> Self raise DecodeError
+pub fn LexValue::stringify(Self) -> String
+pub fn LexValue::type_tag(Self) -> String?
+
+pub(all) enum Nullable[T] {
+  Absent
+  Null
+  Value(T)
+} derive(Eq, @debug.Debug)
+pub fn[T] Nullable::is_absent(Self[T]) -> Bool
+pub fn[T] Nullable::is_null(Self[T]) -> Bool
+pub fn[T] Nullable::value(Self[T]) -> T?
+
+// Type aliases
+
+// Traits

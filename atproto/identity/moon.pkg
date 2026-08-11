@@ -1,0 +1,19 @@
+// DID documents, as data. No resolution.
+//
+// Resolving a DID means fetching from plc.directory or a `did:web` host, and
+// resolving a handle means a DNS TXT lookup or an HTTPS request -- all of which
+// need a socket, which this module does not have. What lives here is the
+// document type and the accessors that read it, so `@client` can resolve over
+// its transport and hand the result back as something typed.
+//
+// The split is not arbitrary: `getSession` and `createSession` return a
+// `didDoc` inline, so a client that never resolves anything still needs to read
+// one in order to find the account's PDS.
+import {
+  "marianoguerra/atproto/data",
+  "marianoguerra/atproto/syntax",
+}
+
+import {
+  "moonbitlang/core/test",
+} for "test"

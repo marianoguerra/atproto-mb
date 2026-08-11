@@ -1,0 +1,40 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "marianoguerra/atproto/testing"
+
+import {
+  "marianoguerra/atproto/xrpc",
+}
+
+// Values
+pub fn error_response(Int, String, message? : String) -> @xrpc.HttpResponse
+
+pub fn json_response(String, status? : Int, headers? : Array[(String, String)]) -> @xrpc.HttpResponse
+
+pub fn rate_limited(Int) -> @xrpc.HttpResponse
+
+pub fn response(Int, String, headers? : Array[(String, String)]) -> @xrpc.HttpResponse
+
+// Errors
+
+// Types and methods
+pub struct FakeTransport {
+  responses : Array[@xrpc.HttpResponse]
+  sent : Array[@xrpc.HttpRequest]
+  mut index : Int
+  description : String
+}
+pub fn FakeTransport::body_of(Self, Int) -> String
+pub fn FakeTransport::empty() -> Self
+pub fn FakeTransport::header_of(Self, Int, String) -> String?
+pub fn FakeTransport::last_request(Self) -> @xrpc.HttpRequest?
+pub fn FakeTransport::new(Array[@xrpc.HttpResponse], description? : String) -> Self
+pub fn FakeTransport::nsid_of(Self, Int) -> String
+pub fn FakeTransport::ok(Array[String]) -> Self
+pub fn FakeTransport::query_of(Self, Int) -> String
+pub fn FakeTransport::request(Self, Int) -> @xrpc.HttpRequest
+pub fn FakeTransport::sent_count(Self) -> Int
+pub impl @xrpc.Transport for FakeTransport
+
+// Type aliases
+
+// Traits

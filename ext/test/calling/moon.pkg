@@ -1,0 +1,23 @@
+// The client, driven through a scripted transport.
+//
+// Named `calling` rather than `client`, because a package's own name is in
+// scope as an alias and a package called `client` would shadow `@client`.
+//
+// Here rather than beside the code because `Client::call` is `async`, and an
+// `async test` needs `moonbitlang/async` imported -- which the library may not
+// have.
+import {
+}
+
+import {
+  "marianoguerra/atproto/client",
+  "marianoguerra/atproto/data",
+  "marianoguerra/atproto/lex/app_bsky",
+  "marianoguerra/atproto/lex/com_atproto",
+  "marianoguerra/atproto/syntax",
+  "marianoguerra/atproto/testing",
+  "marianoguerra/atproto/xrpc",
+  "moonbitlang/async",
+} for "test"
+
+supported_targets = "+native"

@@ -1,0 +1,82 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "marianoguerra/atproto"
+
+import {
+  "marianoguerra/atproto/data",
+  "marianoguerra/atproto/identity",
+  "marianoguerra/atproto/syntax",
+  "marianoguerra/atproto/xrpc",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub using @syntax {type AtIdentifier}
+
+pub using @syntax {type AtUri}
+
+pub using @syntax {type AtUriPath}
+
+pub using @data {type BlobRef}
+
+pub using @xrpc {type Body}
+
+pub using @syntax {type Cid}
+
+pub using @syntax {type CidCodec}
+
+pub using @xrpc {type Credential}
+
+pub using @syntax {type Datetime}
+
+pub using @syntax {type DatetimeParts}
+
+pub using @data {type DecodeError}
+
+pub using @syntax {type Did}
+
+pub using @identity {type DidDocument}
+
+pub using @syntax {type Handle}
+
+pub using @xrpc {type HttpRequest}
+
+pub using @xrpc {type HttpResponse}
+
+pub using @syntax {type Language}
+
+pub using @data {type LexValue}
+
+pub using @xrpc {type Method}
+
+pub using @syntax {type Nsid}
+
+pub using @xrpc {type ParamValue}
+
+pub using @xrpc {type Params}
+
+pub using @syntax {type RecordKey}
+
+pub using @identity {type Service}
+
+pub using @syntax {type SyntaxError}
+
+pub using @syntax {type SyntaxKind}
+
+pub using @syntax {type Ticker}
+
+pub using @syntax {type Tid}
+
+pub using @syntax {type Uri}
+
+pub using @identity {type VerificationMethod}
+
+pub using @xrpc {type XrpcError}
+
+pub using @xrpc {trait Transport}
+
+// Traits

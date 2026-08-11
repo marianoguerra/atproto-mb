@@ -1,0 +1,13 @@
+// Parsing every vendored Lexicon.
+//
+// Reads the filesystem, so it lives here rather than beside `@lexicon` -- and
+// that is the whole reason `ext` exists. Two hand-picked documents in the
+// library's own tests prove the parser handles the shapes I thought of; these
+// 253 prove it handles the ones upstream actually wrote.
+import {
+}
+
+import {
+  "marianoguerra/atproto/lexicon",
+  "moonbitlang/x/fs",
+} for "test"

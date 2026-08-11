@@ -1,0 +1,50 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "marianoguerra/atproto-ext/tools/gen_lex"
+
+import {
+  "marianoguerra/atproto/lexicon",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn file_name(String) -> String
+
+pub fn is_reserved(String) -> Bool
+
+pub fn method_name(String) -> String
+
+pub fn namespace_of(String) -> Namespace?
+
+pub let namespaces : Array[Namespace]
+
+pub fn pascal_case(String) -> String
+
+pub fn snake_case(String) -> String
+
+pub fn type_name(String, String) -> String
+
+pub fn variant_ident(String) -> String
+
+// Errors
+pub(all) suberror GenError {
+  GenError(String)
+} derive(Eq, @debug.Debug)
+pub impl Show for GenError
+
+// Types and methods
+pub(all) struct Namespace {
+  prefix : String
+  package_name : String
+} derive(Eq, @debug.Debug)
+
+pub struct Registry {
+  docs : Map[String, @lexicon.LexiconDoc]
+  unions : Map[String, Map[String, String]]
+  claimed : Map[String, Map[String, String]]
+  mut pending : Array[String]
+}
+pub fn Registry::new() -> Self
+
+// Type aliases
+
+// Traits

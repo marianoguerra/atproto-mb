@@ -1,0 +1,25 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "marianoguerra/atproto-http/transport"
+
+import {
+  "marianoguerra/atproto/xrpc",
+  "moonbitlang/async/http",
+  "moonbitlang/async/tls",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct HttpTransport {
+  description : String
+  trust : @tls.TrustedRoot?
+  proxy : @http.Client?
+}
+pub fn HttpTransport::new(description? : String, trust? : @tls.TrustedRoot, proxy? : @http.Client) -> Self
+pub impl @xrpc.Transport for HttpTransport
+
+// Type aliases
+
+// Traits

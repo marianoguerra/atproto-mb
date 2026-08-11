@@ -1,0 +1,314 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "marianoguerra/atproto/client"
+
+import {
+  "marianoguerra/atproto/data",
+  "marianoguerra/atproto/identity",
+  "marianoguerra/atproto/lex/app_bsky",
+  "marianoguerra/atproto/lex/com_atproto",
+  "marianoguerra/atproto/syntax",
+  "marianoguerra/atproto/xrpc",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn[T] decode_output(@data.LexValue, (@data.LexValue, String) -> T raise @data.DecodeError) -> T raise @xrpc.XrpcError
+
+// Errors
+
+// Types and methods
+pub(all) enum AccountStatus {
+  Takendown
+  Suspended
+  Deactivated
+  Other(String)
+} derive(Eq, @debug.Debug)
+pub fn AccountStatus::of_string(String) -> Self
+pub fn AccountStatus::to_string(Self) -> String
+
+pub(all) enum AuthMode {
+  Anonymous
+  Bearer(String)
+  Password(Session)
+} derive(Eq, @debug.Debug)
+
+pub struct Client {
+  transport : &@xrpc.Transport
+  service : String
+  mut auth : AuthMode
+  on_session : ((Session) -> Unit)?
+  extra_headers : Map[String, String]
+  mut refreshing : Bool
+}
+pub async fn Client::actor_get_preferences(Self) -> @app_bsky.ActorGetPreferencesOutput raise @xrpc.XrpcError
+pub async fn Client::actor_get_profile(Self, actor~ : @syntax.AtIdentifier) -> Bytes raise @xrpc.XrpcError
+pub async fn Client::actor_get_profiles(Self, actors~ : Array[@syntax.AtIdentifier]) -> @app_bsky.ActorGetProfilesOutput raise @xrpc.XrpcError
+pub async fn Client::actor_get_suggestions(Self, limit? : Int64, cursor? : String) -> @app_bsky.ActorGetSuggestionsOutput raise @xrpc.XrpcError
+pub async fn Client::actor_get_suggestions_all(Self, limit? : Int64, max_pages? : Int) -> Array[@app_bsky.ActorProfileView] raise @xrpc.XrpcError
+pub async fn Client::actor_put_preferences(Self, input~ : @app_bsky.ActorPutPreferencesInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::actor_search_actors(Self, term? : String, q? : String, limit? : Int64, cursor? : String) -> @app_bsky.ActorSearchActorsOutput raise @xrpc.XrpcError
+pub async fn Client::actor_search_actors_all(Self, term? : String, q? : String, limit? : Int64, max_pages? : Int) -> Array[@app_bsky.ActorProfileView] raise @xrpc.XrpcError
+pub async fn Client::actor_search_actors_typeahead(Self, term? : String, q? : String, limit? : Int64) -> @app_bsky.ActorSearchActorsTypeaheadOutput raise @xrpc.XrpcError
+pub async fn Client::admin_delete_account(Self, input~ : @com_atproto.AdminDeleteAccountInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::admin_disable_account_invites(Self, input~ : @com_atproto.AdminDisableAccountInvitesInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::admin_disable_invite_codes(Self, input~ : @com_atproto.AdminDisableInviteCodesInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::admin_enable_account_invites(Self, input~ : @com_atproto.AdminEnableAccountInvitesInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::admin_get_account_info(Self, did~ : @syntax.Did) -> Bytes raise @xrpc.XrpcError
+pub async fn Client::admin_get_account_infos(Self, dids~ : Array[@syntax.Did]) -> @com_atproto.AdminGetAccountInfosOutput raise @xrpc.XrpcError
+pub async fn Client::admin_get_invite_codes(Self, sort? : @com_atproto.AdminGetInviteCodesParamsSort, limit? : Int64, cursor? : String) -> @com_atproto.AdminGetInviteCodesOutput raise @xrpc.XrpcError
+pub async fn Client::admin_get_invite_codes_all(Self, sort? : @com_atproto.AdminGetInviteCodesParamsSort, limit? : Int64, max_pages? : Int) -> Array[@com_atproto.ServerInviteCode] raise @xrpc.XrpcError
+pub async fn Client::admin_get_subject_status(Self, did? : @syntax.Did, uri? : @syntax.AtUri, blob? : @syntax.Cid) -> @com_atproto.AdminGetSubjectStatusOutput raise @xrpc.XrpcError
+pub async fn Client::admin_search_accounts(Self, email? : String, cursor? : String, limit? : Int64) -> @com_atproto.AdminSearchAccountsOutput raise @xrpc.XrpcError
+pub async fn Client::admin_search_accounts_all(Self, email? : String, limit? : Int64, max_pages? : Int) -> Array[@com_atproto.AdminAccountView] raise @xrpc.XrpcError
+pub async fn Client::admin_send_email(Self, input~ : @com_atproto.AdminSendEmailInput) -> @com_atproto.AdminSendEmailOutput raise @xrpc.XrpcError
+pub async fn Client::admin_update_account_email(Self, input~ : @com_atproto.AdminUpdateAccountEmailInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::admin_update_account_handle(Self, input~ : @com_atproto.AdminUpdateAccountHandleInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::admin_update_account_password(Self, input~ : @com_atproto.AdminUpdateAccountPasswordInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::admin_update_account_signing_key(Self, input~ : @com_atproto.AdminUpdateAccountSigningKeyInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::admin_update_subject_status(Self, input~ : @com_atproto.AdminUpdateSubjectStatusInput) -> @com_atproto.AdminUpdateSubjectStatusOutput raise @xrpc.XrpcError
+pub async fn Client::ageassurance_begin(Self, input~ : @app_bsky.AgeassuranceBeginInput) -> Bytes raise @xrpc.XrpcError
+pub async fn Client::ageassurance_get_config(Self) -> Bytes raise @xrpc.XrpcError
+pub async fn Client::ageassurance_get_state(Self, country_code~ : String, region_code? : String) -> @app_bsky.AgeassuranceGetStateOutput raise @xrpc.XrpcError
+pub async fn Client::bookmark_create_bookmark(Self, input~ : @app_bsky.BookmarkCreateBookmarkInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::bookmark_delete_bookmark(Self, input~ : @app_bsky.BookmarkDeleteBookmarkInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::bookmark_get_bookmarks(Self, limit? : Int64, cursor? : String) -> @app_bsky.BookmarkGetBookmarksOutput raise @xrpc.XrpcError
+pub async fn Client::bookmark_get_bookmarks_all(Self, limit? : Int64, max_pages? : Int) -> Array[@app_bsky.BookmarkBookmarkView] raise @xrpc.XrpcError
+pub async fn Client::call(Self, @syntax.Nsid, @xrpc.Method, params? : @xrpc.Params, body? : @xrpc.Body) -> @data.LexValue raise @xrpc.XrpcError
+pub async fn Client::call_bytes(Self, @syntax.Nsid, @xrpc.Method, params? : @xrpc.Params, body? : @xrpc.Body, accept? : String) -> Bytes raise @xrpc.XrpcError
+pub async fn Client::contact_dismiss_match(Self, input~ : @app_bsky.ContactDismissMatchInput) -> @app_bsky.ContactDismissMatchOutput raise @xrpc.XrpcError
+pub async fn Client::contact_get_matches(Self, limit? : Int64, cursor? : String) -> @app_bsky.ContactGetMatchesOutput raise @xrpc.XrpcError
+pub async fn Client::contact_get_matches_all(Self, limit? : Int64, max_pages? : Int) -> Array[@app_bsky.ActorProfileView] raise @xrpc.XrpcError
+pub async fn Client::contact_get_sync_status(Self) -> @app_bsky.ContactGetSyncStatusOutput raise @xrpc.XrpcError
+pub async fn Client::contact_import_contacts(Self, input~ : @app_bsky.ContactImportContactsInput) -> @app_bsky.ContactImportContactsOutput raise @xrpc.XrpcError
+pub async fn Client::contact_remove_data(Self, input~ : @app_bsky.ContactRemoveDataInput) -> @app_bsky.ContactRemoveDataOutput raise @xrpc.XrpcError
+pub async fn Client::contact_send_notification(Self, input~ : @app_bsky.ContactSendNotificationInput) -> @app_bsky.ContactSendNotificationOutput raise @xrpc.XrpcError
+pub async fn Client::contact_start_phone_verification(Self, input~ : @app_bsky.ContactStartPhoneVerificationInput) -> @app_bsky.ContactStartPhoneVerificationOutput raise @xrpc.XrpcError
+pub async fn Client::contact_verify_phone(Self, input~ : @app_bsky.ContactVerifyPhoneInput) -> @app_bsky.ContactVerifyPhoneOutput raise @xrpc.XrpcError
+pub fn Client::did(Self) -> @syntax.Did?
+pub async fn Client::draft_create_draft(Self, input~ : @app_bsky.DraftCreateDraftInput) -> @app_bsky.DraftCreateDraftOutput raise @xrpc.XrpcError
+pub async fn Client::draft_delete_draft(Self, input~ : @app_bsky.DraftDeleteDraftInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::draft_get_drafts(Self, limit? : Int64, cursor? : String) -> @app_bsky.DraftGetDraftsOutput raise @xrpc.XrpcError
+pub async fn Client::draft_get_drafts_all(Self, limit? : Int64, max_pages? : Int) -> Array[@app_bsky.DraftDraftView] raise @xrpc.XrpcError
+pub async fn Client::draft_update_draft(Self, input~ : @app_bsky.DraftUpdateDraftInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::embed_get_embed_external_view(Self, url~ : @syntax.Uri, uris~ : Array[@syntax.AtUri]) -> @app_bsky.EmbedGetEmbedExternalViewOutput raise @xrpc.XrpcError
+pub fn Client::endpoint(Self) -> String
+pub async fn Client::feed_describe_feed_generator(Self) -> @app_bsky.FeedDescribeFeedGeneratorOutput raise @xrpc.XrpcError
+pub async fn Client::feed_get_actor_feeds(Self, actor~ : @syntax.AtIdentifier, limit? : Int64, cursor? : String) -> @app_bsky.FeedGetActorFeedsOutput raise @xrpc.XrpcError
+pub async fn Client::feed_get_actor_feeds_all(Self, actor~ : @syntax.AtIdentifier, limit? : Int64, max_pages? : Int) -> Array[@app_bsky.FeedGeneratorView] raise @xrpc.XrpcError
+pub async fn Client::feed_get_actor_likes(Self, actor~ : @syntax.AtIdentifier, limit? : Int64, cursor? : String) -> @app_bsky.FeedGetActorLikesOutput raise @xrpc.XrpcError
+pub async fn Client::feed_get_actor_likes_all(Self, actor~ : @syntax.AtIdentifier, limit? : Int64, max_pages? : Int) -> Array[@app_bsky.FeedFeedViewPost] raise @xrpc.XrpcError
+pub async fn Client::feed_get_author_feed(Self, actor~ : @syntax.AtIdentifier, limit? : Int64, cursor? : String, filter? : @app_bsky.FeedGetAuthorFeedParamsFilter, include_pins? : Bool) -> @app_bsky.FeedGetAuthorFeedOutput raise @xrpc.XrpcError
+pub async fn Client::feed_get_author_feed_all(Self, actor~ : @syntax.AtIdentifier, limit? : Int64, filter? : @app_bsky.FeedGetAuthorFeedParamsFilter, include_pins? : Bool, max_pages? : Int) -> Array[@app_bsky.FeedFeedViewPost] raise @xrpc.XrpcError
+pub async fn Client::feed_get_feed(Self, feed~ : @syntax.AtUri, limit? : Int64, cursor? : String) -> @app_bsky.FeedGetFeedOutput raise @xrpc.XrpcError
+pub async fn Client::feed_get_feed_all(Self, feed~ : @syntax.AtUri, limit? : Int64, max_pages? : Int) -> Array[@app_bsky.FeedFeedViewPost] raise @xrpc.XrpcError
+pub async fn Client::feed_get_feed_generator(Self, feed~ : @syntax.AtUri) -> @app_bsky.FeedGetFeedGeneratorOutput raise @xrpc.XrpcError
+pub async fn Client::feed_get_feed_generators(Self, feeds~ : Array[@syntax.AtUri]) -> @app_bsky.FeedGetFeedGeneratorsOutput raise @xrpc.XrpcError
+pub async fn Client::feed_get_feed_skeleton(Self, feed~ : @syntax.AtUri, limit? : Int64, cursor? : String) -> @app_bsky.FeedGetFeedSkeletonOutput raise @xrpc.XrpcError
+pub async fn Client::feed_get_feed_skeleton_all(Self, feed~ : @syntax.AtUri, limit? : Int64, max_pages? : Int) -> Array[@app_bsky.FeedSkeletonFeedPost] raise @xrpc.XrpcError
+pub async fn Client::feed_get_likes(Self, uri~ : @syntax.AtUri, cid? : @syntax.Cid, limit? : Int64, cursor? : String) -> @app_bsky.FeedGetLikesOutput raise @xrpc.XrpcError
+pub async fn Client::feed_get_likes_all(Self, uri~ : @syntax.AtUri, cid? : @syntax.Cid, limit? : Int64, max_pages? : Int) -> Array[@app_bsky.FeedGetLikesLike] raise @xrpc.XrpcError
+pub async fn Client::feed_get_list_feed(Self, list~ : @syntax.AtUri, limit? : Int64, cursor? : String) -> @app_bsky.FeedGetListFeedOutput raise @xrpc.XrpcError
+pub async fn Client::feed_get_list_feed_all(Self, list~ : @syntax.AtUri, limit? : Int64, max_pages? : Int) -> Array[@app_bsky.FeedFeedViewPost] raise @xrpc.XrpcError
+pub async fn Client::feed_get_post_thread(Self, uri~ : @syntax.AtUri, depth? : Int64, parent_height? : Int64) -> @app_bsky.FeedGetPostThreadOutput raise @xrpc.XrpcError
+pub async fn Client::feed_get_posts(Self, uris~ : Array[@syntax.AtUri]) -> @app_bsky.FeedGetPostsOutput raise @xrpc.XrpcError
+pub async fn Client::feed_get_quotes(Self, uri~ : @syntax.AtUri, cid? : @syntax.Cid, limit? : Int64, cursor? : String) -> @app_bsky.FeedGetQuotesOutput raise @xrpc.XrpcError
+pub async fn Client::feed_get_quotes_all(Self, uri~ : @syntax.AtUri, cid? : @syntax.Cid, limit? : Int64, max_pages? : Int) -> Array[@app_bsky.FeedPostView] raise @xrpc.XrpcError
+pub async fn Client::feed_get_reposted_by(Self, uri~ : @syntax.AtUri, cid? : @syntax.Cid, limit? : Int64, cursor? : String) -> @app_bsky.FeedGetRepostedByOutput raise @xrpc.XrpcError
+pub async fn Client::feed_get_reposted_by_all(Self, uri~ : @syntax.AtUri, cid? : @syntax.Cid, limit? : Int64, max_pages? : Int) -> Array[@app_bsky.ActorProfileView] raise @xrpc.XrpcError
+pub async fn Client::feed_get_suggested_feeds(Self, limit? : Int64, cursor? : String) -> @app_bsky.FeedGetSuggestedFeedsOutput raise @xrpc.XrpcError
+pub async fn Client::feed_get_suggested_feeds_all(Self, limit? : Int64, max_pages? : Int) -> Array[@app_bsky.FeedGeneratorView] raise @xrpc.XrpcError
+pub async fn Client::feed_get_timeline(Self, algorithm? : String, limit? : Int64, cursor? : String) -> @app_bsky.FeedGetTimelineOutput raise @xrpc.XrpcError
+pub async fn Client::feed_get_timeline_all(Self, algorithm? : String, limit? : Int64, max_pages? : Int) -> Array[@app_bsky.FeedFeedViewPost] raise @xrpc.XrpcError
+pub async fn Client::feed_search_posts(Self, q~ : String, sort? : @app_bsky.FeedSearchPostsParamsSort, since? : String, until? : String, mentions? : @syntax.AtIdentifier, author? : @syntax.AtIdentifier, lang? : @syntax.Language, domain? : String, url? : @syntax.Uri, tag? : Array[String], limit? : Int64, cursor? : String) -> @app_bsky.FeedSearchPostsOutput raise @xrpc.XrpcError
+pub async fn Client::feed_search_posts_all(Self, q~ : String, sort? : @app_bsky.FeedSearchPostsParamsSort, since? : String, until? : String, mentions? : @syntax.AtIdentifier, author? : @syntax.AtIdentifier, lang? : @syntax.Language, domain? : String, url? : @syntax.Uri, tag? : Array[String], limit? : Int64, max_pages? : Int) -> Array[@app_bsky.FeedPostView] raise @xrpc.XrpcError
+pub async fn Client::feed_search_posts_v2(Self, cursor? : String, limit? : Int64, query? : String, sort? : @app_bsky.FeedSearchPostsV2ParamsSort, authors? : Array[@syntax.AtIdentifier], mentions? : Array[@syntax.AtIdentifier], domains? : Array[String], urls? : Array[@syntax.Uri], embedded_at_uris? : Array[@syntax.AtUri], hashtags? : Array[String], exclude_authors? : Array[@syntax.AtIdentifier], exclude_mentions? : Array[@syntax.AtIdentifier], exclude_domains? : Array[String], exclude_urls? : Array[@syntax.Uri], exclude_embedded_at_uris? : Array[@syntax.AtUri], exclude_hashtags? : Array[String], since? : String, until? : String, all_time? : Bool, languages? : Array[@syntax.Language], exclude_languages? : Array[@syntax.Language], has_media? : Bool, has_video? : Bool, reply_parent_uri? : @syntax.AtUri, thread_root_uri? : @syntax.AtUri, exclude_replies? : Bool, replies_only? : Bool, following? : Bool, query_language? : @app_bsky.FeedSearchPostsV2ParamsQueryLanguage) -> @app_bsky.FeedSearchPostsV2Output raise @xrpc.XrpcError
+pub async fn Client::feed_send_interactions(Self, input~ : @app_bsky.FeedSendInteractionsInput) -> @app_bsky.FeedSendInteractionsOutput raise @xrpc.XrpcError
+pub async fn Client::graph_get_actor_starter_packs(Self, actor~ : @syntax.AtIdentifier, limit? : Int64, cursor? : String) -> @app_bsky.GraphGetActorStarterPacksOutput raise @xrpc.XrpcError
+pub async fn Client::graph_get_actor_starter_packs_all(Self, actor~ : @syntax.AtIdentifier, limit? : Int64, max_pages? : Int) -> Array[@app_bsky.GraphStarterPackViewBasic] raise @xrpc.XrpcError
+pub async fn Client::graph_get_blocks(Self, limit? : Int64, cursor? : String) -> @app_bsky.GraphGetBlocksOutput raise @xrpc.XrpcError
+pub async fn Client::graph_get_blocks_all(Self, limit? : Int64, max_pages? : Int) -> Array[@app_bsky.ActorProfileView] raise @xrpc.XrpcError
+pub async fn Client::graph_get_followers(Self, actor~ : @syntax.AtIdentifier, limit? : Int64, cursor? : String, sort? : @app_bsky.GraphGetFollowersParamsSort) -> @app_bsky.GraphGetFollowersOutput raise @xrpc.XrpcError
+pub async fn Client::graph_get_followers_all(Self, actor~ : @syntax.AtIdentifier, limit? : Int64, sort? : @app_bsky.GraphGetFollowersParamsSort, max_pages? : Int) -> Array[@app_bsky.ActorProfileView] raise @xrpc.XrpcError
+pub async fn Client::graph_get_follows(Self, actor~ : @syntax.AtIdentifier, limit? : Int64, cursor? : String, sort? : @app_bsky.GraphGetFollowsParamsSort) -> @app_bsky.GraphGetFollowsOutput raise @xrpc.XrpcError
+pub async fn Client::graph_get_follows_all(Self, actor~ : @syntax.AtIdentifier, limit? : Int64, sort? : @app_bsky.GraphGetFollowsParamsSort, max_pages? : Int) -> Array[@app_bsky.ActorProfileView] raise @xrpc.XrpcError
+pub async fn Client::graph_get_known_followers(Self, actor~ : @syntax.AtIdentifier, limit? : Int64, cursor? : String) -> @app_bsky.GraphGetKnownFollowersOutput raise @xrpc.XrpcError
+pub async fn Client::graph_get_known_followers_all(Self, actor~ : @syntax.AtIdentifier, limit? : Int64, max_pages? : Int) -> Array[@app_bsky.ActorProfileView] raise @xrpc.XrpcError
+pub async fn Client::graph_get_list(Self, list~ : @syntax.AtUri, limit? : Int64, cursor? : String) -> @app_bsky.GraphGetListOutput raise @xrpc.XrpcError
+pub async fn Client::graph_get_list_all(Self, list~ : @syntax.AtUri, limit? : Int64, max_pages? : Int) -> Array[@app_bsky.GraphListItemView] raise @xrpc.XrpcError
+pub async fn Client::graph_get_list_blocks(Self, limit? : Int64, cursor? : String) -> @app_bsky.GraphGetListBlocksOutput raise @xrpc.XrpcError
+pub async fn Client::graph_get_list_blocks_all(Self, limit? : Int64, max_pages? : Int) -> Array[@app_bsky.GraphListView] raise @xrpc.XrpcError
+pub async fn Client::graph_get_list_mutes(Self, limit? : Int64, cursor? : String) -> @app_bsky.GraphGetListMutesOutput raise @xrpc.XrpcError
+pub async fn Client::graph_get_list_mutes_all(Self, limit? : Int64, max_pages? : Int) -> Array[@app_bsky.GraphListView] raise @xrpc.XrpcError
+pub async fn Client::graph_get_lists(Self, actor~ : @syntax.AtIdentifier, limit? : Int64, cursor? : String, purposes? : Array[@app_bsky.GraphGetListsParamsPurposes]) -> @app_bsky.GraphGetListsOutput raise @xrpc.XrpcError
+pub async fn Client::graph_get_lists_all(Self, actor~ : @syntax.AtIdentifier, limit? : Int64, purposes? : Array[@app_bsky.GraphGetListsParamsPurposes], max_pages? : Int) -> Array[@app_bsky.GraphListView] raise @xrpc.XrpcError
+pub async fn Client::graph_get_lists_with_membership(Self, actor~ : @syntax.AtIdentifier, limit? : Int64, cursor? : String, purposes? : Array[@app_bsky.GraphGetListsWithMembershipParamsPurposes]) -> @app_bsky.GraphGetListsWithMembershipOutput raise @xrpc.XrpcError
+pub async fn Client::graph_get_lists_with_membership_all(Self, actor~ : @syntax.AtIdentifier, limit? : Int64, purposes? : Array[@app_bsky.GraphGetListsWithMembershipParamsPurposes], max_pages? : Int) -> Array[@app_bsky.GraphGetListsWithMembershipListWithMembership] raise @xrpc.XrpcError
+pub async fn Client::graph_get_mutes(Self, limit? : Int64, cursor? : String) -> @app_bsky.GraphGetMutesOutput raise @xrpc.XrpcError
+pub async fn Client::graph_get_mutes_all(Self, limit? : Int64, max_pages? : Int) -> Array[@app_bsky.ActorProfileView] raise @xrpc.XrpcError
+pub async fn Client::graph_get_relationships(Self, actor~ : @syntax.AtIdentifier, others? : Array[@syntax.AtIdentifier]) -> @app_bsky.GraphGetRelationshipsOutput raise @xrpc.XrpcError
+pub async fn Client::graph_get_starter_pack(Self, starter_pack~ : @syntax.AtUri) -> @app_bsky.GraphGetStarterPackOutput raise @xrpc.XrpcError
+pub async fn Client::graph_get_starter_packs(Self, uris~ : Array[@syntax.AtUri]) -> @app_bsky.GraphGetStarterPacksOutput raise @xrpc.XrpcError
+pub async fn Client::graph_get_starter_packs_with_membership(Self, actor~ : @syntax.AtIdentifier, limit? : Int64, cursor? : String) -> @app_bsky.GraphGetStarterPacksWithMembershipOutput raise @xrpc.XrpcError
+pub async fn Client::graph_get_starter_packs_with_membership_all(Self, actor~ : @syntax.AtIdentifier, limit? : Int64, max_pages? : Int) -> Array[@app_bsky.GraphGetStarterPacksWithMembershipStarterPackWithMembership] raise @xrpc.XrpcError
+pub async fn Client::graph_get_suggested_follows_by_actor(Self, actor~ : @syntax.AtIdentifier) -> @app_bsky.GraphGetSuggestedFollowsByActorOutput raise @xrpc.XrpcError
+pub async fn Client::graph_mute_actor(Self, input~ : @app_bsky.GraphMuteActorInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::graph_mute_actor_list(Self, input~ : @app_bsky.GraphMuteActorListInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::graph_mute_thread(Self, input~ : @app_bsky.GraphMuteThreadInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::graph_search_starter_packs(Self, q~ : String, limit? : Int64, cursor? : String) -> @app_bsky.GraphSearchStarterPacksOutput raise @xrpc.XrpcError
+pub async fn Client::graph_search_starter_packs_all(Self, q~ : String, limit? : Int64, max_pages? : Int) -> Array[@app_bsky.GraphStarterPackViewBasic] raise @xrpc.XrpcError
+pub async fn Client::graph_search_starter_packs_v2(Self, q~ : String, limit? : Int64, cursor? : String) -> @app_bsky.GraphSearchStarterPacksV2Output raise @xrpc.XrpcError
+pub async fn Client::graph_search_starter_packs_v2_all(Self, q~ : String, limit? : Int64, max_pages? : Int) -> Array[@app_bsky.GraphStarterPackView] raise @xrpc.XrpcError
+pub async fn Client::graph_unmute_actor(Self, input~ : @app_bsky.GraphUnmuteActorInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::graph_unmute_actor_list(Self, input~ : @app_bsky.GraphUnmuteActorListInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::graph_unmute_thread(Self, input~ : @app_bsky.GraphUnmuteThreadInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::identity_get_recommended_did_credentials(Self) -> @com_atproto.IdentityGetRecommendedDidCredentialsOutput raise @xrpc.XrpcError
+pub async fn Client::identity_refresh_identity(Self, input~ : @com_atproto.IdentityRefreshIdentityInput) -> Bytes raise @xrpc.XrpcError
+pub async fn Client::identity_request_plc_operation_signature(Self) -> Unit raise @xrpc.XrpcError
+pub async fn Client::identity_resolve_did(Self, did~ : @syntax.Did) -> @com_atproto.IdentityResolveDidOutput raise @xrpc.XrpcError
+pub async fn Client::identity_resolve_handle(Self, handle~ : @syntax.Handle) -> @com_atproto.IdentityResolveHandleOutput raise @xrpc.XrpcError
+pub async fn Client::identity_resolve_identity(Self, identifier~ : @syntax.AtIdentifier) -> Bytes raise @xrpc.XrpcError
+pub async fn Client::identity_sign_plc_operation(Self, input~ : @com_atproto.IdentitySignPlcOperationInput) -> @com_atproto.IdentitySignPlcOperationOutput raise @xrpc.XrpcError
+pub async fn Client::identity_submit_plc_operation(Self, input~ : @com_atproto.IdentitySubmitPlcOperationInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::identity_update_handle(Self, input~ : @com_atproto.IdentityUpdateHandleInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::label_query_labels(Self, uri_patterns~ : Array[String], sources? : Array[@syntax.Did], limit? : Int64, cursor? : String) -> @com_atproto.LabelQueryLabelsOutput raise @xrpc.XrpcError
+pub async fn Client::label_query_labels_all(Self, uri_patterns~ : Array[String], sources? : Array[@syntax.Did], limit? : Int64, max_pages? : Int) -> Array[@com_atproto.LabelLabel] raise @xrpc.XrpcError
+pub async fn Client::labeler_get_services(Self, dids~ : Array[@syntax.Did], detailed? : Bool) -> @app_bsky.LabelerGetServicesOutput raise @xrpc.XrpcError
+pub async fn Client::lexicon_resolve_lexicon(Self, nsid~ : @syntax.Nsid) -> @com_atproto.LexiconResolveLexiconOutput raise @xrpc.XrpcError
+pub async fn Client::login(Self, identifier~ : String, password~ : String, auth_factor_token? : String) -> Session raise @xrpc.XrpcError
+pub async fn Client::logout(Self) -> Unit raise @xrpc.XrpcError
+pub async fn Client::moderation_create_report(Self, input~ : @com_atproto.ModerationCreateReportInput) -> @com_atproto.ModerationCreateReportOutput raise @xrpc.XrpcError
+pub fn Client::new(&@xrpc.Transport, service? : String, auth? : AuthMode, on_session? : (Session) -> Unit, extra_headers? : Map[String, String]) -> Self
+pub async fn Client::notification_get_preferences(Self) -> @app_bsky.NotificationGetPreferencesOutput raise @xrpc.XrpcError
+pub async fn Client::notification_get_unread_count(Self, priority? : Bool, seen_at? : @syntax.Datetime) -> @app_bsky.NotificationGetUnreadCountOutput raise @xrpc.XrpcError
+pub async fn Client::notification_list_activity_subscriptions(Self, limit? : Int64, cursor? : String) -> @app_bsky.NotificationListActivitySubscriptionsOutput raise @xrpc.XrpcError
+pub async fn Client::notification_list_activity_subscriptions_all(Self, limit? : Int64, max_pages? : Int) -> Array[@app_bsky.ActorProfileView] raise @xrpc.XrpcError
+pub async fn Client::notification_list_notifications(Self, reasons? : Array[String], limit? : Int64, priority? : Bool, cursor? : String, seen_at? : @syntax.Datetime) -> @app_bsky.NotificationListNotificationsOutput raise @xrpc.XrpcError
+pub async fn Client::notification_list_notifications_all(Self, reasons? : Array[String], limit? : Int64, priority? : Bool, seen_at? : @syntax.Datetime, max_pages? : Int) -> Array[@app_bsky.NotificationListNotificationsNotification] raise @xrpc.XrpcError
+pub async fn Client::notification_put_activity_subscription(Self, input~ : @app_bsky.NotificationPutActivitySubscriptionInput) -> @app_bsky.NotificationPutActivitySubscriptionOutput raise @xrpc.XrpcError
+pub async fn Client::notification_put_preferences(Self, input~ : @app_bsky.NotificationPutPreferencesInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::notification_put_preferences_v2(Self, input~ : @app_bsky.NotificationPutPreferencesV2Input) -> @app_bsky.NotificationPutPreferencesV2Output raise @xrpc.XrpcError
+pub async fn Client::notification_register_push(Self, input~ : @app_bsky.NotificationRegisterPushInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::notification_unregister_push(Self, input~ : @app_bsky.NotificationUnregisterPushInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::notification_update_seen(Self, input~ : @app_bsky.NotificationUpdateSeenInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::refresh(Self) -> Session raise @xrpc.XrpcError
+pub async fn Client::repo_apply_writes(Self, input~ : @com_atproto.RepoApplyWritesInput) -> @com_atproto.RepoApplyWritesOutput raise @xrpc.XrpcError
+pub async fn Client::repo_create_record(Self, input~ : @com_atproto.RepoCreateRecordInput) -> @com_atproto.RepoCreateRecordOutput raise @xrpc.XrpcError
+pub async fn Client::repo_delete_record(Self, input~ : @com_atproto.RepoDeleteRecordInput) -> @com_atproto.RepoDeleteRecordOutput raise @xrpc.XrpcError
+pub async fn Client::repo_describe_repo(Self, repo~ : @syntax.AtIdentifier) -> @com_atproto.RepoDescribeRepoOutput raise @xrpc.XrpcError
+pub async fn Client::repo_get_record(Self, repo~ : @syntax.AtIdentifier, collection~ : @syntax.Nsid, rkey~ : @syntax.RecordKey, cid? : @syntax.Cid) -> @com_atproto.RepoGetRecordOutput raise @xrpc.XrpcError
+pub async fn Client::repo_import_repo(Self, body~ : Bytes, mime_type~ : String) -> Unit raise @xrpc.XrpcError
+pub async fn Client::repo_list_missing_blobs(Self, limit? : Int64, cursor? : String) -> @com_atproto.RepoListMissingBlobsOutput raise @xrpc.XrpcError
+pub async fn Client::repo_list_missing_blobs_all(Self, limit? : Int64, max_pages? : Int) -> Array[@com_atproto.RepoListMissingBlobsRecordBlob] raise @xrpc.XrpcError
+pub async fn Client::repo_list_records(Self, repo~ : @syntax.AtIdentifier, collection~ : @syntax.Nsid, limit? : Int64, cursor? : String, reverse? : Bool) -> @com_atproto.RepoListRecordsOutput raise @xrpc.XrpcError
+pub async fn Client::repo_list_records_all(Self, repo~ : @syntax.AtIdentifier, collection~ : @syntax.Nsid, limit? : Int64, reverse? : Bool, max_pages? : Int) -> Array[@com_atproto.RepoListRecordsRecord] raise @xrpc.XrpcError
+pub async fn Client::repo_put_record(Self, input~ : @com_atproto.RepoPutRecordInput) -> @com_atproto.RepoPutRecordOutput raise @xrpc.XrpcError
+pub async fn Client::repo_upload_blob(Self, body~ : Bytes, mime_type~ : String) -> @com_atproto.RepoUploadBlobOutput raise @xrpc.XrpcError
+pub async fn Client::resume_session(Self, Session) -> Session raise @xrpc.XrpcError
+pub async fn Client::server_activate_account(Self) -> Unit raise @xrpc.XrpcError
+pub async fn Client::server_check_account_status(Self) -> @com_atproto.ServerCheckAccountStatusOutput raise @xrpc.XrpcError
+pub async fn Client::server_confirm_email(Self, input~ : @com_atproto.ServerConfirmEmailInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::server_create_account(Self, input~ : @com_atproto.ServerCreateAccountInput) -> @com_atproto.ServerCreateAccountOutput raise @xrpc.XrpcError
+pub async fn Client::server_create_app_password(Self, input~ : @com_atproto.ServerCreateAppPasswordInput) -> Bytes raise @xrpc.XrpcError
+pub async fn Client::server_create_invite_code(Self, input~ : @com_atproto.ServerCreateInviteCodeInput) -> @com_atproto.ServerCreateInviteCodeOutput raise @xrpc.XrpcError
+pub async fn Client::server_create_invite_codes(Self, input~ : @com_atproto.ServerCreateInviteCodesInput) -> @com_atproto.ServerCreateInviteCodesOutput raise @xrpc.XrpcError
+pub async fn Client::server_create_session(Self, input~ : @com_atproto.ServerCreateSessionInput) -> @com_atproto.ServerCreateSessionOutput raise @xrpc.XrpcError
+pub async fn Client::server_deactivate_account(Self, input~ : @com_atproto.ServerDeactivateAccountInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::server_delete_account(Self, input~ : @com_atproto.ServerDeleteAccountInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::server_delete_session(Self) -> Unit raise @xrpc.XrpcError
+pub async fn Client::server_describe_server(Self) -> @com_atproto.ServerDescribeServerOutput raise @xrpc.XrpcError
+pub async fn Client::server_get_account_invite_codes(Self, include_used? : Bool, create_available? : Bool) -> @com_atproto.ServerGetAccountInviteCodesOutput raise @xrpc.XrpcError
+pub async fn Client::server_get_service_auth(Self, aud~ : String, exp? : Int64, lxm? : @syntax.Nsid) -> @com_atproto.ServerGetServiceAuthOutput raise @xrpc.XrpcError
+pub async fn Client::server_get_session(Self) -> @com_atproto.ServerGetSessionOutput raise @xrpc.XrpcError
+pub async fn Client::server_list_app_passwords(Self) -> @com_atproto.ServerListAppPasswordsOutput raise @xrpc.XrpcError
+pub async fn Client::server_refresh_session(Self) -> @com_atproto.ServerRefreshSessionOutput raise @xrpc.XrpcError
+pub async fn Client::server_request_account_delete(Self) -> Unit raise @xrpc.XrpcError
+pub async fn Client::server_request_email_confirmation(Self) -> Unit raise @xrpc.XrpcError
+pub async fn Client::server_request_email_update(Self) -> @com_atproto.ServerRequestEmailUpdateOutput raise @xrpc.XrpcError
+pub async fn Client::server_request_password_reset(Self, input~ : @com_atproto.ServerRequestPasswordResetInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::server_reserve_signing_key(Self, input~ : @com_atproto.ServerReserveSigningKeyInput) -> @com_atproto.ServerReserveSigningKeyOutput raise @xrpc.XrpcError
+pub async fn Client::server_reset_password(Self, input~ : @com_atproto.ServerResetPasswordInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::server_revoke_app_password(Self, input~ : @com_atproto.ServerRevokeAppPasswordInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::server_update_email(Self, input~ : @com_atproto.ServerUpdateEmailInput) -> Unit raise @xrpc.XrpcError
+pub fn Client::session(Self) -> Session?
+pub async fn Client::sync_get_blob(Self, did~ : @syntax.Did, cid~ : @syntax.Cid) -> Bytes raise @xrpc.XrpcError
+pub async fn Client::sync_get_blocks(Self, did~ : @syntax.Did, cids~ : Array[@syntax.Cid]) -> Bytes raise @xrpc.XrpcError
+pub async fn Client::sync_get_checkout(Self, did~ : @syntax.Did) -> Bytes raise @xrpc.XrpcError
+pub async fn Client::sync_get_head(Self, did~ : @syntax.Did) -> @com_atproto.SyncGetHeadOutput raise @xrpc.XrpcError
+pub async fn Client::sync_get_host_status(Self, hostname~ : String) -> @com_atproto.SyncGetHostStatusOutput raise @xrpc.XrpcError
+pub async fn Client::sync_get_latest_commit(Self, did~ : @syntax.Did) -> @com_atproto.SyncGetLatestCommitOutput raise @xrpc.XrpcError
+pub async fn Client::sync_get_record(Self, did~ : @syntax.Did, collection~ : @syntax.Nsid, rkey~ : @syntax.RecordKey) -> Bytes raise @xrpc.XrpcError
+pub async fn Client::sync_get_repo(Self, did~ : @syntax.Did, since? : @syntax.Tid) -> Bytes raise @xrpc.XrpcError
+pub async fn Client::sync_get_repo_status(Self, did~ : @syntax.Did) -> @com_atproto.SyncGetRepoStatusOutput raise @xrpc.XrpcError
+pub async fn Client::sync_list_blobs(Self, did~ : @syntax.Did, since? : @syntax.Tid, limit? : Int64, cursor? : String) -> @com_atproto.SyncListBlobsOutput raise @xrpc.XrpcError
+pub async fn Client::sync_list_blobs_all(Self, did~ : @syntax.Did, since? : @syntax.Tid, limit? : Int64, max_pages? : Int) -> Array[@syntax.Cid] raise @xrpc.XrpcError
+pub async fn Client::sync_list_hosts(Self, limit? : Int64, cursor? : String) -> @com_atproto.SyncListHostsOutput raise @xrpc.XrpcError
+pub async fn Client::sync_list_hosts_all(Self, limit? : Int64, max_pages? : Int) -> Array[@com_atproto.SyncListHostsHost] raise @xrpc.XrpcError
+pub async fn Client::sync_list_repos(Self, limit? : Int64, cursor? : String) -> @com_atproto.SyncListReposOutput raise @xrpc.XrpcError
+pub async fn Client::sync_list_repos_all(Self, limit? : Int64, max_pages? : Int) -> Array[@com_atproto.SyncListReposRepo] raise @xrpc.XrpcError
+pub async fn Client::sync_list_repos_by_collection(Self, collection~ : @syntax.Nsid, limit? : Int64, cursor? : String) -> @com_atproto.SyncListReposByCollectionOutput raise @xrpc.XrpcError
+pub async fn Client::sync_list_repos_by_collection_all(Self, collection~ : @syntax.Nsid, limit? : Int64, max_pages? : Int) -> Array[@com_atproto.SyncListReposByCollectionRepo] raise @xrpc.XrpcError
+pub async fn Client::sync_notify_of_update(Self, input~ : @com_atproto.SyncNotifyOfUpdateInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::sync_request_crawl(Self, input~ : @com_atproto.SyncRequestCrawlInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::temp_add_reserved_handle(Self, input~ : @com_atproto.TempAddReservedHandleInput) -> @com_atproto.TempAddReservedHandleOutput raise @xrpc.XrpcError
+pub async fn Client::temp_check_handle_availability(Self, handle~ : @syntax.Handle, email? : String, birth_date? : @syntax.Datetime) -> @com_atproto.TempCheckHandleAvailabilityOutput raise @xrpc.XrpcError
+pub async fn Client::temp_check_signup_queue(Self) -> @com_atproto.TempCheckSignupQueueOutput raise @xrpc.XrpcError
+pub async fn Client::temp_dereference_scope(Self, scope~ : String) -> @com_atproto.TempDereferenceScopeOutput raise @xrpc.XrpcError
+pub async fn Client::temp_fetch_labels(Self, since? : Int64, limit? : Int64) -> @com_atproto.TempFetchLabelsOutput raise @xrpc.XrpcError
+pub async fn Client::temp_request_phone_verification(Self, input~ : @com_atproto.TempRequestPhoneVerificationInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::temp_revoke_account_credentials(Self, input~ : @com_atproto.TempRevokeAccountCredentialsInput) -> Unit raise @xrpc.XrpcError
+pub async fn Client::unspecced_get_age_assurance_state(Self) -> Bytes raise @xrpc.XrpcError
+pub async fn Client::unspecced_get_config(Self) -> @app_bsky.UnspeccedGetConfigOutput raise @xrpc.XrpcError
+pub async fn Client::unspecced_get_onboarding_suggested_starter_packs(Self, limit? : Int64) -> @app_bsky.UnspeccedGetOnboardingSuggestedStarterPacksOutput raise @xrpc.XrpcError
+pub async fn Client::unspecced_get_onboarding_suggested_starter_packs_skeleton(Self, viewer? : @syntax.Did, limit? : Int64) -> @app_bsky.UnspeccedGetOnboardingSuggestedStarterPacksSkeletonOutput raise @xrpc.XrpcError
+pub async fn Client::unspecced_get_onboarding_suggested_users_skeleton(Self, viewer? : @syntax.Did, category? : String, limit? : Int64) -> @app_bsky.UnspeccedGetOnboardingSuggestedUsersSkeletonOutput raise @xrpc.XrpcError
+pub async fn Client::unspecced_get_popular_feed_generators(Self, limit? : Int64, cursor? : String, query? : String) -> @app_bsky.UnspeccedGetPopularFeedGeneratorsOutput raise @xrpc.XrpcError
+pub async fn Client::unspecced_get_popular_feed_generators_all(Self, limit? : Int64, query? : String, max_pages? : Int) -> Array[@app_bsky.FeedGeneratorView] raise @xrpc.XrpcError
+pub async fn Client::unspecced_get_post_thread_other_v2(Self, anchor~ : @syntax.AtUri) -> @app_bsky.UnspeccedGetPostThreadOtherV2Output raise @xrpc.XrpcError
+pub async fn Client::unspecced_get_post_thread_v2(Self, anchor~ : @syntax.AtUri, above? : Bool, below? : Int64, branching_factor? : Int64, sort? : @app_bsky.UnspeccedGetPostThreadV2ParamsSort) -> @app_bsky.UnspeccedGetPostThreadV2Output raise @xrpc.XrpcError
+pub async fn Client::unspecced_get_suggested_feeds(Self, limit? : Int64) -> @app_bsky.UnspeccedGetSuggestedFeedsOutput raise @xrpc.XrpcError
+pub async fn Client::unspecced_get_suggested_feeds_skeleton(Self, viewer? : @syntax.Did, limit? : Int64) -> @app_bsky.UnspeccedGetSuggestedFeedsSkeletonOutput raise @xrpc.XrpcError
+pub async fn Client::unspecced_get_suggested_onboarding_users(Self, category? : String, limit? : Int64) -> @app_bsky.UnspeccedGetSuggestedOnboardingUsersOutput raise @xrpc.XrpcError
+pub async fn Client::unspecced_get_suggested_starter_packs(Self, limit? : Int64) -> @app_bsky.UnspeccedGetSuggestedStarterPacksOutput raise @xrpc.XrpcError
+pub async fn Client::unspecced_get_suggested_starter_packs_skeleton(Self, viewer? : @syntax.Did, limit? : Int64) -> @app_bsky.UnspeccedGetSuggestedStarterPacksSkeletonOutput raise @xrpc.XrpcError
+pub async fn Client::unspecced_get_suggested_users(Self, category? : String, limit? : Int64) -> @app_bsky.UnspeccedGetSuggestedUsersOutput raise @xrpc.XrpcError
+pub async fn Client::unspecced_get_suggested_users_for_discover(Self, limit? : Int64) -> @app_bsky.UnspeccedGetSuggestedUsersForDiscoverOutput raise @xrpc.XrpcError
+pub async fn Client::unspecced_get_suggested_users_for_discover_skeleton(Self, viewer? : @syntax.Did, limit? : Int64) -> @app_bsky.UnspeccedGetSuggestedUsersForDiscoverSkeletonOutput raise @xrpc.XrpcError
+pub async fn Client::unspecced_get_suggested_users_for_explore(Self, category? : String, limit? : Int64) -> @app_bsky.UnspeccedGetSuggestedUsersForExploreOutput raise @xrpc.XrpcError
+pub async fn Client::unspecced_get_suggested_users_for_explore_skeleton(Self, viewer? : @syntax.Did, category? : String, limit? : Int64) -> @app_bsky.UnspeccedGetSuggestedUsersForExploreSkeletonOutput raise @xrpc.XrpcError
+pub async fn Client::unspecced_get_suggested_users_for_see_more(Self, category? : String, limit? : Int64) -> @app_bsky.UnspeccedGetSuggestedUsersForSeeMoreOutput raise @xrpc.XrpcError
+pub async fn Client::unspecced_get_suggested_users_for_see_more_skeleton(Self, viewer? : @syntax.Did, category? : String, limit? : Int64) -> @app_bsky.UnspeccedGetSuggestedUsersForSeeMoreSkeletonOutput raise @xrpc.XrpcError
+pub async fn Client::unspecced_get_suggested_users_skeleton(Self, viewer? : @syntax.Did, category? : String, limit? : Int64) -> @app_bsky.UnspeccedGetSuggestedUsersSkeletonOutput raise @xrpc.XrpcError
+pub async fn Client::unspecced_get_suggestions_skeleton(Self, viewer? : @syntax.Did, limit? : Int64, cursor? : String, relative_to_did? : @syntax.Did) -> @app_bsky.UnspeccedGetSuggestionsSkeletonOutput raise @xrpc.XrpcError
+pub async fn Client::unspecced_get_suggestions_skeleton_all(Self, viewer? : @syntax.Did, limit? : Int64, relative_to_did? : @syntax.Did, max_pages? : Int) -> Array[@app_bsky.UnspeccedSkeletonSearchActor] raise @xrpc.XrpcError
+pub async fn Client::unspecced_get_tagged_suggestions(Self) -> @app_bsky.UnspeccedGetTaggedSuggestionsOutput raise @xrpc.XrpcError
+pub async fn Client::unspecced_get_trending_topics(Self, viewer? : @syntax.Did, limit? : Int64) -> @app_bsky.UnspeccedGetTrendingTopicsOutput raise @xrpc.XrpcError
+pub async fn Client::unspecced_get_trends(Self, limit? : Int64) -> @app_bsky.UnspeccedGetTrendsOutput raise @xrpc.XrpcError
+pub async fn Client::unspecced_get_trends_skeleton(Self, viewer? : @syntax.Did, limit? : Int64) -> @app_bsky.UnspeccedGetTrendsSkeletonOutput raise @xrpc.XrpcError
+pub async fn Client::unspecced_init_age_assurance(Self, input~ : @app_bsky.UnspeccedInitAgeAssuranceInput) -> Bytes raise @xrpc.XrpcError
+pub async fn Client::unspecced_search_actors_skeleton(Self, q~ : String, viewer? : @syntax.Did, typeahead? : Bool, limit? : Int64, cursor? : String) -> @app_bsky.UnspeccedSearchActorsSkeletonOutput raise @xrpc.XrpcError
+pub async fn Client::unspecced_search_actors_skeleton_all(Self, q~ : String, viewer? : @syntax.Did, typeahead? : Bool, limit? : Int64, max_pages? : Int) -> Array[@app_bsky.UnspeccedSkeletonSearchActor] raise @xrpc.XrpcError
+pub async fn Client::unspecced_search_posts_skeleton(Self, q~ : String, sort? : @app_bsky.UnspeccedSearchPostsSkeletonParamsSort, since? : String, until? : String, mentions? : @syntax.AtIdentifier, author? : @syntax.AtIdentifier, lang? : @syntax.Language, domain? : String, url? : @syntax.Uri, tag? : Array[String], viewer? : @syntax.Did, limit? : Int64, cursor? : String) -> @app_bsky.UnspeccedSearchPostsSkeletonOutput raise @xrpc.XrpcError
+pub async fn Client::unspecced_search_posts_skeleton_all(Self, q~ : String, sort? : @app_bsky.UnspeccedSearchPostsSkeletonParamsSort, since? : String, until? : String, mentions? : @syntax.AtIdentifier, author? : @syntax.AtIdentifier, lang? : @syntax.Language, domain? : String, url? : @syntax.Uri, tag? : Array[String], viewer? : @syntax.Did, limit? : Int64, max_pages? : Int) -> Array[@app_bsky.UnspeccedSkeletonSearchPost] raise @xrpc.XrpcError
+pub async fn Client::unspecced_search_starter_packs_skeleton(Self, q~ : String, viewer? : @syntax.Did, limit? : Int64, cursor? : String) -> @app_bsky.UnspeccedSearchStarterPacksSkeletonOutput raise @xrpc.XrpcError
+pub async fn Client::unspecced_search_starter_packs_skeleton_all(Self, q~ : String, viewer? : @syntax.Did, limit? : Int64, max_pages? : Int) -> Array[@app_bsky.UnspeccedSkeletonSearchStarterPack] raise @xrpc.XrpcError
+pub async fn Client::video_get_job_status(Self, job_id~ : String) -> @app_bsky.VideoGetJobStatusOutput raise @xrpc.XrpcError
+pub async fn Client::video_get_upload_limits(Self) -> @app_bsky.VideoGetUploadLimitsOutput raise @xrpc.XrpcError
+pub async fn Client::video_upload_video(Self, body~ : Bytes, mime_type~ : String) -> @app_bsky.VideoUploadVideoOutput raise @xrpc.XrpcError
+
+pub(all) struct Session {
+  did : @syntax.Did
+  handle : @syntax.Handle
+  access_jwt : String
+  refresh_jwt : String
+  email : String?
+  email_confirmed : Bool?
+  active : Bool?
+  status : AccountStatus?
+  did_doc : @identity.DidDocument?
+  service : String
+} derive(Eq, @debug.Debug)
+pub fn Session::endpoint(Self) -> String
+
+// Type aliases
+
+// Traits

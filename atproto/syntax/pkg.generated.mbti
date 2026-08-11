@@ -1,0 +1,187 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "marianoguerra/atproto/syntax"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const INVALID_HANDLE : String = "handle.invalid"
+
+pub let disallowed_tlds : Array[String]
+
+// Errors
+pub(all) suberror SyntaxError {
+  SyntaxError(kind~ : SyntaxKind, input~ : String, reason~ : String)
+} derive(Eq, @debug.Debug)
+pub fn SyntaxError::describe_error(Self) -> String
+pub fn SyntaxError::input(Self) -> String
+pub fn SyntaxError::kind(Self) -> SyntaxKind
+pub fn SyntaxError::reason(Self) -> String
+pub impl Show for SyntaxError
+
+// Types and methods
+pub(all) enum AtIdentifier {
+  Did(Did)
+  Handle(Handle)
+} derive(Eq, @debug.Debug)
+pub fn AtIdentifier::as_did(Self) -> Did?
+pub fn AtIdentifier::as_handle(Self) -> Handle?
+pub fn AtIdentifier::is_valid(String) -> Bool
+pub fn AtIdentifier::parse(String) -> Self raise SyntaxError
+pub fn AtIdentifier::to_string(Self) -> String
+pub impl Show for AtIdentifier
+
+pub struct AtUri {
+  authority : AtIdentifier
+  path : AtUriPath
+  fragment : String?
+} derive(Eq, @debug.Debug)
+pub fn AtUri::authority(Self) -> AtIdentifier
+pub fn AtUri::collection(Self) -> Nsid?
+pub fn AtUri::fragment(Self) -> String?
+pub fn AtUri::is_valid(String) -> Bool
+pub fn AtUri::make(AtIdentifier, AtUriPath, fragment? : String) -> Self
+pub fn AtUri::parse(String) -> Self raise SyntaxError
+pub fn AtUri::path(Self) -> AtUriPath
+pub fn AtUri::rkey(Self) -> RecordKey?
+pub fn AtUri::to_string(Self) -> String
+pub impl Show for AtUri
+
+pub(all) enum AtUriPath {
+  Repo
+  Collection(Nsid)
+  Record(collection~ : Nsid, rkey~ : RecordKey)
+} derive(Eq, @debug.Debug)
+
+pub struct Cid {
+  text : String
+  version : Int
+  codec : CidCodec
+  hash_code : Int
+  hash_length : Int
+} derive(Eq, @debug.Debug)
+pub fn Cid::codec(Self) -> CidCodec
+pub fn Cid::hash_code(Self) -> Int
+pub fn Cid::is_valid(String) -> Bool
+pub fn Cid::parse(String) -> Self raise SyntaxError
+pub fn Cid::to_string(Self) -> String
+pub fn Cid::unchecked(String) -> Self
+pub fn Cid::version(Self) -> Int
+pub impl Show for Cid
+
+pub(all) enum CidCodec {
+  Raw
+  DagCbor
+  DagPb
+  Other(Int)
+} derive(Eq, @debug.Debug)
+pub fn CidCodec::code(Self) -> Int
+
+pub struct Datetime(String) derive(Eq, @debug.Debug)
+pub fn Datetime::from_epoch_millis(Int64) -> Self
+pub fn Datetime::is_valid(String) -> Bool
+pub fn Datetime::parse(String) -> Self raise SyntaxError
+pub fn Datetime::parts(Self) -> DatetimeParts
+pub fn Datetime::to_epoch_seconds(Self) -> Int64
+pub fn Datetime::to_string(Self) -> String
+pub fn Datetime::unchecked(String) -> Self
+pub impl Show for Datetime
+
+pub struct DatetimeParts {
+  year : Int
+  month : Int
+  day : Int
+  hour : Int
+  minute : Int
+  second : Int
+  fraction : String
+  offset_minutes : Int
+} derive(Eq, @debug.Debug)
+
+pub struct Did(String) derive(Eq, @debug.Debug)
+pub fn Did::is_valid(String) -> Bool
+pub fn Did::method_name(Self) -> String
+pub fn Did::parse(String) -> Self raise SyntaxError
+pub fn Did::to_string(Self) -> String
+pub fn Did::unchecked(String) -> Self
+pub impl Show for Did
+
+pub struct Handle(String) derive(Eq, @debug.Debug)
+pub fn Handle::is_invalid_sentinel(Self) -> Bool
+pub fn Handle::is_valid(String) -> Bool
+pub fn Handle::is_valid_tld(Self) -> Bool
+pub fn Handle::parse(String) -> Self raise SyntaxError
+pub fn Handle::to_string(Self) -> String
+pub fn Handle::unchecked(String) -> Self
+pub impl Show for Handle
+
+pub struct Language(String) derive(Eq, @debug.Debug)
+pub fn Language::is_valid(String) -> Bool
+pub fn Language::is_well_formed(String) -> Bool
+pub fn Language::parse(String) -> Self raise SyntaxError
+pub fn Language::parse_lenient(String) -> Self raise SyntaxError
+pub fn Language::primary(Self) -> String?
+pub fn Language::to_string(Self) -> String
+pub fn Language::unchecked(String) -> Self
+pub impl Show for Language
+
+pub struct Nsid(String) derive(Eq, @debug.Debug)
+pub fn Nsid::authority(Self) -> String
+pub fn Nsid::is_valid(String) -> Bool
+pub fn Nsid::name(Self) -> String
+pub fn Nsid::parse(String) -> Self raise SyntaxError
+pub fn Nsid::to_string(Self) -> String
+pub fn Nsid::unchecked(String) -> Self
+pub impl Show for Nsid
+
+pub struct RecordKey(String) derive(Eq, @debug.Debug)
+pub fn RecordKey::is_valid(String) -> Bool
+pub fn RecordKey::parse(String) -> Self raise SyntaxError
+pub fn RecordKey::to_string(Self) -> String
+pub fn RecordKey::unchecked(String) -> Self
+pub impl Show for RecordKey
+
+pub(all) enum SyntaxKind {
+  Did
+  Handle
+  AtIdentifier
+  Nsid
+  RecordKey
+  Tid
+  AtUri
+  Datetime
+  Language
+  Uri
+  Cid
+} derive(Eq, @debug.Debug)
+pub fn SyntaxKind::label(Self) -> String
+
+pub struct Ticker {
+  clock_id : Int
+  mut last : Int64
+}
+pub fn Ticker::new(Int) -> Self
+pub fn Ticker::next(Self, Int64) -> Tid
+
+pub struct Tid(String) derive(Compare, Eq, @debug.Debug)
+pub fn Tid::clock_id(Self) -> Int
+pub fn Tid::from_time(Int64, Int) -> Self
+pub fn Tid::is_valid(String) -> Bool
+pub fn Tid::parse(String) -> Self raise SyntaxError
+pub fn Tid::timestamp(Self) -> Int64
+pub fn Tid::to_string(Self) -> String
+pub fn Tid::unchecked(String) -> Self
+pub impl Show for Tid
+
+pub struct Uri(String) derive(Eq, @debug.Debug)
+pub fn Uri::is_valid(String) -> Bool
+pub fn Uri::parse(String) -> Self raise SyntaxError
+pub fn Uri::scheme(Self) -> String
+pub fn Uri::to_string(Self) -> String
+pub fn Uri::unchecked(String) -> Self
+pub impl Show for Uri
+
+// Type aliases
+
+// Traits

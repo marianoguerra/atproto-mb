@@ -1,0 +1,108 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "marianoguerra/atproto/xrpc"
+
+import {
+  "marianoguerra/atproto/data",
+  "marianoguerra/atproto/syntax",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const USER_AGENT : String = "marianoguerra-atproto-mb"
+
+pub fn build_request(String, @syntax.Nsid, Method, params? : Params, body? : Body, credential? : Credential, accept? : String, extra_headers? : Map[String, String]) -> HttpRequest
+
+pub fn interpret(HttpResponse) -> @data.LexValue raise XrpcError
+
+pub fn interpret_bytes(HttpResponse) -> Bytes raise XrpcError
+
+pub fn percent_encode(String) -> String
+
+pub fn status_error_name(Int) -> String
+
+pub fn to_xrpc_error(Error) -> XrpcError
+
+// Errors
+pub(all) suberror XrpcError {
+  RequestFailed(String)
+  Status(status~ : Int, error~ : String, message~ : String?, headers~ : Map[String, String])
+  RateLimited(retry_after_millis~ : Int64?, error~ : String, message~ : String?)
+  Decode(@data.DecodeError)
+  Encode(String)
+} derive(@debug.Debug)
+pub fn XrpcError::describe_error(Self) -> String
+pub fn XrpcError::error_name(Self) -> String
+pub fn XrpcError::is_expired_token(Self) -> Bool
+pub fn XrpcError::message(Self) -> String?
+pub fn XrpcError::retry_after_millis(Self) -> Int64?
+pub fn XrpcError::should_retry(Self) -> Bool
+pub fn XrpcError::status(Self) -> Int?
+pub impl Show for XrpcError
+
+// Types and methods
+pub(all) enum Body {
+  Empty
+  Json(@data.LexValue)
+  Blob(bytes~ : Bytes, mime_type~ : String)
+} derive(Eq, @debug.Debug)
+
+pub(all) enum Credential {
+  Anonymous
+  Bearer(String)
+} derive(Eq, @debug.Debug)
+
+pub(all) struct HttpRequest {
+  url : String
+  http_method : String
+  headers : Map[String, String]
+  body : Bytes
+} derive(Eq, @debug.Debug)
+pub fn HttpRequest::body_text(Self) -> String
+pub fn HttpRequest::content_length(Self) -> Int
+
+pub(all) struct HttpResponse {
+  status : Int
+  headers : Map[String, String]
+  body : Bytes
+} derive(Eq, @debug.Debug)
+pub fn HttpResponse::body_text(Self) -> String
+pub fn HttpResponse::content_type(Self) -> String?
+pub fn HttpResponse::header(Self, String) -> String?
+
+pub(all) enum Method {
+  Query
+  Procedure
+} derive(Eq, @debug.Debug)
+pub fn Method::http_method(Self) -> String
+
+pub(all) enum ParamValue {
+  Str(String)
+  Int(Int64)
+  Bool(Bool)
+  Strs(Array[String])
+  Ints(Array[Int64])
+  Bools(Array[Bool])
+} derive(Eq, @debug.Debug)
+
+pub(all) struct Params {
+  entries : Array[(String, ParamValue)]
+} derive(Eq, @debug.Debug)
+pub fn Params::encode(Self) -> String
+pub fn Params::is_empty(Self) -> Bool
+pub fn Params::length(Self) -> Int
+pub fn Params::new() -> Self
+pub fn Params::of(Array[(String, ParamValue)]) -> Self
+pub fn Params::put(Self, String, ParamValue) -> Unit
+pub fn Params::put_bool(Self, String, Bool?) -> Unit
+pub fn Params::put_int(Self, String, Int64?) -> Unit
+pub fn Params::put_opt(Self, String, ParamValue?) -> Unit
+pub fn Params::put_string(Self, String, String?) -> Unit
+pub fn Params::put_strings(Self, String, Array[String]?) -> Unit
+
+// Type aliases
+
+// Traits
+pub(open) trait Transport {
+  async fn send(Self, HttpRequest) -> HttpResponse
+  fn describe(Self) -> String
+}

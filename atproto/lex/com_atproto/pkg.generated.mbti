@@ -1,0 +1,2050 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "marianoguerra/atproto/lex/com_atproto"
+
+import {
+  "marianoguerra/atproto/data",
+  "marianoguerra/atproto/syntax",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const IDENTITY_REFRESH_IDENTITY_ERR_DID_DEACTIVATED : String = "DidDeactivated"
+
+pub const IDENTITY_REFRESH_IDENTITY_ERR_DID_NOT_FOUND : String = "DidNotFound"
+
+pub const IDENTITY_REFRESH_IDENTITY_ERR_HANDLE_NOT_FOUND : String = "HandleNotFound"
+
+pub const IDENTITY_RESOLVE_DID_ERR_DID_DEACTIVATED : String = "DidDeactivated"
+
+pub const IDENTITY_RESOLVE_DID_ERR_DID_NOT_FOUND : String = "DidNotFound"
+
+pub const IDENTITY_RESOLVE_HANDLE_ERR_HANDLE_NOT_FOUND : String = "HandleNotFound"
+
+pub const IDENTITY_RESOLVE_IDENTITY_ERR_DID_DEACTIVATED : String = "DidDeactivated"
+
+pub const IDENTITY_RESOLVE_IDENTITY_ERR_DID_NOT_FOUND : String = "DidNotFound"
+
+pub const IDENTITY_RESOLVE_IDENTITY_ERR_HANDLE_NOT_FOUND : String = "HandleNotFound"
+
+pub const LEXICON_RESOLVE_LEXICON_ERR_LEXICON_NOT_FOUND : String = "LexiconNotFound"
+
+pub const MODERATION_REASON_APPEAL : String = "com.atproto.moderation.defs#reasonAppeal"
+
+pub const MODERATION_REASON_MISLEADING : String = "com.atproto.moderation.defs#reasonMisleading"
+
+pub const MODERATION_REASON_OTHER : String = "com.atproto.moderation.defs#reasonOther"
+
+pub const MODERATION_REASON_RUDE : String = "com.atproto.moderation.defs#reasonRude"
+
+pub const MODERATION_REASON_SEXUAL : String = "com.atproto.moderation.defs#reasonSexual"
+
+pub const MODERATION_REASON_SPAM : String = "com.atproto.moderation.defs#reasonSpam"
+
+pub const MODERATION_REASON_VIOLATION : String = "com.atproto.moderation.defs#reasonViolation"
+
+pub const REPO_APPLY_WRITES_ERR_INVALID_SWAP : String = "InvalidSwap"
+
+pub const REPO_CREATE_RECORD_ERR_INVALID_SWAP : String = "InvalidSwap"
+
+pub const REPO_DELETE_RECORD_ERR_INVALID_SWAP : String = "InvalidSwap"
+
+pub const REPO_GET_RECORD_ERR_RECORD_NOT_FOUND : String = "RecordNotFound"
+
+pub const REPO_PUT_RECORD_ERR_INVALID_SWAP : String = "InvalidSwap"
+
+pub const SERVER_CONFIRM_EMAIL_ERR_ACCOUNT_NOT_FOUND : String = "AccountNotFound"
+
+pub const SERVER_CONFIRM_EMAIL_ERR_EXPIRED_TOKEN : String = "ExpiredToken"
+
+pub const SERVER_CONFIRM_EMAIL_ERR_INVALID_EMAIL : String = "InvalidEmail"
+
+pub const SERVER_CONFIRM_EMAIL_ERR_INVALID_TOKEN : String = "InvalidToken"
+
+pub const SERVER_CREATE_ACCOUNT_ERR_HANDLE_NOT_AVAILABLE : String = "HandleNotAvailable"
+
+pub const SERVER_CREATE_ACCOUNT_ERR_INCOMPATIBLE_DID_DOC : String = "IncompatibleDidDoc"
+
+pub const SERVER_CREATE_ACCOUNT_ERR_INVALID_HANDLE : String = "InvalidHandle"
+
+pub const SERVER_CREATE_ACCOUNT_ERR_INVALID_INVITE_CODE : String = "InvalidInviteCode"
+
+pub const SERVER_CREATE_ACCOUNT_ERR_INVALID_PASSWORD : String = "InvalidPassword"
+
+pub const SERVER_CREATE_ACCOUNT_ERR_UNRESOLVABLE_DID : String = "UnresolvableDid"
+
+pub const SERVER_CREATE_ACCOUNT_ERR_UNSUPPORTED_DOMAIN : String = "UnsupportedDomain"
+
+pub const SERVER_CREATE_APP_PASSWORD_ERR_ACCOUNT_TAKEDOWN : String = "AccountTakedown"
+
+pub const SERVER_CREATE_SESSION_ERR_ACCOUNT_TAKEDOWN : String = "AccountTakedown"
+
+pub const SERVER_CREATE_SESSION_ERR_AUTH_FACTOR_TOKEN_REQUIRED : String = "AuthFactorTokenRequired"
+
+pub const SERVER_DELETE_ACCOUNT_ERR_EXPIRED_TOKEN : String = "ExpiredToken"
+
+pub const SERVER_DELETE_ACCOUNT_ERR_INVALID_TOKEN : String = "InvalidToken"
+
+pub const SERVER_DELETE_SESSION_ERR_EXPIRED_TOKEN : String = "ExpiredToken"
+
+pub const SERVER_DELETE_SESSION_ERR_INVALID_TOKEN : String = "InvalidToken"
+
+pub const SERVER_GET_ACCOUNT_INVITE_CODES_ERR_DUPLICATE_CREATE : String = "DuplicateCreate"
+
+pub const SERVER_GET_SERVICE_AUTH_ERR_BAD_EXPIRATION : String = "BadExpiration"
+
+pub const SERVER_LIST_APP_PASSWORDS_ERR_ACCOUNT_TAKEDOWN : String = "AccountTakedown"
+
+pub const SERVER_REFRESH_SESSION_ERR_ACCOUNT_TAKEDOWN : String = "AccountTakedown"
+
+pub const SERVER_REFRESH_SESSION_ERR_EXPIRED_TOKEN : String = "ExpiredToken"
+
+pub const SERVER_REFRESH_SESSION_ERR_INVALID_TOKEN : String = "InvalidToken"
+
+pub const SERVER_RESET_PASSWORD_ERR_EXPIRED_TOKEN : String = "ExpiredToken"
+
+pub const SERVER_RESET_PASSWORD_ERR_INVALID_TOKEN : String = "InvalidToken"
+
+pub const SERVER_UPDATE_EMAIL_ERR_EXPIRED_TOKEN : String = "ExpiredToken"
+
+pub const SERVER_UPDATE_EMAIL_ERR_INVALID_TOKEN : String = "InvalidToken"
+
+pub const SERVER_UPDATE_EMAIL_ERR_TOKEN_REQUIRED : String = "TokenRequired"
+
+pub const SYNC_GET_BLOB_ERR_BLOB_NOT_FOUND : String = "BlobNotFound"
+
+pub const SYNC_GET_BLOB_ERR_REPO_DEACTIVATED : String = "RepoDeactivated"
+
+pub const SYNC_GET_BLOB_ERR_REPO_NOT_FOUND : String = "RepoNotFound"
+
+pub const SYNC_GET_BLOB_ERR_REPO_SUSPENDED : String = "RepoSuspended"
+
+pub const SYNC_GET_BLOB_ERR_REPO_TAKENDOWN : String = "RepoTakendown"
+
+pub const SYNC_GET_BLOCKS_ERR_BLOCK_NOT_FOUND : String = "BlockNotFound"
+
+pub const SYNC_GET_BLOCKS_ERR_REPO_DEACTIVATED : String = "RepoDeactivated"
+
+pub const SYNC_GET_BLOCKS_ERR_REPO_NOT_FOUND : String = "RepoNotFound"
+
+pub const SYNC_GET_BLOCKS_ERR_REPO_SUSPENDED : String = "RepoSuspended"
+
+pub const SYNC_GET_BLOCKS_ERR_REPO_TAKENDOWN : String = "RepoTakendown"
+
+pub const SYNC_GET_HEAD_ERR_HEAD_NOT_FOUND : String = "HeadNotFound"
+
+pub const SYNC_GET_HOST_STATUS_ERR_HOST_NOT_FOUND : String = "HostNotFound"
+
+pub const SYNC_GET_LATEST_COMMIT_ERR_REPO_DEACTIVATED : String = "RepoDeactivated"
+
+pub const SYNC_GET_LATEST_COMMIT_ERR_REPO_NOT_FOUND : String = "RepoNotFound"
+
+pub const SYNC_GET_LATEST_COMMIT_ERR_REPO_SUSPENDED : String = "RepoSuspended"
+
+pub const SYNC_GET_LATEST_COMMIT_ERR_REPO_TAKENDOWN : String = "RepoTakendown"
+
+pub const SYNC_GET_RECORD_ERR_RECORD_NOT_FOUND : String = "RecordNotFound"
+
+pub const SYNC_GET_RECORD_ERR_REPO_DEACTIVATED : String = "RepoDeactivated"
+
+pub const SYNC_GET_RECORD_ERR_REPO_NOT_FOUND : String = "RepoNotFound"
+
+pub const SYNC_GET_RECORD_ERR_REPO_SUSPENDED : String = "RepoSuspended"
+
+pub const SYNC_GET_RECORD_ERR_REPO_TAKENDOWN : String = "RepoTakendown"
+
+pub const SYNC_GET_REPO_ERR_REPO_DEACTIVATED : String = "RepoDeactivated"
+
+pub const SYNC_GET_REPO_ERR_REPO_NOT_FOUND : String = "RepoNotFound"
+
+pub const SYNC_GET_REPO_ERR_REPO_SUSPENDED : String = "RepoSuspended"
+
+pub const SYNC_GET_REPO_ERR_REPO_TAKENDOWN : String = "RepoTakendown"
+
+pub const SYNC_GET_REPO_STATUS_ERR_REPO_NOT_FOUND : String = "RepoNotFound"
+
+pub const SYNC_LIST_BLOBS_ERR_REPO_DEACTIVATED : String = "RepoDeactivated"
+
+pub const SYNC_LIST_BLOBS_ERR_REPO_NOT_FOUND : String = "RepoNotFound"
+
+pub const SYNC_LIST_BLOBS_ERR_REPO_SUSPENDED : String = "RepoSuspended"
+
+pub const SYNC_LIST_BLOBS_ERR_REPO_TAKENDOWN : String = "RepoTakendown"
+
+pub const SYNC_REQUEST_CRAWL_ERR_HOST_BANNED : String = "HostBanned"
+
+pub const TEMP_CHECK_HANDLE_AVAILABILITY_ERR_INVALID_EMAIL : String = "InvalidEmail"
+
+pub const TEMP_DEREFERENCE_SCOPE_ERR_INVALID_SCOPE_REFERENCE : String = "InvalidScopeReference"
+
+// Errors
+
+// Types and methods
+pub(all) struct AdminAccountView {
+  did : @syntax.Did
+  handle : @syntax.Handle
+  email : String?
+  related_records : Array[@data.LexValue]?
+  indexed_at : @syntax.Datetime
+  invited_by : ServerInviteCode?
+  invites : Array[ServerInviteCode]?
+  invites_disabled : Bool?
+  email_confirmed_at : @syntax.Datetime?
+  invite_note : String?
+  deactivated_at : @syntax.Datetime?
+  threat_signatures : Array[AdminThreatSignature]?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn AdminAccountView::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn AdminAccountView::new(did~ : @syntax.Did, handle~ : @syntax.Handle, indexed_at~ : @syntax.Datetime, email? : String, related_records? : Array[@data.LexValue], invited_by? : ServerInviteCode, invites? : Array[ServerInviteCode], invites_disabled? : Bool, email_confirmed_at? : @syntax.Datetime, invite_note? : String, deactivated_at? : @syntax.Datetime, threat_signatures? : Array[AdminThreatSignature], extra? : Map[String, @data.LexValue]) -> Self
+pub fn AdminAccountView::to_lex(Self) -> @data.LexValue
+
+pub(all) struct AdminDeleteAccountInput {
+  did : @syntax.Did
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn AdminDeleteAccountInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn AdminDeleteAccountInput::new(did~ : @syntax.Did, extra? : Map[String, @data.LexValue]) -> Self
+pub fn AdminDeleteAccountInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct AdminDisableAccountInvitesInput {
+  account : @syntax.Did
+  note : String?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn AdminDisableAccountInvitesInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn AdminDisableAccountInvitesInput::new(account~ : @syntax.Did, note? : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn AdminDisableAccountInvitesInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct AdminDisableInviteCodesInput {
+  codes : Array[String]?
+  accounts : Array[String]?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn AdminDisableInviteCodesInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn AdminDisableInviteCodesInput::new(codes? : Array[String], accounts? : Array[String], extra? : Map[String, @data.LexValue]) -> Self
+pub fn AdminDisableInviteCodesInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct AdminEnableAccountInvitesInput {
+  account : @syntax.Did
+  note : String?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn AdminEnableAccountInvitesInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn AdminEnableAccountInvitesInput::new(account~ : @syntax.Did, note? : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn AdminEnableAccountInvitesInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct AdminGetAccountInfoParams {
+  did : @syntax.Did
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn AdminGetAccountInfoParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn AdminGetAccountInfoParams::new(did~ : @syntax.Did, extra? : Map[String, @data.LexValue]) -> Self
+pub fn AdminGetAccountInfoParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct AdminGetAccountInfosOutput {
+  infos : Array[AdminAccountView]
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn AdminGetAccountInfosOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn AdminGetAccountInfosOutput::new(infos~ : Array[AdminAccountView], extra? : Map[String, @data.LexValue]) -> Self
+pub fn AdminGetAccountInfosOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct AdminGetAccountInfosParams {
+  dids : Array[@syntax.Did]
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn AdminGetAccountInfosParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn AdminGetAccountInfosParams::new(dids~ : Array[@syntax.Did], extra? : Map[String, @data.LexValue]) -> Self
+pub fn AdminGetAccountInfosParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct AdminGetInviteCodesOutput {
+  cursor : String?
+  codes : Array[ServerInviteCode]
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn AdminGetInviteCodesOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn AdminGetInviteCodesOutput::new(codes~ : Array[ServerInviteCode], cursor? : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn AdminGetInviteCodesOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct AdminGetInviteCodesParams {
+  sort : AdminGetInviteCodesParamsSort?
+  limit : Int64?
+  cursor : String?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn AdminGetInviteCodesParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn AdminGetInviteCodesParams::new(sort? : AdminGetInviteCodesParamsSort, limit? : Int64, cursor? : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn AdminGetInviteCodesParams::to_lex(Self) -> @data.LexValue
+
+pub(all) enum AdminGetInviteCodesParamsSort {
+  Recent
+  Usage
+  Other(String)
+} derive(Eq, @debug.Debug)
+pub fn AdminGetInviteCodesParamsSort::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn AdminGetInviteCodesParamsSort::to_lex(Self) -> @data.LexValue
+pub fn AdminGetInviteCodesParamsSort::to_string(Self) -> String
+
+pub(all) struct AdminGetSubjectStatusOutput {
+  subject : AdminGetSubjectStatusOutputSubjectUnion
+  takedown : AdminStatusAttr?
+  deactivated : AdminStatusAttr?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn AdminGetSubjectStatusOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn AdminGetSubjectStatusOutput::new(subject~ : AdminGetSubjectStatusOutputSubjectUnion, takedown? : AdminStatusAttr, deactivated? : AdminStatusAttr, extra? : Map[String, @data.LexValue]) -> Self
+pub fn AdminGetSubjectStatusOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) enum AdminGetSubjectStatusOutputSubjectUnion {
+  RepoRef(AdminRepoRef)
+  StrongRef(RepoStrongRef)
+  RepoBlobRef(AdminRepoBlobRef)
+  Unknown(type_~ : String, value~ : @data.LexValue)
+} derive(Eq, @debug.Debug)
+pub fn AdminGetSubjectStatusOutputSubjectUnion::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn AdminGetSubjectStatusOutputSubjectUnion::to_lex(Self) -> @data.LexValue
+
+pub(all) struct AdminGetSubjectStatusParams {
+  did : @syntax.Did?
+  uri : @syntax.AtUri?
+  blob : @syntax.Cid?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn AdminGetSubjectStatusParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn AdminGetSubjectStatusParams::new(did? : @syntax.Did, uri? : @syntax.AtUri, blob? : @syntax.Cid, extra? : Map[String, @data.LexValue]) -> Self
+pub fn AdminGetSubjectStatusParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct AdminRepoBlobRef {
+  did : @syntax.Did
+  cid : @syntax.Cid
+  record_uri : @syntax.AtUri?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn AdminRepoBlobRef::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn AdminRepoBlobRef::new(did~ : @syntax.Did, cid~ : @syntax.Cid, record_uri? : @syntax.AtUri, extra? : Map[String, @data.LexValue]) -> Self
+pub fn AdminRepoBlobRef::to_lex(Self) -> @data.LexValue
+
+pub(all) struct AdminRepoRef {
+  did : @syntax.Did
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn AdminRepoRef::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn AdminRepoRef::new(did~ : @syntax.Did, extra? : Map[String, @data.LexValue]) -> Self
+pub fn AdminRepoRef::to_lex(Self) -> @data.LexValue
+
+pub(all) struct AdminSearchAccountsOutput {
+  cursor : String?
+  accounts : Array[AdminAccountView]
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn AdminSearchAccountsOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn AdminSearchAccountsOutput::new(accounts~ : Array[AdminAccountView], cursor? : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn AdminSearchAccountsOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct AdminSearchAccountsParams {
+  email : String?
+  cursor : String?
+  limit : Int64?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn AdminSearchAccountsParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn AdminSearchAccountsParams::new(email? : String, cursor? : String, limit? : Int64, extra? : Map[String, @data.LexValue]) -> Self
+pub fn AdminSearchAccountsParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct AdminSendEmailInput {
+  recipient_did : @syntax.Did
+  content : String
+  subject : String?
+  sender_did : @syntax.Did
+  comment : String?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn AdminSendEmailInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn AdminSendEmailInput::new(recipient_did~ : @syntax.Did, content~ : String, sender_did~ : @syntax.Did, subject? : String, comment? : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn AdminSendEmailInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct AdminSendEmailOutput {
+  sent : Bool
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn AdminSendEmailOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn AdminSendEmailOutput::new(sent~ : Bool, extra? : Map[String, @data.LexValue]) -> Self
+pub fn AdminSendEmailOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct AdminStatusAttr {
+  applied : Bool
+  ref_ : String?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn AdminStatusAttr::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn AdminStatusAttr::new(applied~ : Bool, ref_? : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn AdminStatusAttr::to_lex(Self) -> @data.LexValue
+
+pub(all) struct AdminThreatSignature {
+  property : String
+  value : String
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn AdminThreatSignature::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn AdminThreatSignature::new(property~ : String, value~ : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn AdminThreatSignature::to_lex(Self) -> @data.LexValue
+
+pub(all) struct AdminUpdateAccountEmailInput {
+  account : @syntax.AtIdentifier
+  email : String
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn AdminUpdateAccountEmailInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn AdminUpdateAccountEmailInput::new(account~ : @syntax.AtIdentifier, email~ : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn AdminUpdateAccountEmailInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct AdminUpdateAccountHandleInput {
+  did : @syntax.Did
+  handle : @syntax.Handle
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn AdminUpdateAccountHandleInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn AdminUpdateAccountHandleInput::new(did~ : @syntax.Did, handle~ : @syntax.Handle, extra? : Map[String, @data.LexValue]) -> Self
+pub fn AdminUpdateAccountHandleInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct AdminUpdateAccountPasswordInput {
+  did : @syntax.Did
+  password : String
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn AdminUpdateAccountPasswordInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn AdminUpdateAccountPasswordInput::new(did~ : @syntax.Did, password~ : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn AdminUpdateAccountPasswordInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct AdminUpdateAccountSigningKeyInput {
+  did : @syntax.Did
+  signing_key : @syntax.Did
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn AdminUpdateAccountSigningKeyInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn AdminUpdateAccountSigningKeyInput::new(did~ : @syntax.Did, signing_key~ : @syntax.Did, extra? : Map[String, @data.LexValue]) -> Self
+pub fn AdminUpdateAccountSigningKeyInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct AdminUpdateSubjectStatusInput {
+  subject : AdminGetSubjectStatusOutputSubjectUnion
+  takedown : AdminStatusAttr?
+  deactivated : AdminStatusAttr?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn AdminUpdateSubjectStatusInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn AdminUpdateSubjectStatusInput::new(subject~ : AdminGetSubjectStatusOutputSubjectUnion, takedown? : AdminStatusAttr, deactivated? : AdminStatusAttr, extra? : Map[String, @data.LexValue]) -> Self
+pub fn AdminUpdateSubjectStatusInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct AdminUpdateSubjectStatusOutput {
+  subject : AdminGetSubjectStatusOutputSubjectUnion
+  takedown : AdminStatusAttr?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn AdminUpdateSubjectStatusOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn AdminUpdateSubjectStatusOutput::new(subject~ : AdminGetSubjectStatusOutputSubjectUnion, takedown? : AdminStatusAttr, extra? : Map[String, @data.LexValue]) -> Self
+pub fn AdminUpdateSubjectStatusOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct IdentityGetRecommendedDidCredentialsOutput {
+  rotation_keys : Array[String]?
+  also_known_as : Array[String]?
+  verification_methods : @data.LexValue?
+  services : @data.LexValue?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn IdentityGetRecommendedDidCredentialsOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn IdentityGetRecommendedDidCredentialsOutput::new(rotation_keys? : Array[String], also_known_as? : Array[String], verification_methods? : @data.LexValue, services? : @data.LexValue, extra? : Map[String, @data.LexValue]) -> Self
+pub fn IdentityGetRecommendedDidCredentialsOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct IdentityIdentityInfo {
+  did : @syntax.Did
+  handle : @syntax.Handle
+  did_doc : @data.LexValue
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn IdentityIdentityInfo::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn IdentityIdentityInfo::new(did~ : @syntax.Did, handle~ : @syntax.Handle, did_doc~ : @data.LexValue, extra? : Map[String, @data.LexValue]) -> Self
+pub fn IdentityIdentityInfo::to_lex(Self) -> @data.LexValue
+
+pub(all) struct IdentityRefreshIdentityInput {
+  identifier : @syntax.AtIdentifier
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn IdentityRefreshIdentityInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn IdentityRefreshIdentityInput::new(identifier~ : @syntax.AtIdentifier, extra? : Map[String, @data.LexValue]) -> Self
+pub fn IdentityRefreshIdentityInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct IdentityResolveDidOutput {
+  did_doc : @data.LexValue
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn IdentityResolveDidOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn IdentityResolveDidOutput::new(did_doc~ : @data.LexValue, extra? : Map[String, @data.LexValue]) -> Self
+pub fn IdentityResolveDidOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct IdentityResolveDidParams {
+  did : @syntax.Did
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn IdentityResolveDidParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn IdentityResolveDidParams::new(did~ : @syntax.Did, extra? : Map[String, @data.LexValue]) -> Self
+pub fn IdentityResolveDidParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct IdentityResolveHandleOutput {
+  did : @syntax.Did
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn IdentityResolveHandleOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn IdentityResolveHandleOutput::new(did~ : @syntax.Did, extra? : Map[String, @data.LexValue]) -> Self
+pub fn IdentityResolveHandleOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct IdentityResolveHandleParams {
+  handle : @syntax.Handle
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn IdentityResolveHandleParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn IdentityResolveHandleParams::new(handle~ : @syntax.Handle, extra? : Map[String, @data.LexValue]) -> Self
+pub fn IdentityResolveHandleParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct IdentityResolveIdentityParams {
+  identifier : @syntax.AtIdentifier
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn IdentityResolveIdentityParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn IdentityResolveIdentityParams::new(identifier~ : @syntax.AtIdentifier, extra? : Map[String, @data.LexValue]) -> Self
+pub fn IdentityResolveIdentityParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct IdentitySignPlcOperationInput {
+  token : String?
+  rotation_keys : Array[String]?
+  also_known_as : Array[String]?
+  verification_methods : @data.LexValue?
+  services : @data.LexValue?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn IdentitySignPlcOperationInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn IdentitySignPlcOperationInput::new(token? : String, rotation_keys? : Array[String], also_known_as? : Array[String], verification_methods? : @data.LexValue, services? : @data.LexValue, extra? : Map[String, @data.LexValue]) -> Self
+pub fn IdentitySignPlcOperationInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct IdentitySignPlcOperationOutput {
+  operation : @data.LexValue
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn IdentitySignPlcOperationOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn IdentitySignPlcOperationOutput::new(operation~ : @data.LexValue, extra? : Map[String, @data.LexValue]) -> Self
+pub fn IdentitySignPlcOperationOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct IdentitySubmitPlcOperationInput {
+  operation : @data.LexValue
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn IdentitySubmitPlcOperationInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn IdentitySubmitPlcOperationInput::new(operation~ : @data.LexValue, extra? : Map[String, @data.LexValue]) -> Self
+pub fn IdentitySubmitPlcOperationInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct IdentityUpdateHandleInput {
+  handle : @syntax.Handle
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn IdentityUpdateHandleInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn IdentityUpdateHandleInput::new(handle~ : @syntax.Handle, extra? : Map[String, @data.LexValue]) -> Self
+pub fn IdentityUpdateHandleInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct LabelLabel {
+  ver : Int64?
+  src : @syntax.Did
+  uri : @syntax.Uri
+  cid : @syntax.Cid?
+  val : String
+  neg : Bool?
+  cts : @syntax.Datetime
+  exp : @syntax.Datetime?
+  sig : Bytes?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn LabelLabel::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn LabelLabel::new(src~ : @syntax.Did, uri~ : @syntax.Uri, val~ : String, cts~ : @syntax.Datetime, ver? : Int64, cid? : @syntax.Cid, neg? : Bool, exp? : @syntax.Datetime, sig? : Bytes, extra? : Map[String, @data.LexValue]) -> Self
+pub fn LabelLabel::to_lex(Self) -> @data.LexValue
+
+pub(all) enum LabelLabelValue {
+  Hide
+  Warn
+  NoUnauthenticated
+  Porn
+  Sexual
+  Nudity
+  GraphicMedia
+  Bot
+  Other(String)
+} derive(Eq, @debug.Debug)
+pub fn LabelLabelValue::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn LabelLabelValue::to_lex(Self) -> @data.LexValue
+pub fn LabelLabelValue::to_string(Self) -> String
+
+pub(all) struct LabelLabelValueDefinition {
+  identifier : String
+  severity : LabelLabelValueDefinitionSeverity
+  blurs : LabelLabelValueDefinitionBlurs
+  default_setting : LabelLabelValueDefinitionDefaultSetting?
+  adult_only : Bool?
+  locales : Array[LabelLabelValueDefinitionStrings]
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn LabelLabelValueDefinition::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn LabelLabelValueDefinition::new(identifier~ : String, severity~ : LabelLabelValueDefinitionSeverity, blurs~ : LabelLabelValueDefinitionBlurs, locales~ : Array[LabelLabelValueDefinitionStrings], default_setting? : LabelLabelValueDefinitionDefaultSetting, adult_only? : Bool, extra? : Map[String, @data.LexValue]) -> Self
+pub fn LabelLabelValueDefinition::to_lex(Self) -> @data.LexValue
+
+pub(all) enum LabelLabelValueDefinitionBlurs {
+  Content
+  Media
+  None
+  Other(String)
+} derive(Eq, @debug.Debug)
+pub fn LabelLabelValueDefinitionBlurs::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn LabelLabelValueDefinitionBlurs::to_lex(Self) -> @data.LexValue
+pub fn LabelLabelValueDefinitionBlurs::to_string(Self) -> String
+
+pub(all) enum LabelLabelValueDefinitionDefaultSetting {
+  Ignore
+  Warn
+  Hide
+  Other(String)
+} derive(Eq, @debug.Debug)
+pub fn LabelLabelValueDefinitionDefaultSetting::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn LabelLabelValueDefinitionDefaultSetting::to_lex(Self) -> @data.LexValue
+pub fn LabelLabelValueDefinitionDefaultSetting::to_string(Self) -> String
+
+pub(all) enum LabelLabelValueDefinitionSeverity {
+  Inform
+  Alert
+  None
+  Other(String)
+} derive(Eq, @debug.Debug)
+pub fn LabelLabelValueDefinitionSeverity::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn LabelLabelValueDefinitionSeverity::to_lex(Self) -> @data.LexValue
+pub fn LabelLabelValueDefinitionSeverity::to_string(Self) -> String
+
+pub(all) struct LabelLabelValueDefinitionStrings {
+  lang : @syntax.Language
+  name : String
+  description : String
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn LabelLabelValueDefinitionStrings::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn LabelLabelValueDefinitionStrings::new(lang~ : @syntax.Language, name~ : String, description~ : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn LabelLabelValueDefinitionStrings::to_lex(Self) -> @data.LexValue
+
+pub(all) struct LabelQueryLabelsOutput {
+  cursor : String?
+  labels : Array[LabelLabel]
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn LabelQueryLabelsOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn LabelQueryLabelsOutput::new(labels~ : Array[LabelLabel], cursor? : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn LabelQueryLabelsOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct LabelQueryLabelsParams {
+  uri_patterns : Array[String]
+  sources : Array[@syntax.Did]?
+  limit : Int64?
+  cursor : String?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn LabelQueryLabelsParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn LabelQueryLabelsParams::new(uri_patterns~ : Array[String], sources? : Array[@syntax.Did], limit? : Int64, cursor? : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn LabelQueryLabelsParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct LabelSelfLabel {
+  val : String
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn LabelSelfLabel::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn LabelSelfLabel::new(val~ : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn LabelSelfLabel::to_lex(Self) -> @data.LexValue
+
+pub(all) struct LabelSelfLabels {
+  values : Array[LabelSelfLabel]
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn LabelSelfLabels::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn LabelSelfLabels::new(values~ : Array[LabelSelfLabel], extra? : Map[String, @data.LexValue]) -> Self
+pub fn LabelSelfLabels::to_lex(Self) -> @data.LexValue
+
+pub(all) struct LabelSubscribeLabelsInfo {
+  name : LabelSubscribeLabelsInfoName
+  message : String?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn LabelSubscribeLabelsInfo::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn LabelSubscribeLabelsInfo::new(name~ : LabelSubscribeLabelsInfoName, message? : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn LabelSubscribeLabelsInfo::to_lex(Self) -> @data.LexValue
+
+pub(all) enum LabelSubscribeLabelsInfoName {
+  OutdatedCursor
+  Other(String)
+} derive(Eq, @debug.Debug)
+pub fn LabelSubscribeLabelsInfoName::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn LabelSubscribeLabelsInfoName::to_lex(Self) -> @data.LexValue
+pub fn LabelSubscribeLabelsInfoName::to_string(Self) -> String
+
+pub(all) struct LabelSubscribeLabelsLabels {
+  seq : Int64
+  labels : Array[LabelLabel]
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn LabelSubscribeLabelsLabels::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn LabelSubscribeLabelsLabels::new(seq~ : Int64, labels~ : Array[LabelLabel], extra? : Map[String, @data.LexValue]) -> Self
+pub fn LabelSubscribeLabelsLabels::to_lex(Self) -> @data.LexValue
+
+pub(all) struct LexiconResolveLexiconOutput {
+  cid : @syntax.Cid
+  schema : LexiconSchema
+  uri : @syntax.AtUri
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn LexiconResolveLexiconOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn LexiconResolveLexiconOutput::new(cid~ : @syntax.Cid, schema~ : LexiconSchema, uri~ : @syntax.AtUri, extra? : Map[String, @data.LexValue]) -> Self
+pub fn LexiconResolveLexiconOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct LexiconResolveLexiconParams {
+  nsid : @syntax.Nsid
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn LexiconResolveLexiconParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn LexiconResolveLexiconParams::new(nsid~ : @syntax.Nsid, extra? : Map[String, @data.LexValue]) -> Self
+pub fn LexiconResolveLexiconParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct LexiconSchema {
+  lexicon : Int64
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn LexiconSchema::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn LexiconSchema::new(lexicon~ : Int64, extra? : Map[String, @data.LexValue]) -> Self
+pub fn LexiconSchema::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ModerationCreateReportInput {
+  reason_type : ModerationReasonType
+  reason : String?
+  subject : ModerationCreateReportInputSubjectUnion
+  mod_tool : ModerationCreateReportModTool?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ModerationCreateReportInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ModerationCreateReportInput::new(reason_type~ : ModerationReasonType, subject~ : ModerationCreateReportInputSubjectUnion, reason? : String, mod_tool? : ModerationCreateReportModTool, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ModerationCreateReportInput::to_lex(Self) -> @data.LexValue
+
+pub(all) enum ModerationCreateReportInputSubjectUnion {
+  RepoRef(AdminRepoRef)
+  StrongRef(RepoStrongRef)
+  Unknown(type_~ : String, value~ : @data.LexValue)
+} derive(Eq, @debug.Debug)
+pub fn ModerationCreateReportInputSubjectUnion::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ModerationCreateReportInputSubjectUnion::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ModerationCreateReportModTool {
+  name : String
+  meta : @data.LexValue?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ModerationCreateReportModTool::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ModerationCreateReportModTool::new(name~ : String, meta? : @data.LexValue, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ModerationCreateReportModTool::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ModerationCreateReportOutput {
+  id : Int64
+  reason_type : ModerationReasonType
+  reason : String?
+  subject : ModerationCreateReportInputSubjectUnion
+  reported_by : @syntax.Did
+  created_at : @syntax.Datetime
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ModerationCreateReportOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ModerationCreateReportOutput::new(id~ : Int64, reason_type~ : ModerationReasonType, subject~ : ModerationCreateReportInputSubjectUnion, reported_by~ : @syntax.Did, created_at~ : @syntax.Datetime, reason? : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ModerationCreateReportOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) enum ModerationReasonType {
+  ComAtprotoModerationDefsReasonSpam
+  ComAtprotoModerationDefsReasonViolation
+  ComAtprotoModerationDefsReasonMisleading
+  ComAtprotoModerationDefsReasonSexual
+  ComAtprotoModerationDefsReasonRude
+  ComAtprotoModerationDefsReasonOther
+  ComAtprotoModerationDefsReasonAppeal
+  ToolsOzoneReportDefsReasonAppeal
+  ToolsOzoneReportDefsReasonOther
+  ToolsOzoneReportDefsReasonViolenceAnimal
+  ToolsOzoneReportDefsReasonViolenceThreats
+  ToolsOzoneReportDefsReasonViolenceGraphicContent
+  ToolsOzoneReportDefsReasonViolenceGlorification
+  ToolsOzoneReportDefsReasonViolenceExtremistContent
+  ToolsOzoneReportDefsReasonViolenceTrafficking
+  ToolsOzoneReportDefsReasonViolenceOther
+  ToolsOzoneReportDefsReasonSexualAbuseContent
+  ToolsOzoneReportDefsReasonSexualNCII
+  ToolsOzoneReportDefsReasonSexualDeepfake
+  ToolsOzoneReportDefsReasonSexualAnimal
+  ToolsOzoneReportDefsReasonSexualUnlabeled
+  ToolsOzoneReportDefsReasonSexualOther
+  ToolsOzoneReportDefsReasonChildSafetyCSAM
+  ToolsOzoneReportDefsReasonChildSafetyGroom
+  ToolsOzoneReportDefsReasonChildSafetyPrivacy
+  ToolsOzoneReportDefsReasonChildSafetyHarassment
+  ToolsOzoneReportDefsReasonChildSafetyOther
+  ToolsOzoneReportDefsReasonHarassmentTroll
+  ToolsOzoneReportDefsReasonHarassmentTargeted
+  ToolsOzoneReportDefsReasonHarassmentHateSpeech
+  ToolsOzoneReportDefsReasonHarassmentDoxxing
+  ToolsOzoneReportDefsReasonHarassmentOther
+  ToolsOzoneReportDefsReasonMisleadingBot
+  ToolsOzoneReportDefsReasonMisleadingImpersonation
+  ToolsOzoneReportDefsReasonMisleadingSpam
+  ToolsOzoneReportDefsReasonMisleadingScam
+  ToolsOzoneReportDefsReasonMisleadingElections
+  ToolsOzoneReportDefsReasonMisleadingOther
+  ToolsOzoneReportDefsReasonRuleSiteSecurity
+  ToolsOzoneReportDefsReasonRuleProhibitedSales
+  ToolsOzoneReportDefsReasonRuleBanEvasion
+  ToolsOzoneReportDefsReasonRuleOther
+  ToolsOzoneReportDefsReasonSelfHarmContent
+  ToolsOzoneReportDefsReasonSelfHarmED
+  ToolsOzoneReportDefsReasonSelfHarmStunts
+  ToolsOzoneReportDefsReasonSelfHarmSubstances
+  ToolsOzoneReportDefsReasonSelfHarmOther
+  Other(String)
+} derive(Eq, @debug.Debug)
+pub fn ModerationReasonType::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ModerationReasonType::to_lex(Self) -> @data.LexValue
+pub fn ModerationReasonType::to_string(Self) -> String
+
+pub(all) enum ModerationSubjectType {
+  Account
+  Record
+  Chat
+  Other(String)
+} derive(Eq, @debug.Debug)
+pub fn ModerationSubjectType::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ModerationSubjectType::to_lex(Self) -> @data.LexValue
+pub fn ModerationSubjectType::to_string(Self) -> String
+
+pub(all) struct RepoApplyWritesCreate {
+  collection : @syntax.Nsid
+  rkey : @syntax.RecordKey?
+  value : @data.LexValue
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn RepoApplyWritesCreate::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoApplyWritesCreate::new(collection~ : @syntax.Nsid, value~ : @data.LexValue, rkey? : @syntax.RecordKey, extra? : Map[String, @data.LexValue]) -> Self
+pub fn RepoApplyWritesCreate::to_lex(Self) -> @data.LexValue
+
+pub(all) struct RepoApplyWritesCreateResult {
+  uri : @syntax.AtUri
+  cid : @syntax.Cid
+  validation_status : RepoApplyWritesCreateResultValidationStatus?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn RepoApplyWritesCreateResult::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoApplyWritesCreateResult::new(uri~ : @syntax.AtUri, cid~ : @syntax.Cid, validation_status? : RepoApplyWritesCreateResultValidationStatus, extra? : Map[String, @data.LexValue]) -> Self
+pub fn RepoApplyWritesCreateResult::to_lex(Self) -> @data.LexValue
+
+pub(all) enum RepoApplyWritesCreateResultValidationStatus {
+  Valid
+  Unknown
+  Other(String)
+} derive(Eq, @debug.Debug)
+pub fn RepoApplyWritesCreateResultValidationStatus::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoApplyWritesCreateResultValidationStatus::to_lex(Self) -> @data.LexValue
+pub fn RepoApplyWritesCreateResultValidationStatus::to_string(Self) -> String
+
+pub(all) struct RepoApplyWritesDelete {
+  collection : @syntax.Nsid
+  rkey : @syntax.RecordKey
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn RepoApplyWritesDelete::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoApplyWritesDelete::new(collection~ : @syntax.Nsid, rkey~ : @syntax.RecordKey, extra? : Map[String, @data.LexValue]) -> Self
+pub fn RepoApplyWritesDelete::to_lex(Self) -> @data.LexValue
+
+pub(all) struct RepoApplyWritesDeleteResult {
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn RepoApplyWritesDeleteResult::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoApplyWritesDeleteResult::new(extra? : Map[String, @data.LexValue]) -> Self
+pub fn RepoApplyWritesDeleteResult::to_lex(Self) -> @data.LexValue
+
+pub(all) struct RepoApplyWritesInput {
+  repo : @syntax.AtIdentifier
+  validate : Bool?
+  writes : Array[RepoApplyWritesInputWritesUnion]
+  swap_commit : @syntax.Cid?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn RepoApplyWritesInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoApplyWritesInput::new(repo~ : @syntax.AtIdentifier, writes~ : Array[RepoApplyWritesInputWritesUnion], validate? : Bool, swap_commit? : @syntax.Cid, extra? : Map[String, @data.LexValue]) -> Self
+pub fn RepoApplyWritesInput::to_lex(Self) -> @data.LexValue
+
+pub(all) enum RepoApplyWritesInputWritesUnion {
+  Create(RepoApplyWritesCreate)
+  Update(RepoApplyWritesUpdate)
+  Delete(RepoApplyWritesDelete)
+} derive(Eq, @debug.Debug)
+pub fn RepoApplyWritesInputWritesUnion::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoApplyWritesInputWritesUnion::to_lex(Self) -> @data.LexValue
+
+pub(all) struct RepoApplyWritesOutput {
+  commit : RepoCommitMeta?
+  results : Array[RepoApplyWritesOutputResultsUnion]?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn RepoApplyWritesOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoApplyWritesOutput::new(commit? : RepoCommitMeta, results? : Array[RepoApplyWritesOutputResultsUnion], extra? : Map[String, @data.LexValue]) -> Self
+pub fn RepoApplyWritesOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) enum RepoApplyWritesOutputResultsUnion {
+  CreateResult(RepoApplyWritesCreateResult)
+  UpdateResult(RepoApplyWritesUpdateResult)
+  DeleteResult(RepoApplyWritesDeleteResult)
+} derive(Eq, @debug.Debug)
+pub fn RepoApplyWritesOutputResultsUnion::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoApplyWritesOutputResultsUnion::to_lex(Self) -> @data.LexValue
+
+pub(all) struct RepoApplyWritesUpdate {
+  collection : @syntax.Nsid
+  rkey : @syntax.RecordKey
+  value : @data.LexValue
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn RepoApplyWritesUpdate::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoApplyWritesUpdate::new(collection~ : @syntax.Nsid, rkey~ : @syntax.RecordKey, value~ : @data.LexValue, extra? : Map[String, @data.LexValue]) -> Self
+pub fn RepoApplyWritesUpdate::to_lex(Self) -> @data.LexValue
+
+pub(all) struct RepoApplyWritesUpdateResult {
+  uri : @syntax.AtUri
+  cid : @syntax.Cid
+  validation_status : RepoApplyWritesUpdateResultValidationStatus?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn RepoApplyWritesUpdateResult::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoApplyWritesUpdateResult::new(uri~ : @syntax.AtUri, cid~ : @syntax.Cid, validation_status? : RepoApplyWritesUpdateResultValidationStatus, extra? : Map[String, @data.LexValue]) -> Self
+pub fn RepoApplyWritesUpdateResult::to_lex(Self) -> @data.LexValue
+
+pub(all) enum RepoApplyWritesUpdateResultValidationStatus {
+  Valid
+  Unknown
+  Other(String)
+} derive(Eq, @debug.Debug)
+pub fn RepoApplyWritesUpdateResultValidationStatus::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoApplyWritesUpdateResultValidationStatus::to_lex(Self) -> @data.LexValue
+pub fn RepoApplyWritesUpdateResultValidationStatus::to_string(Self) -> String
+
+pub(all) struct RepoCommitMeta {
+  cid : @syntax.Cid
+  rev : @syntax.Tid
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn RepoCommitMeta::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoCommitMeta::new(cid~ : @syntax.Cid, rev~ : @syntax.Tid, extra? : Map[String, @data.LexValue]) -> Self
+pub fn RepoCommitMeta::to_lex(Self) -> @data.LexValue
+
+pub(all) struct RepoCreateRecordInput {
+  repo : @syntax.AtIdentifier
+  collection : @syntax.Nsid
+  rkey : @syntax.RecordKey?
+  validate : Bool?
+  record : @data.LexValue
+  swap_commit : @syntax.Cid?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn RepoCreateRecordInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoCreateRecordInput::new(repo~ : @syntax.AtIdentifier, collection~ : @syntax.Nsid, record~ : @data.LexValue, rkey? : @syntax.RecordKey, validate? : Bool, swap_commit? : @syntax.Cid, extra? : Map[String, @data.LexValue]) -> Self
+pub fn RepoCreateRecordInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct RepoCreateRecordOutput {
+  uri : @syntax.AtUri
+  cid : @syntax.Cid
+  commit : RepoCommitMeta?
+  validation_status : RepoCreateRecordOutputValidationStatus?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn RepoCreateRecordOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoCreateRecordOutput::new(uri~ : @syntax.AtUri, cid~ : @syntax.Cid, commit? : RepoCommitMeta, validation_status? : RepoCreateRecordOutputValidationStatus, extra? : Map[String, @data.LexValue]) -> Self
+pub fn RepoCreateRecordOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) enum RepoCreateRecordOutputValidationStatus {
+  Valid
+  Unknown
+  Other(String)
+} derive(Eq, @debug.Debug)
+pub fn RepoCreateRecordOutputValidationStatus::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoCreateRecordOutputValidationStatus::to_lex(Self) -> @data.LexValue
+pub fn RepoCreateRecordOutputValidationStatus::to_string(Self) -> String
+
+pub(all) struct RepoDeleteRecordInput {
+  repo : @syntax.AtIdentifier
+  collection : @syntax.Nsid
+  rkey : @syntax.RecordKey
+  swap_record : @syntax.Cid?
+  swap_commit : @syntax.Cid?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn RepoDeleteRecordInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoDeleteRecordInput::new(repo~ : @syntax.AtIdentifier, collection~ : @syntax.Nsid, rkey~ : @syntax.RecordKey, swap_record? : @syntax.Cid, swap_commit? : @syntax.Cid, extra? : Map[String, @data.LexValue]) -> Self
+pub fn RepoDeleteRecordInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct RepoDeleteRecordOutput {
+  commit : RepoCommitMeta?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn RepoDeleteRecordOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoDeleteRecordOutput::new(commit? : RepoCommitMeta, extra? : Map[String, @data.LexValue]) -> Self
+pub fn RepoDeleteRecordOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct RepoDescribeRepoOutput {
+  handle : @syntax.Handle
+  did : @syntax.Did
+  did_doc : @data.LexValue
+  collections : Array[@syntax.Nsid]
+  handle_is_correct : Bool
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn RepoDescribeRepoOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoDescribeRepoOutput::new(handle~ : @syntax.Handle, did~ : @syntax.Did, did_doc~ : @data.LexValue, collections~ : Array[@syntax.Nsid], handle_is_correct~ : Bool, extra? : Map[String, @data.LexValue]) -> Self
+pub fn RepoDescribeRepoOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct RepoDescribeRepoParams {
+  repo : @syntax.AtIdentifier
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn RepoDescribeRepoParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoDescribeRepoParams::new(repo~ : @syntax.AtIdentifier, extra? : Map[String, @data.LexValue]) -> Self
+pub fn RepoDescribeRepoParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct RepoGetRecordOutput {
+  uri : @syntax.AtUri
+  cid : @syntax.Cid?
+  value : @data.LexValue
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn RepoGetRecordOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoGetRecordOutput::new(uri~ : @syntax.AtUri, value~ : @data.LexValue, cid? : @syntax.Cid, extra? : Map[String, @data.LexValue]) -> Self
+pub fn RepoGetRecordOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct RepoGetRecordParams {
+  repo : @syntax.AtIdentifier
+  collection : @syntax.Nsid
+  rkey : @syntax.RecordKey
+  cid : @syntax.Cid?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn RepoGetRecordParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoGetRecordParams::new(repo~ : @syntax.AtIdentifier, collection~ : @syntax.Nsid, rkey~ : @syntax.RecordKey, cid? : @syntax.Cid, extra? : Map[String, @data.LexValue]) -> Self
+pub fn RepoGetRecordParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct RepoListMissingBlobsOutput {
+  cursor : String?
+  blobs : Array[RepoListMissingBlobsRecordBlob]
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn RepoListMissingBlobsOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoListMissingBlobsOutput::new(blobs~ : Array[RepoListMissingBlobsRecordBlob], cursor? : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn RepoListMissingBlobsOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct RepoListMissingBlobsParams {
+  limit : Int64?
+  cursor : String?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn RepoListMissingBlobsParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoListMissingBlobsParams::new(limit? : Int64, cursor? : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn RepoListMissingBlobsParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct RepoListMissingBlobsRecordBlob {
+  cid : @syntax.Cid
+  record_uri : @syntax.AtUri
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn RepoListMissingBlobsRecordBlob::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoListMissingBlobsRecordBlob::new(cid~ : @syntax.Cid, record_uri~ : @syntax.AtUri, extra? : Map[String, @data.LexValue]) -> Self
+pub fn RepoListMissingBlobsRecordBlob::to_lex(Self) -> @data.LexValue
+
+pub(all) struct RepoListRecordsOutput {
+  cursor : String?
+  records : Array[RepoListRecordsRecord]
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn RepoListRecordsOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoListRecordsOutput::new(records~ : Array[RepoListRecordsRecord], cursor? : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn RepoListRecordsOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct RepoListRecordsParams {
+  repo : @syntax.AtIdentifier
+  collection : @syntax.Nsid
+  limit : Int64?
+  cursor : String?
+  reverse : Bool?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn RepoListRecordsParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoListRecordsParams::new(repo~ : @syntax.AtIdentifier, collection~ : @syntax.Nsid, limit? : Int64, cursor? : String, reverse? : Bool, extra? : Map[String, @data.LexValue]) -> Self
+pub fn RepoListRecordsParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct RepoListRecordsRecord {
+  uri : @syntax.AtUri
+  cid : @syntax.Cid
+  value : @data.LexValue
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn RepoListRecordsRecord::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoListRecordsRecord::new(uri~ : @syntax.AtUri, cid~ : @syntax.Cid, value~ : @data.LexValue, extra? : Map[String, @data.LexValue]) -> Self
+pub fn RepoListRecordsRecord::to_lex(Self) -> @data.LexValue
+
+pub(all) struct RepoPutRecordInput {
+  repo : @syntax.AtIdentifier
+  collection : @syntax.Nsid
+  rkey : @syntax.RecordKey
+  validate : Bool?
+  record : @data.LexValue
+  swap_record : @data.Nullable[@syntax.Cid]
+  swap_commit : @syntax.Cid?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn RepoPutRecordInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoPutRecordInput::new(repo~ : @syntax.AtIdentifier, collection~ : @syntax.Nsid, rkey~ : @syntax.RecordKey, record~ : @data.LexValue, validate? : Bool, swap_record? : @data.Nullable[@syntax.Cid], swap_commit? : @syntax.Cid, extra? : Map[String, @data.LexValue]) -> Self
+pub fn RepoPutRecordInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct RepoPutRecordOutput {
+  uri : @syntax.AtUri
+  cid : @syntax.Cid
+  commit : RepoCommitMeta?
+  validation_status : RepoPutRecordOutputValidationStatus?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn RepoPutRecordOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoPutRecordOutput::new(uri~ : @syntax.AtUri, cid~ : @syntax.Cid, commit? : RepoCommitMeta, validation_status? : RepoPutRecordOutputValidationStatus, extra? : Map[String, @data.LexValue]) -> Self
+pub fn RepoPutRecordOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) enum RepoPutRecordOutputValidationStatus {
+  Valid
+  Unknown
+  Other(String)
+} derive(Eq, @debug.Debug)
+pub fn RepoPutRecordOutputValidationStatus::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoPutRecordOutputValidationStatus::to_lex(Self) -> @data.LexValue
+pub fn RepoPutRecordOutputValidationStatus::to_string(Self) -> String
+
+pub(all) struct RepoStrongRef {
+  uri : @syntax.AtUri
+  cid : @syntax.Cid
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn RepoStrongRef::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoStrongRef::new(uri~ : @syntax.AtUri, cid~ : @syntax.Cid, extra? : Map[String, @data.LexValue]) -> Self
+pub fn RepoStrongRef::to_lex(Self) -> @data.LexValue
+
+pub(all) struct RepoUploadBlobOutput {
+  blob : @data.BlobRef
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn RepoUploadBlobOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn RepoUploadBlobOutput::new(blob~ : @data.BlobRef, extra? : Map[String, @data.LexValue]) -> Self
+pub fn RepoUploadBlobOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerCheckAccountStatusOutput {
+  activated : Bool
+  valid_did : Bool
+  repo_commit : @syntax.Cid
+  repo_rev : String
+  repo_blocks : Int64
+  indexed_records : Int64
+  private_state_values : Int64
+  expected_blobs : Int64
+  imported_blobs : Int64
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerCheckAccountStatusOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerCheckAccountStatusOutput::new(activated~ : Bool, valid_did~ : Bool, repo_commit~ : @syntax.Cid, repo_rev~ : String, repo_blocks~ : Int64, indexed_records~ : Int64, private_state_values~ : Int64, expected_blobs~ : Int64, imported_blobs~ : Int64, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerCheckAccountStatusOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerConfirmEmailInput {
+  email : String
+  token : String
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerConfirmEmailInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerConfirmEmailInput::new(email~ : String, token~ : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerConfirmEmailInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerCreateAccountInput {
+  email : String?
+  handle : @syntax.Handle
+  did : @syntax.Did?
+  invite_code : String?
+  verification_code : String?
+  verification_phone : String?
+  password : String?
+  recovery_key : String?
+  plc_op : @data.LexValue?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerCreateAccountInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerCreateAccountInput::new(handle~ : @syntax.Handle, email? : String, did? : @syntax.Did, invite_code? : String, verification_code? : String, verification_phone? : String, password? : String, recovery_key? : String, plc_op? : @data.LexValue, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerCreateAccountInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerCreateAccountOutput {
+  access_jwt : String
+  refresh_jwt : String
+  handle : @syntax.Handle
+  did : @syntax.Did
+  did_doc : @data.LexValue?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerCreateAccountOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerCreateAccountOutput::new(access_jwt~ : String, refresh_jwt~ : String, handle~ : @syntax.Handle, did~ : @syntax.Did, did_doc? : @data.LexValue, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerCreateAccountOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerCreateAppPasswordAppPassword {
+  name : String
+  password : String
+  created_at : @syntax.Datetime
+  privileged : Bool?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerCreateAppPasswordAppPassword::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerCreateAppPasswordAppPassword::new(name~ : String, password~ : String, created_at~ : @syntax.Datetime, privileged? : Bool, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerCreateAppPasswordAppPassword::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerCreateAppPasswordInput {
+  name : String
+  privileged : Bool?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerCreateAppPasswordInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerCreateAppPasswordInput::new(name~ : String, privileged? : Bool, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerCreateAppPasswordInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerCreateInviteCodeInput {
+  use_count : Int64
+  for_account : @syntax.Did?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerCreateInviteCodeInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerCreateInviteCodeInput::new(use_count~ : Int64, for_account? : @syntax.Did, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerCreateInviteCodeInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerCreateInviteCodeOutput {
+  code : String
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerCreateInviteCodeOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerCreateInviteCodeOutput::new(code~ : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerCreateInviteCodeOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerCreateInviteCodesAccountCodes {
+  account : String
+  codes : Array[String]
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerCreateInviteCodesAccountCodes::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerCreateInviteCodesAccountCodes::new(account~ : String, codes~ : Array[String], extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerCreateInviteCodesAccountCodes::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerCreateInviteCodesInput {
+  code_count : Int64
+  use_count : Int64
+  for_accounts : Array[@syntax.Did]?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerCreateInviteCodesInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerCreateInviteCodesInput::new(code_count~ : Int64, use_count~ : Int64, for_accounts? : Array[@syntax.Did], extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerCreateInviteCodesInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerCreateInviteCodesOutput {
+  codes : Array[ServerCreateInviteCodesAccountCodes]
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerCreateInviteCodesOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerCreateInviteCodesOutput::new(codes~ : Array[ServerCreateInviteCodesAccountCodes], extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerCreateInviteCodesOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerCreateSessionInput {
+  identifier : String
+  password : String
+  auth_factor_token : String?
+  allow_takendown : Bool?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerCreateSessionInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerCreateSessionInput::new(identifier~ : String, password~ : String, auth_factor_token? : String, allow_takendown? : Bool, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerCreateSessionInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerCreateSessionOutput {
+  access_jwt : String
+  refresh_jwt : String
+  handle : @syntax.Handle
+  did : @syntax.Did
+  did_doc : @data.LexValue?
+  email : String?
+  email_confirmed : Bool?
+  email_auth_factor : Bool?
+  active : Bool?
+  status : ServerCreateSessionOutputStatus?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerCreateSessionOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerCreateSessionOutput::new(access_jwt~ : String, refresh_jwt~ : String, handle~ : @syntax.Handle, did~ : @syntax.Did, did_doc? : @data.LexValue, email? : String, email_confirmed? : Bool, email_auth_factor? : Bool, active? : Bool, status? : ServerCreateSessionOutputStatus, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerCreateSessionOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) enum ServerCreateSessionOutputStatus {
+  Takendown
+  Suspended
+  Deactivated
+  Other(String)
+} derive(Eq, @debug.Debug)
+pub fn ServerCreateSessionOutputStatus::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerCreateSessionOutputStatus::to_lex(Self) -> @data.LexValue
+pub fn ServerCreateSessionOutputStatus::to_string(Self) -> String
+
+pub(all) struct ServerDeactivateAccountInput {
+  delete_after : @syntax.Datetime?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerDeactivateAccountInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerDeactivateAccountInput::new(delete_after? : @syntax.Datetime, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerDeactivateAccountInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerDeleteAccountInput {
+  did : @syntax.Did
+  password : String
+  token : String
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerDeleteAccountInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerDeleteAccountInput::new(did~ : @syntax.Did, password~ : String, token~ : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerDeleteAccountInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerDescribeServerContact {
+  email : String?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerDescribeServerContact::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerDescribeServerContact::new(email? : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerDescribeServerContact::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerDescribeServerLinks {
+  privacy_policy : @syntax.Uri?
+  terms_of_service : @syntax.Uri?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerDescribeServerLinks::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerDescribeServerLinks::new(privacy_policy? : @syntax.Uri, terms_of_service? : @syntax.Uri, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerDescribeServerLinks::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerDescribeServerOutput {
+  invite_code_required : Bool?
+  phone_verification_required : Bool?
+  blob_upload_limit : Int64?
+  available_user_domains : Array[String]
+  links : ServerDescribeServerLinks?
+  contact : ServerDescribeServerContact?
+  did : @syntax.Did
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerDescribeServerOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerDescribeServerOutput::new(available_user_domains~ : Array[String], did~ : @syntax.Did, invite_code_required? : Bool, phone_verification_required? : Bool, blob_upload_limit? : Int64, links? : ServerDescribeServerLinks, contact? : ServerDescribeServerContact, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerDescribeServerOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerGetAccountInviteCodesOutput {
+  codes : Array[ServerInviteCode]
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerGetAccountInviteCodesOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerGetAccountInviteCodesOutput::new(codes~ : Array[ServerInviteCode], extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerGetAccountInviteCodesOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerGetAccountInviteCodesParams {
+  include_used : Bool?
+  create_available : Bool?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerGetAccountInviteCodesParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerGetAccountInviteCodesParams::new(include_used? : Bool, create_available? : Bool, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerGetAccountInviteCodesParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerGetServiceAuthOutput {
+  token : String
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerGetServiceAuthOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerGetServiceAuthOutput::new(token~ : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerGetServiceAuthOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerGetServiceAuthParams {
+  aud : String
+  exp : Int64?
+  lxm : @syntax.Nsid?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerGetServiceAuthParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerGetServiceAuthParams::new(aud~ : String, exp? : Int64, lxm? : @syntax.Nsid, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerGetServiceAuthParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerGetSessionOutput {
+  handle : @syntax.Handle
+  did : @syntax.Did
+  did_doc : @data.LexValue?
+  email : String?
+  email_confirmed : Bool?
+  email_auth_factor : Bool?
+  active : Bool?
+  status : ServerGetSessionOutputStatus?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerGetSessionOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerGetSessionOutput::new(handle~ : @syntax.Handle, did~ : @syntax.Did, did_doc? : @data.LexValue, email? : String, email_confirmed? : Bool, email_auth_factor? : Bool, active? : Bool, status? : ServerGetSessionOutputStatus, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerGetSessionOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) enum ServerGetSessionOutputStatus {
+  Takendown
+  Suspended
+  Deactivated
+  Other(String)
+} derive(Eq, @debug.Debug)
+pub fn ServerGetSessionOutputStatus::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerGetSessionOutputStatus::to_lex(Self) -> @data.LexValue
+pub fn ServerGetSessionOutputStatus::to_string(Self) -> String
+
+pub(all) struct ServerInviteCode {
+  code : String
+  available : Int64
+  disabled : Bool
+  for_account : String
+  created_by : String
+  created_at : @syntax.Datetime
+  uses : Array[ServerInviteCodeUse]
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerInviteCode::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerInviteCode::new(code~ : String, available~ : Int64, disabled~ : Bool, for_account~ : String, created_by~ : String, created_at~ : @syntax.Datetime, uses~ : Array[ServerInviteCodeUse], extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerInviteCode::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerInviteCodeUse {
+  used_by : @syntax.Did
+  used_at : @syntax.Datetime
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerInviteCodeUse::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerInviteCodeUse::new(used_by~ : @syntax.Did, used_at~ : @syntax.Datetime, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerInviteCodeUse::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerListAppPasswordsAppPassword {
+  name : String
+  created_at : @syntax.Datetime
+  privileged : Bool?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerListAppPasswordsAppPassword::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerListAppPasswordsAppPassword::new(name~ : String, created_at~ : @syntax.Datetime, privileged? : Bool, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerListAppPasswordsAppPassword::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerListAppPasswordsOutput {
+  passwords : Array[ServerListAppPasswordsAppPassword]
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerListAppPasswordsOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerListAppPasswordsOutput::new(passwords~ : Array[ServerListAppPasswordsAppPassword], extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerListAppPasswordsOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerRefreshSessionOutput {
+  access_jwt : String
+  refresh_jwt : String
+  handle : @syntax.Handle
+  did : @syntax.Did
+  did_doc : @data.LexValue?
+  email : String?
+  email_confirmed : Bool?
+  email_auth_factor : Bool?
+  active : Bool?
+  status : ServerRefreshSessionOutputStatus?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerRefreshSessionOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerRefreshSessionOutput::new(access_jwt~ : String, refresh_jwt~ : String, handle~ : @syntax.Handle, did~ : @syntax.Did, did_doc? : @data.LexValue, email? : String, email_confirmed? : Bool, email_auth_factor? : Bool, active? : Bool, status? : ServerRefreshSessionOutputStatus, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerRefreshSessionOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) enum ServerRefreshSessionOutputStatus {
+  Takendown
+  Suspended
+  Deactivated
+  Other(String)
+} derive(Eq, @debug.Debug)
+pub fn ServerRefreshSessionOutputStatus::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerRefreshSessionOutputStatus::to_lex(Self) -> @data.LexValue
+pub fn ServerRefreshSessionOutputStatus::to_string(Self) -> String
+
+pub(all) struct ServerRequestEmailUpdateOutput {
+  token_required : Bool
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerRequestEmailUpdateOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerRequestEmailUpdateOutput::new(token_required~ : Bool, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerRequestEmailUpdateOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerRequestPasswordResetInput {
+  email : String
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerRequestPasswordResetInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerRequestPasswordResetInput::new(email~ : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerRequestPasswordResetInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerReserveSigningKeyInput {
+  did : @syntax.Did?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerReserveSigningKeyInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerReserveSigningKeyInput::new(did? : @syntax.Did, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerReserveSigningKeyInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerReserveSigningKeyOutput {
+  signing_key : String
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerReserveSigningKeyOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerReserveSigningKeyOutput::new(signing_key~ : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerReserveSigningKeyOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerResetPasswordInput {
+  token : String
+  password : String
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerResetPasswordInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerResetPasswordInput::new(token~ : String, password~ : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerResetPasswordInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerRevokeAppPasswordInput {
+  name : String
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerRevokeAppPasswordInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerRevokeAppPasswordInput::new(name~ : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerRevokeAppPasswordInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct ServerUpdateEmailInput {
+  email : String
+  email_auth_factor : Bool?
+  token : String?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn ServerUpdateEmailInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn ServerUpdateEmailInput::new(email~ : String, email_auth_factor? : Bool, token? : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn ServerUpdateEmailInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct SyncGetBlobParams {
+  did : @syntax.Did
+  cid : @syntax.Cid
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncGetBlobParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncGetBlobParams::new(did~ : @syntax.Did, cid~ : @syntax.Cid, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncGetBlobParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct SyncGetBlocksParams {
+  did : @syntax.Did
+  cids : Array[@syntax.Cid]
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncGetBlocksParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncGetBlocksParams::new(did~ : @syntax.Did, cids~ : Array[@syntax.Cid], extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncGetBlocksParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct SyncGetCheckoutParams {
+  did : @syntax.Did
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncGetCheckoutParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncGetCheckoutParams::new(did~ : @syntax.Did, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncGetCheckoutParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct SyncGetHeadOutput {
+  root : @syntax.Cid
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncGetHeadOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncGetHeadOutput::new(root~ : @syntax.Cid, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncGetHeadOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct SyncGetHeadParams {
+  did : @syntax.Did
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncGetHeadParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncGetHeadParams::new(did~ : @syntax.Did, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncGetHeadParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct SyncGetHostStatusOutput {
+  hostname : String
+  seq : Int64?
+  account_count : Int64?
+  status : SyncHostStatus?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncGetHostStatusOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncGetHostStatusOutput::new(hostname~ : String, seq? : Int64, account_count? : Int64, status? : SyncHostStatus, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncGetHostStatusOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct SyncGetHostStatusParams {
+  hostname : String
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncGetHostStatusParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncGetHostStatusParams::new(hostname~ : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncGetHostStatusParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct SyncGetLatestCommitOutput {
+  cid : @syntax.Cid
+  rev : @syntax.Tid
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncGetLatestCommitOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncGetLatestCommitOutput::new(cid~ : @syntax.Cid, rev~ : @syntax.Tid, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncGetLatestCommitOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct SyncGetLatestCommitParams {
+  did : @syntax.Did
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncGetLatestCommitParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncGetLatestCommitParams::new(did~ : @syntax.Did, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncGetLatestCommitParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct SyncGetRecordParams {
+  did : @syntax.Did
+  collection : @syntax.Nsid
+  rkey : @syntax.RecordKey
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncGetRecordParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncGetRecordParams::new(did~ : @syntax.Did, collection~ : @syntax.Nsid, rkey~ : @syntax.RecordKey, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncGetRecordParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct SyncGetRepoParams {
+  did : @syntax.Did
+  since : @syntax.Tid?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncGetRepoParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncGetRepoParams::new(did~ : @syntax.Did, since? : @syntax.Tid, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncGetRepoParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct SyncGetRepoStatusOutput {
+  did : @syntax.Did
+  active : Bool
+  status : SyncGetRepoStatusOutputStatus?
+  rev : @syntax.Tid?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncGetRepoStatusOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncGetRepoStatusOutput::new(did~ : @syntax.Did, active~ : Bool, status? : SyncGetRepoStatusOutputStatus, rev? : @syntax.Tid, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncGetRepoStatusOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) enum SyncGetRepoStatusOutputStatus {
+  Takendown
+  Suspended
+  Deleted
+  Deactivated
+  Desynchronized
+  Throttled
+  Other(String)
+} derive(Eq, @debug.Debug)
+pub fn SyncGetRepoStatusOutputStatus::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncGetRepoStatusOutputStatus::to_lex(Self) -> @data.LexValue
+pub fn SyncGetRepoStatusOutputStatus::to_string(Self) -> String
+
+pub(all) struct SyncGetRepoStatusParams {
+  did : @syntax.Did
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncGetRepoStatusParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncGetRepoStatusParams::new(did~ : @syntax.Did, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncGetRepoStatusParams::to_lex(Self) -> @data.LexValue
+
+pub(all) enum SyncHostStatus {
+  Active
+  Idle
+  Offline
+  Throttled
+  Banned
+  Other(String)
+} derive(Eq, @debug.Debug)
+pub fn SyncHostStatus::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncHostStatus::to_lex(Self) -> @data.LexValue
+pub fn SyncHostStatus::to_string(Self) -> String
+
+pub(all) struct SyncListBlobsOutput {
+  cursor : String?
+  cids : Array[@syntax.Cid]
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncListBlobsOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncListBlobsOutput::new(cids~ : Array[@syntax.Cid], cursor? : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncListBlobsOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct SyncListBlobsParams {
+  did : @syntax.Did
+  since : @syntax.Tid?
+  limit : Int64?
+  cursor : String?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncListBlobsParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncListBlobsParams::new(did~ : @syntax.Did, since? : @syntax.Tid, limit? : Int64, cursor? : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncListBlobsParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct SyncListHostsHost {
+  hostname : String
+  seq : Int64?
+  account_count : Int64?
+  status : SyncHostStatus?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncListHostsHost::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncListHostsHost::new(hostname~ : String, seq? : Int64, account_count? : Int64, status? : SyncHostStatus, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncListHostsHost::to_lex(Self) -> @data.LexValue
+
+pub(all) struct SyncListHostsOutput {
+  cursor : String?
+  hosts : Array[SyncListHostsHost]
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncListHostsOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncListHostsOutput::new(hosts~ : Array[SyncListHostsHost], cursor? : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncListHostsOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct SyncListHostsParams {
+  limit : Int64?
+  cursor : String?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncListHostsParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncListHostsParams::new(limit? : Int64, cursor? : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncListHostsParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct SyncListReposByCollectionOutput {
+  cursor : String?
+  repos : Array[SyncListReposByCollectionRepo]
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncListReposByCollectionOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncListReposByCollectionOutput::new(repos~ : Array[SyncListReposByCollectionRepo], cursor? : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncListReposByCollectionOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct SyncListReposByCollectionParams {
+  collection : @syntax.Nsid
+  limit : Int64?
+  cursor : String?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncListReposByCollectionParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncListReposByCollectionParams::new(collection~ : @syntax.Nsid, limit? : Int64, cursor? : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncListReposByCollectionParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct SyncListReposByCollectionRepo {
+  did : @syntax.Did
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncListReposByCollectionRepo::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncListReposByCollectionRepo::new(did~ : @syntax.Did, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncListReposByCollectionRepo::to_lex(Self) -> @data.LexValue
+
+pub(all) struct SyncListReposOutput {
+  cursor : String?
+  repos : Array[SyncListReposRepo]
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncListReposOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncListReposOutput::new(repos~ : Array[SyncListReposRepo], cursor? : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncListReposOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct SyncListReposParams {
+  limit : Int64?
+  cursor : String?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncListReposParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncListReposParams::new(limit? : Int64, cursor? : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncListReposParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct SyncListReposRepo {
+  did : @syntax.Did
+  head : @syntax.Cid
+  rev : @syntax.Tid
+  active : Bool?
+  status : SyncListReposRepoStatus?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncListReposRepo::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncListReposRepo::new(did~ : @syntax.Did, head~ : @syntax.Cid, rev~ : @syntax.Tid, active? : Bool, status? : SyncListReposRepoStatus, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncListReposRepo::to_lex(Self) -> @data.LexValue
+
+pub(all) enum SyncListReposRepoStatus {
+  Takendown
+  Suspended
+  Deleted
+  Deactivated
+  Desynchronized
+  Throttled
+  Other(String)
+} derive(Eq, @debug.Debug)
+pub fn SyncListReposRepoStatus::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncListReposRepoStatus::to_lex(Self) -> @data.LexValue
+pub fn SyncListReposRepoStatus::to_string(Self) -> String
+
+pub(all) struct SyncNotifyOfUpdateInput {
+  hostname : String
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncNotifyOfUpdateInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncNotifyOfUpdateInput::new(hostname~ : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncNotifyOfUpdateInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct SyncRequestCrawlInput {
+  hostname : String
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncRequestCrawlInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncRequestCrawlInput::new(hostname~ : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncRequestCrawlInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct SyncSubscribeReposAccount {
+  seq : Int64
+  did : @syntax.Did
+  time : @syntax.Datetime
+  active : Bool
+  status : SyncSubscribeReposAccountStatus?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncSubscribeReposAccount::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncSubscribeReposAccount::new(seq~ : Int64, did~ : @syntax.Did, time~ : @syntax.Datetime, active~ : Bool, status? : SyncSubscribeReposAccountStatus, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncSubscribeReposAccount::to_lex(Self) -> @data.LexValue
+
+pub(all) enum SyncSubscribeReposAccountStatus {
+  Takendown
+  Suspended
+  Deleted
+  Deactivated
+  Desynchronized
+  Throttled
+  Other(String)
+} derive(Eq, @debug.Debug)
+pub fn SyncSubscribeReposAccountStatus::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncSubscribeReposAccountStatus::to_lex(Self) -> @data.LexValue
+pub fn SyncSubscribeReposAccountStatus::to_string(Self) -> String
+
+pub(all) struct SyncSubscribeReposCommit {
+  seq : Int64
+  rebase : Bool
+  too_big : Bool
+  repo : @syntax.Did
+  commit : @syntax.Cid
+  rev : @syntax.Tid
+  since : @data.Nullable[@syntax.Tid]
+  blocks : Bytes
+  ops : Array[SyncSubscribeReposRepoOp]
+  blobs : Array[@syntax.Cid]
+  prev_data : @syntax.Cid?
+  time : @syntax.Datetime
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncSubscribeReposCommit::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncSubscribeReposCommit::new(seq~ : Int64, rebase~ : Bool, too_big~ : Bool, repo~ : @syntax.Did, commit~ : @syntax.Cid, rev~ : @syntax.Tid, blocks~ : Bytes, ops~ : Array[SyncSubscribeReposRepoOp], blobs~ : Array[@syntax.Cid], time~ : @syntax.Datetime, since? : @data.Nullable[@syntax.Tid], prev_data? : @syntax.Cid, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncSubscribeReposCommit::to_lex(Self) -> @data.LexValue
+
+pub(all) struct SyncSubscribeReposIdentity {
+  seq : Int64
+  did : @syntax.Did
+  time : @syntax.Datetime
+  handle : @syntax.Handle?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncSubscribeReposIdentity::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncSubscribeReposIdentity::new(seq~ : Int64, did~ : @syntax.Did, time~ : @syntax.Datetime, handle? : @syntax.Handle, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncSubscribeReposIdentity::to_lex(Self) -> @data.LexValue
+
+pub(all) struct SyncSubscribeReposInfo {
+  name : SyncSubscribeReposInfoName
+  message : String?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncSubscribeReposInfo::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncSubscribeReposInfo::new(name~ : SyncSubscribeReposInfoName, message? : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncSubscribeReposInfo::to_lex(Self) -> @data.LexValue
+
+pub(all) enum SyncSubscribeReposInfoName {
+  OutdatedCursor
+  Other(String)
+} derive(Eq, @debug.Debug)
+pub fn SyncSubscribeReposInfoName::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncSubscribeReposInfoName::to_lex(Self) -> @data.LexValue
+pub fn SyncSubscribeReposInfoName::to_string(Self) -> String
+
+pub(all) struct SyncSubscribeReposRepoOp {
+  action : SyncSubscribeReposRepoOpAction
+  path : String
+  cid : @data.Nullable[@syntax.Cid]
+  prev : @syntax.Cid?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncSubscribeReposRepoOp::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncSubscribeReposRepoOp::new(action~ : SyncSubscribeReposRepoOpAction, path~ : String, cid? : @data.Nullable[@syntax.Cid], prev? : @syntax.Cid, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncSubscribeReposRepoOp::to_lex(Self) -> @data.LexValue
+
+pub(all) enum SyncSubscribeReposRepoOpAction {
+  Create
+  Update
+  Delete
+  Other(String)
+} derive(Eq, @debug.Debug)
+pub fn SyncSubscribeReposRepoOpAction::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncSubscribeReposRepoOpAction::to_lex(Self) -> @data.LexValue
+pub fn SyncSubscribeReposRepoOpAction::to_string(Self) -> String
+
+pub(all) struct SyncSubscribeReposSync {
+  seq : Int64
+  did : @syntax.Did
+  blocks : Bytes
+  rev : String
+  time : @syntax.Datetime
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn SyncSubscribeReposSync::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn SyncSubscribeReposSync::new(seq~ : Int64, did~ : @syntax.Did, blocks~ : Bytes, rev~ : String, time~ : @syntax.Datetime, extra? : Map[String, @data.LexValue]) -> Self
+pub fn SyncSubscribeReposSync::to_lex(Self) -> @data.LexValue
+
+pub(all) struct TempAddReservedHandleInput {
+  handle : String
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn TempAddReservedHandleInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn TempAddReservedHandleInput::new(handle~ : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn TempAddReservedHandleInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct TempAddReservedHandleOutput {
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn TempAddReservedHandleOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn TempAddReservedHandleOutput::new(extra? : Map[String, @data.LexValue]) -> Self
+pub fn TempAddReservedHandleOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct TempCheckHandleAvailabilityOutput {
+  handle : @syntax.Handle
+  result : TempCheckHandleAvailabilityOutputResultUnion
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn TempCheckHandleAvailabilityOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn TempCheckHandleAvailabilityOutput::new(handle~ : @syntax.Handle, result~ : TempCheckHandleAvailabilityOutputResultUnion, extra? : Map[String, @data.LexValue]) -> Self
+pub fn TempCheckHandleAvailabilityOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) enum TempCheckHandleAvailabilityOutputResultUnion {
+  ResultAvailable(TempCheckHandleAvailabilityResultAvailable)
+  ResultUnavailable(TempCheckHandleAvailabilityResultUnavailable)
+  Unknown(type_~ : String, value~ : @data.LexValue)
+} derive(Eq, @debug.Debug)
+pub fn TempCheckHandleAvailabilityOutputResultUnion::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn TempCheckHandleAvailabilityOutputResultUnion::to_lex(Self) -> @data.LexValue
+
+pub(all) struct TempCheckHandleAvailabilityParams {
+  handle : @syntax.Handle
+  email : String?
+  birth_date : @syntax.Datetime?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn TempCheckHandleAvailabilityParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn TempCheckHandleAvailabilityParams::new(handle~ : @syntax.Handle, email? : String, birth_date? : @syntax.Datetime, extra? : Map[String, @data.LexValue]) -> Self
+pub fn TempCheckHandleAvailabilityParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct TempCheckHandleAvailabilityResultAvailable {
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn TempCheckHandleAvailabilityResultAvailable::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn TempCheckHandleAvailabilityResultAvailable::new(extra? : Map[String, @data.LexValue]) -> Self
+pub fn TempCheckHandleAvailabilityResultAvailable::to_lex(Self) -> @data.LexValue
+
+pub(all) struct TempCheckHandleAvailabilityResultUnavailable {
+  suggestions : Array[TempCheckHandleAvailabilitySuggestion]
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn TempCheckHandleAvailabilityResultUnavailable::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn TempCheckHandleAvailabilityResultUnavailable::new(suggestions~ : Array[TempCheckHandleAvailabilitySuggestion], extra? : Map[String, @data.LexValue]) -> Self
+pub fn TempCheckHandleAvailabilityResultUnavailable::to_lex(Self) -> @data.LexValue
+
+pub(all) struct TempCheckHandleAvailabilitySuggestion {
+  handle : @syntax.Handle
+  method_ : String
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn TempCheckHandleAvailabilitySuggestion::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn TempCheckHandleAvailabilitySuggestion::new(handle~ : @syntax.Handle, method_~ : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn TempCheckHandleAvailabilitySuggestion::to_lex(Self) -> @data.LexValue
+
+pub(all) struct TempCheckSignupQueueOutput {
+  activated : Bool
+  place_in_queue : Int64?
+  estimated_time_ms : Int64?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn TempCheckSignupQueueOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn TempCheckSignupQueueOutput::new(activated~ : Bool, place_in_queue? : Int64, estimated_time_ms? : Int64, extra? : Map[String, @data.LexValue]) -> Self
+pub fn TempCheckSignupQueueOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct TempDereferenceScopeOutput {
+  scope : String
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn TempDereferenceScopeOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn TempDereferenceScopeOutput::new(scope~ : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn TempDereferenceScopeOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct TempDereferenceScopeParams {
+  scope : String
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn TempDereferenceScopeParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn TempDereferenceScopeParams::new(scope~ : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn TempDereferenceScopeParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct TempFetchLabelsOutput {
+  labels : Array[LabelLabel]
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn TempFetchLabelsOutput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn TempFetchLabelsOutput::new(labels~ : Array[LabelLabel], extra? : Map[String, @data.LexValue]) -> Self
+pub fn TempFetchLabelsOutput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct TempFetchLabelsParams {
+  since : Int64?
+  limit : Int64?
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn TempFetchLabelsParams::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn TempFetchLabelsParams::new(since? : Int64, limit? : Int64, extra? : Map[String, @data.LexValue]) -> Self
+pub fn TempFetchLabelsParams::to_lex(Self) -> @data.LexValue
+
+pub(all) struct TempRequestPhoneVerificationInput {
+  phone_number : String
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn TempRequestPhoneVerificationInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn TempRequestPhoneVerificationInput::new(phone_number~ : String, extra? : Map[String, @data.LexValue]) -> Self
+pub fn TempRequestPhoneVerificationInput::to_lex(Self) -> @data.LexValue
+
+pub(all) struct TempRevokeAccountCredentialsInput {
+  account : @syntax.AtIdentifier
+  extra : Map[String, @data.LexValue]
+} derive(Eq, @debug.Debug)
+pub fn TempRevokeAccountCredentialsInput::from_lex(@data.LexValue, String) -> Self raise @data.DecodeError
+pub fn TempRevokeAccountCredentialsInput::new(account~ : @syntax.AtIdentifier, extra? : Map[String, @data.LexValue]) -> Self
+pub fn TempRevokeAccountCredentialsInput::to_lex(Self) -> @data.LexValue
+
+// Type aliases
+
+// Traits
