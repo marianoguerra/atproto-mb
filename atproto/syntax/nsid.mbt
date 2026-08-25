@@ -104,7 +104,7 @@ pub fn Nsid::parse(nsid : String) -> Nsid raise SyntaxError {
 /// is the form you would look up or check a certificate against.
 pub fn Nsid::authority(self : Self) -> String {
   let segments = self.0.split(".").collect()
-  let b = StringBuilder::new(size_hint=self.0.length())
+  let b = StringBuilder(size_hint=self.0.length())
   // Every segment but the last, in reverse.
   for i = segments.length() - 2; i >= 0; i = i - 1 {
     b.write_string(segments[i].to_owned())

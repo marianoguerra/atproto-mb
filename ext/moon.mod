@@ -20,6 +20,6 @@ description = "Lexicon code generator, vendored lexicons, recorded-response conf
 import {
   "marianoguerra/atproto@0.1.0",
   "marianoguerra/atproto-http@0.1.0",
-  "moonbitlang/async@0.20.4",
+  "moonbitlang/async@0.21.0",
   "moonbitlang/x@0.4.49",
 }

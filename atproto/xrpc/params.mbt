@@ -91,7 +91,7 @@ pub fn Params::put_strings(
 /// send. An empty array contributes nothing at all, which matches the reference
 /// implementation -- `?tags=` would mean a tag that is the empty string.
 pub fn Params::encode(self : Self) -> String {
-  let out = StringBuilder::new()
+  let out = StringBuilder()
   let mut first = true
   fn append(key : String, value : String) -> Unit {
     if !first {
@@ -145,7 +145,7 @@ fn bool_to_wire(value : Bool) -> String {
 /// accent in it, and then the query silently matches nothing.
 pub fn percent_encode(text : String) -> String {
   let bytes = @utf8.encode(text)
-  let out = StringBuilder::new(size_hint=bytes.length())
+  let out = StringBuilder(size_hint=bytes.length())
   for i = 0; i < bytes.length(); i = i + 1 {
     let byte = bytes[i].to_int()
     if is_unreserved(byte) {

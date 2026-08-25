@@ -46,7 +46,7 @@ fn Registry::declare_union(
   let name = owner + pascal_case(field) + "Union"
   self.claim(package_name, name, "\{current}#\{field} (union)")
   table[key] = name
-  let out = StringBuilder::new()
+  let out = StringBuilder()
   out.write_string("///|\n")
   out.write_string(
     "/// A \{if closed { "closed" } else { "open" }} union: \{sorted.join(", ")}.\n",
@@ -212,7 +212,7 @@ fn Registry::declare_string_enum(
     }
     seen[ident] = value
   }
-  let out = StringBuilder::new()
+  let out = StringBuilder()
   out.write_string("///|\n")
   if open {
     out.write_string(
@@ -479,7 +479,7 @@ fn wrap_comment(text : String) -> Array[String] {
     .replace_all(old="\r", new=" ")
   let words = cleaned.split(" ").collect()
   let lines = []
-  let current = StringBuilder::new()
+  let current = StringBuilder()
   let mut length = 0
   for word in words {
     let w = word.to_owned()

@@ -54,7 +54,7 @@ let did_invalid : String =
 
 ///|
 fn repeat_v(n : Int) -> String {
-  let b = StringBuilder::new(size_hint=n)
+  let b = StringBuilder(size_hint=n)
   for _ in 0..<n {
     b.write_char('v')
   }

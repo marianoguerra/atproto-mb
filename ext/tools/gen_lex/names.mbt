@@ -52,7 +52,7 @@ pub fn namespace_of(nsid : String) -> Namespace? {
 /// `RepoStrongRef` rather than `RepoStrongRefMain`.
 pub fn type_name(nsid : String, def_name : String) -> String {
   let segments = nsid.split(".").collect()
-  let out = StringBuilder::new()
+  let out = StringBuilder()
   // Skip the two-segment module prefix.
   let mut i = 2
   while i < segments.length() {
@@ -78,7 +78,7 @@ pub fn type_name(nsid : String, def_name : String) -> String {
 /// Only the FIRST character is forced upper; the rest is left alone, so
 /// `fooBarV2` keeps its capitals and does not become `Foobarv2`.
 pub fn pascal_case(text : String) -> String {
-  let out = StringBuilder::new(size_hint=text.length())
+  let out = StringBuilder(size_hint=text.length())
   let mut upper_next = true
   for c in text.iter() {
     if c == '-' || c == '_' || c == '.' {
@@ -104,7 +104,7 @@ pub fn pascal_case(text : String) -> String {
 /// The wire spelling is kept separately, so nothing about this is lossy -- the
 /// generated `to_string` returns the original.
 pub fn variant_ident(value : String) -> String {
-  let out = StringBuilder::new(size_hint=value.length())
+  let out = StringBuilder(size_hint=value.length())
   let mut upper_next = true
   for c in value.iter() {
     let alnum = (c >= 'a' && c <= 'z') ||
@@ -136,7 +136,7 @@ pub fn variant_ident(value : String) -> String {
 /// `get_upload_url_external` rather than `get_upload_u_r_l_external`.
 pub fn snake_case(text : String) -> String {
   let chars = text.iter().collect()
-  let out = StringBuilder::new(size_hint=text.length() + 4)
+  let out = StringBuilder(size_hint=text.length() + 4)
   for i = 0; i < chars.length(); i = i + 1 {
     let c = chars[i]
     if c == '-' || c == '.' {
@@ -176,7 +176,7 @@ pub fn snake_case(text : String) -> String {
 /// `createRecord`s.
 pub fn method_name(nsid : String) -> String {
   let segments = nsid.split(".").collect()
-  let out = StringBuilder::new()
+  let out = StringBuilder()
   let mut i = 2
   while i < segments.length() {
     if i > 2 {
@@ -281,7 +281,7 @@ fn to_upper(c : Char) -> Char {
 /// reader can find the schema a type came from.
 pub fn file_name(nsid : String) -> String {
   let segments = nsid.split(".").collect()
-  let out = StringBuilder::new()
+  let out = StringBuilder()
   let mut i = 2
   while i < segments.length() {
     if i > 2 {

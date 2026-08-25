@@ -47,10 +47,15 @@ pub impl @xrpc.Transport for HttpTransport with fn send(self, request) {
   // computes it from the body it is handed, and sending both risks two
   // conflicting headers on the wire. `@xrpc` sets it anyway so that a caller
   // inspecting a request can see what it would send.
-  let headers : Map[String, String] = Map([])
+  //
+  // Built in `@http`'s own spelling: it keys headers by `CaseInsensitiveString`
+  // since async 0.21.0, and `@xrpc.HttpRequest` is transport-neutral, so this
+  // is where the two meet. The drop test reads the plain name, which is what
+  // `@xrpc` writes.
+  let headers : Map[@http.CaseInsensitiveString, String] = Map([])
   for name, value in request.headers {
     if name != "content-length" {
-      headers[name] = value
+      headers[@http.CaseInsensitiveString(name)] = value
     }
   }
 
@@ -73,7 +78,8 @@ pub impl @xrpc.Transport for HttpTransport with fn send(self, request) {
   // rate-limit backoff.
   let out : Map[String, String] = Map([])
   for name, value in response.headers {
-    out[name.to_lower()] = value
+    let @http.CaseInsensitiveString(n) = name
+    out[n.to_lower()] = value
   }
 
   // The body is read as BYTES, not text. `getBlob` and `getRepo` return images

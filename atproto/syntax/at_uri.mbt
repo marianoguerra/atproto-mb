@@ -48,7 +48,7 @@ pub impl Show for AtUri with fn output(self, logger) {
 
 ///|
 pub fn AtUri::to_string(self : Self) -> String {
-  let b = StringBuilder::new()
+  let b = StringBuilder()
   b.write_string("at://")
   b.write_string(self.authority.to_string())
   match self.path {

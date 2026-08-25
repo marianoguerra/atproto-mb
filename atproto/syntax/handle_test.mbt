@@ -150,7 +150,7 @@ let handle_invalid : String =
 
 ///|
 fn repeat_str(s : String, n : Int) -> String {
-  let b = StringBuilder::new()
+  let b = StringBuilder()
   for _ in 0..<n {
     b.write_string(s)
   }

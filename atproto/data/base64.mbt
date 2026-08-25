@@ -34,7 +34,7 @@ fn b64_digit(unit : UInt16) -> Int? {
 
 ///|
 pub fn base64_encode(bytes : Bytes) -> String {
-  let b = StringBuilder::new(size_hint=(bytes.length() + 2) / 3 * 4)
+  let b = StringBuilder(size_hint=(bytes.length() + 2) / 3 * 4)
   let mut i = 0
   while i + 2 < bytes.length() {
     let chunk = (bytes[i].to_int() << 16) |

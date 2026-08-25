@@ -316,7 +316,7 @@ fn pad(value : Int, width : Int) -> String {
   if digits.length() >= width {
     return digits
   }
-  let b = StringBuilder::new(size_hint=width)
+  let b = StringBuilder(size_hint=width)
   for _ in 0..<(width - digits.length()) {
     b.write_char('0')
   }
