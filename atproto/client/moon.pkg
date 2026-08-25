@@ -19,3 +19,21 @@ import {
 import {
   "moonbitlang/core/test",
 } for "test"
+
+// -92 is `fragile_catch_all`, and it fires on ONE handler here:
+// `refresh_session` inspects the failure before re-raising it, because an
+// XRPC refusal means this session is dead and a network failure does not.
+//
+// The lint's own rewrite is `errdefer`, which takes a block and no error
+// binding — so it cannot express a handler that reads the error, and the
+// lint says as much ("if your handler needs to inspect `err` ... leave only
+// the error inspecting part in `catch`"). That is exactly what is left here:
+// the inspection IS the whole body, and there is no cleanup to move out.
+//
+// Its forward-looking half is moot for this one. The warning is that `catch`
+// will stop capturing async cancellation, so cleanup hung off it would be
+// skipped — but a cancellation carries no HTTP status, so `status() is
+// Some(_)` is already false for it and the handler does nothing. The
+// behaviour under the future rule is the behaviour today.
+
+warnings = "-92"
