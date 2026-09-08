@@ -20,7 +20,7 @@ pub fn ContactStartPhoneVerificationInput::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let phone = @data.require_string(rest, "phone", path~)
-  { phone, extra: rest }
+  { phone, extra: rest, }
 }
 
 ///|
@@ -38,7 +38,7 @@ pub fn ContactStartPhoneVerificationInput::new(
   phone~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ContactStartPhoneVerificationInput {
-  { phone, extra }
+  { phone, extra, }
 }
 
 ///|
@@ -57,7 +57,7 @@ pub fn ContactStartPhoneVerificationOutput::from_lex(
 ) -> ContactStartPhoneVerificationOutput raise @data.DecodeError {
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
-  { extra: rest }
+  { extra: rest, }
 }
 
 ///|

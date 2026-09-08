@@ -25,7 +25,7 @@ pub fn UnspeccedGetSuggestedFeedsSkeletonParams::from_lex(
     @data.expect_format(v, p, @syntax.Did::parse)
   })
   let limit = @data.take_int(rest, "limit")
-  { viewer, limit, extra: rest }
+  { viewer, limit, extra: rest, }
 }
 
 ///|
@@ -47,7 +47,7 @@ pub fn UnspeccedGetSuggestedFeedsSkeletonParams::new(
   limit? : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestedFeedsSkeletonParams {
-  { viewer, limit, extra }
+  { viewer, limit, extra, }
 }
 
 ///|
@@ -72,7 +72,7 @@ pub fn UnspeccedGetSuggestedFeedsSkeletonOutput::from_lex(
       @data.expect_format(v, p, @syntax.AtUri::parse)
     })
   })
-  { feeds, extra: rest }
+  { feeds, extra: rest, }
 }
 
 ///|
@@ -92,5 +92,5 @@ pub fn UnspeccedGetSuggestedFeedsSkeletonOutput::new(
   feeds~ : Array[@syntax.AtUri],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestedFeedsSkeletonOutput {
-  { feeds, extra }
+  { feeds, extra, }
 }

@@ -32,7 +32,7 @@ pub fn FeedGetQuotesParams::from_lex(
   })
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { uri, cid, limit, cursor, extra: rest }
+  { uri, cid, limit, cursor, extra: rest, }
 }
 
 ///|
@@ -54,7 +54,7 @@ pub fn FeedGetQuotesParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetQuotesParams {
-  { uri, cid, limit, cursor, extra }
+  { uri, cid, limit, cursor, extra, }
 }
 
 ///|
@@ -87,7 +87,7 @@ pub fn FeedGetQuotesOutput::from_lex(
   let posts = @data.require_object(rest, "posts", path~, (v, p) => {
     @data.expect_array(v, p, FeedPostView::from_lex)
   })
-  { uri, cid, cursor, posts, extra: rest }
+  { uri, cid, cursor, posts, extra: rest, }
 }
 
 ///|
@@ -109,5 +109,5 @@ pub fn FeedGetQuotesOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetQuotesOutput {
-  { uri, posts, cid, cursor, extra }
+  { uri, posts, cid, cursor, extra, }
 }

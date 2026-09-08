@@ -27,7 +27,7 @@ pub fn SyncGetRepoParams::from_lex(
   let since = @data.take_object(rest, "since", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Tid::parse)
   })
-  { did, since, extra: rest }
+  { did, since, extra: rest, }
 }
 
 ///|
@@ -47,7 +47,7 @@ pub fn SyncGetRepoParams::new(
   since? : @syntax.Tid,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> SyncGetRepoParams {
-  { did, since, extra }
+  { did, since, extra, }
 }
 
 ///|

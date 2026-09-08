@@ -25,7 +25,7 @@ pub fn ContactVerifyPhoneInput::from_lex(
   rest.remove("$type") |> ignore
   let phone = @data.require_string(rest, "phone", path~)
   let code = @data.require_string(rest, "code", path~)
-  { phone, code, extra: rest }
+  { phone, code, extra: rest, }
 }
 
 ///|
@@ -43,7 +43,7 @@ pub fn ContactVerifyPhoneInput::new(
   code~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ContactVerifyPhoneInput {
-  { phone, code, extra }
+  { phone, code, extra, }
 }
 
 ///|
@@ -66,7 +66,7 @@ pub fn ContactVerifyPhoneOutput::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let token = @data.require_string(rest, "token", path~)
-  { token, extra: rest }
+  { token, extra: rest, }
 }
 
 ///|
@@ -82,7 +82,7 @@ pub fn ContactVerifyPhoneOutput::new(
   token~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ContactVerifyPhoneOutput {
-  { token, extra }
+  { token, extra, }
 }
 
 ///|

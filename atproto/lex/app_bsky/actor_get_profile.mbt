@@ -22,7 +22,7 @@ pub fn ActorGetProfileParams::from_lex(
   let actor = @data.require_object(rest, "actor", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.AtIdentifier::parse)
   })
-  { actor, extra: rest }
+  { actor, extra: rest, }
 }
 
 ///|
@@ -38,5 +38,5 @@ pub fn ActorGetProfileParams::new(
   actor~ : @syntax.AtIdentifier,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorGetProfileParams {
-  { actor, extra }
+  { actor, extra, }
 }

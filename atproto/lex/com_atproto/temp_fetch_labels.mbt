@@ -21,7 +21,7 @@ pub fn TempFetchLabelsParams::from_lex(
   rest.remove("$type") |> ignore
   let since = @data.take_int(rest, "since")
   let limit = @data.take_int(rest, "limit")
-  { since, limit, extra: rest }
+  { since, limit, extra: rest, }
 }
 
 ///|
@@ -39,7 +39,7 @@ pub fn TempFetchLabelsParams::new(
   limit? : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> TempFetchLabelsParams {
-  { since, limit, extra }
+  { since, limit, extra, }
 }
 
 ///|
@@ -62,7 +62,7 @@ pub fn TempFetchLabelsOutput::from_lex(
   let labels = @data.require_object(rest, "labels", path~, (v, p) => {
     @data.expect_array(v, p, LabelLabel::from_lex)
   })
-  { labels, extra: rest }
+  { labels, extra: rest, }
 }
 
 ///|
@@ -78,5 +78,5 @@ pub fn TempFetchLabelsOutput::new(
   labels~ : Array[LabelLabel],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> TempFetchLabelsOutput {
-  { labels, extra }
+  { labels, extra, }
 }

@@ -25,7 +25,7 @@ pub fn FeedGetActorFeedsParams::from_lex(
   })
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { actor, limit, cursor, extra: rest }
+  { actor, limit, cursor, extra: rest, }
 }
 
 ///|
@@ -45,7 +45,7 @@ pub fn FeedGetActorFeedsParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetActorFeedsParams {
-  { actor, limit, cursor, extra }
+  { actor, limit, cursor, extra, }
 }
 
 ///|
@@ -70,7 +70,7 @@ pub fn FeedGetActorFeedsOutput::from_lex(
   let feeds = @data.require_object(rest, "feeds", path~, (v, p) => {
     @data.expect_array(v, p, FeedGeneratorView::from_lex)
   })
-  { cursor, feeds, extra: rest }
+  { cursor, feeds, extra: rest, }
 }
 
 ///|
@@ -88,5 +88,5 @@ pub fn FeedGetActorFeedsOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetActorFeedsOutput {
-  { feeds, cursor, extra }
+  { feeds, cursor, extra, }
 }

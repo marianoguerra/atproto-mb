@@ -23,7 +23,7 @@ pub fn AdminUpdateAccountPasswordInput::from_lex(
     @data.expect_format(v, p, @syntax.Did::parse)
   })
   let password = @data.require_string(rest, "password", path~)
-  { did, password, extra: rest }
+  { did, password, extra: rest, }
 }
 
 ///|
@@ -41,5 +41,5 @@ pub fn AdminUpdateAccountPasswordInput::new(
   password~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AdminUpdateAccountPasswordInput {
-  { did, password, extra }
+  { did, password, extra, }
 }

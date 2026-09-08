@@ -90,7 +90,7 @@ pub fn NotificationRecordDeleted::from_lex(
 ) -> NotificationRecordDeleted raise @data.DecodeError {
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
-  { extra: rest }
+  { extra: rest, }
 }
 
 ///|
@@ -134,7 +134,7 @@ pub fn NotificationChatPreference::from_lex(
     NotificationChatPreferenceInclude::from_lex,
   )
   let push = @data.require_bool(rest, "push", path~)
-  { include_, push, extra: rest }
+  { include_, push, extra: rest, }
 }
 
 ///|
@@ -152,7 +152,7 @@ pub fn NotificationChatPreference::new(
   push~ : Bool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationChatPreference {
-  { include_, push, extra }
+  { include_, push, extra, }
 }
 
 ///|
@@ -182,7 +182,7 @@ pub fn NotificationFilterablePreference::from_lex(
   )
   let list = @data.require_bool(rest, "list", path~)
   let push = @data.require_bool(rest, "push", path~)
-  { include_, list, push, extra: rest }
+  { include_, list, push, extra: rest, }
 }
 
 ///|
@@ -202,7 +202,7 @@ pub fn NotificationFilterablePreference::new(
   push~ : Bool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationFilterablePreference {
-  { include_, list, push, extra }
+  { include_, list, push, extra, }
 }
 
 ///|
@@ -224,7 +224,7 @@ pub fn NotificationPreference::from_lex(
   rest.remove("$type") |> ignore
   let list = @data.require_bool(rest, "list", path~)
   let push = @data.require_bool(rest, "push", path~)
-  { list, push, extra: rest }
+  { list, push, extra: rest, }
 }
 
 ///|
@@ -242,7 +242,7 @@ pub fn NotificationPreference::new(
   push~ : Bool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationPreference {
-  { list, push, extra }
+  { list, push, extra, }
 }
 
 ///|
@@ -447,7 +447,7 @@ pub fn NotificationActivitySubscription::from_lex(
   rest.remove("$type") |> ignore
   let post = @data.require_bool(rest, "post", path~)
   let reply = @data.require_bool(rest, "reply", path~)
-  { post, reply, extra: rest }
+  { post, reply, extra: rest, }
 }
 
 ///|
@@ -465,7 +465,7 @@ pub fn NotificationActivitySubscription::new(
   reply~ : Bool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationActivitySubscription {
-  { post, reply, extra }
+  { post, reply, extra, }
 }
 
 ///|
@@ -496,7 +496,7 @@ pub fn NotificationSubjectActivitySubscription::from_lex(
     path~,
     NotificationActivitySubscription::from_lex,
   )
-  { subject, activity_subscription, extra: rest }
+  { subject, activity_subscription, extra: rest, }
 }
 
 ///|
@@ -516,5 +516,5 @@ pub fn NotificationSubjectActivitySubscription::new(
   activity_subscription~ : NotificationActivitySubscription,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationSubjectActivitySubscription {
-  { subject, activity_subscription, extra }
+  { subject, activity_subscription, extra, }
 }

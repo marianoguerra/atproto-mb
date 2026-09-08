@@ -20,7 +20,7 @@ pub fn VideoGetJobStatusParams::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let job_id = @data.require_string(rest, "jobId", path~)
-  { job_id, extra: rest }
+  { job_id, extra: rest, }
 }
 
 ///|
@@ -36,7 +36,7 @@ pub fn VideoGetJobStatusParams::new(
   job_id~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> VideoGetJobStatusParams {
-  { job_id, extra }
+  { job_id, extra, }
 }
 
 ///|
@@ -63,7 +63,7 @@ pub fn VideoGetJobStatusOutput::from_lex(
     path~,
     VideoJobStatus::from_lex,
   )
-  { job_status, extra: rest }
+  { job_status, extra: rest, }
 }
 
 ///|
@@ -79,5 +79,5 @@ pub fn VideoGetJobStatusOutput::new(
   job_status~ : VideoJobStatus,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> VideoGetJobStatusOutput {
-  { job_status, extra }
+  { job_status, extra, }
 }

@@ -22,7 +22,7 @@ pub fn UnspeccedGetSuggestedUsersParams::from_lex(
   rest.remove("$type") |> ignore
   let category = @data.take_string(rest, "category")
   let limit = @data.take_int(rest, "limit")
-  { category, limit, extra: rest }
+  { category, limit, extra: rest, }
 }
 
 ///|
@@ -40,7 +40,7 @@ pub fn UnspeccedGetSuggestedUsersParams::new(
   limit? : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestedUsersParams {
-  { category, limit, extra }
+  { category, limit, extra, }
 }
 
 ///|
@@ -72,7 +72,7 @@ pub fn UnspeccedGetSuggestedUsersOutput::from_lex(
   })
   let rec_id = @data.take_string(rest, "recId")
   let rec_id_str = @data.take_string(rest, "recIdStr")
-  { actors, rec_id, rec_id_str, extra: rest }
+  { actors, rec_id, rec_id_str, extra: rest, }
 }
 
 ///|
@@ -92,5 +92,5 @@ pub fn UnspeccedGetSuggestedUsersOutput::new(
   rec_id_str? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestedUsersOutput {
-  { actors, rec_id, rec_id_str, extra }
+  { actors, rec_id, rec_id_str, extra, }
 }

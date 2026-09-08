@@ -33,7 +33,7 @@ pub fn AgeassuranceBeginInput::from_lex(
   let language = @data.require_string(rest, "language", path~)
   let country_code = @data.require_string(rest, "countryCode", path~)
   let region_code = @data.take_string(rest, "regionCode")
-  { email, language, country_code, region_code, extra: rest }
+  { email, language, country_code, region_code, extra: rest, }
 }
 
 ///|
@@ -57,7 +57,7 @@ pub fn AgeassuranceBeginInput::new(
   region_code? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AgeassuranceBeginInput {
-  { email, language, country_code, region_code, extra }
+  { email, language, country_code, region_code, extra, }
 }
 
 ///|

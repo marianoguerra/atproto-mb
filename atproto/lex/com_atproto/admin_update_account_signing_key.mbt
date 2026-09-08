@@ -27,7 +27,7 @@ pub fn AdminUpdateAccountSigningKeyInput::from_lex(
   let signing_key = @data.require_object(rest, "signingKey", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Did::parse)
   })
-  { did, signing_key, extra: rest }
+  { did, signing_key, extra: rest, }
 }
 
 ///|
@@ -45,5 +45,5 @@ pub fn AdminUpdateAccountSigningKeyInput::new(
   signing_key~ : @syntax.Did,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AdminUpdateAccountSigningKeyInput {
-  { did, signing_key, extra }
+  { did, signing_key, extra, }
 }

@@ -22,7 +22,7 @@ pub fn IdentityResolveDidParams::from_lex(
   let did = @data.require_object(rest, "did", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Did::parse)
   })
-  { did, extra: rest }
+  { did, extra: rest, }
 }
 
 ///|
@@ -38,7 +38,7 @@ pub fn IdentityResolveDidParams::new(
   did~ : @syntax.Did,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> IdentityResolveDidParams {
-  { did, extra }
+  { did, extra, }
 }
 
 ///|
@@ -60,7 +60,7 @@ pub fn IdentityResolveDidOutput::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let did_doc = @data.require_lex(rest, "didDoc", path~)
-  { did_doc, extra: rest }
+  { did_doc, extra: rest, }
 }
 
 ///|
@@ -76,7 +76,7 @@ pub fn IdentityResolveDidOutput::new(
   did_doc~ : @data.LexValue,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> IdentityResolveDidOutput {
-  { did_doc, extra }
+  { did_doc, extra, }
 }
 
 ///|

@@ -32,7 +32,7 @@ pub fn FeedGetLikesParams::from_lex(
   })
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { uri, cid, limit, cursor, extra: rest }
+  { uri, cid, limit, cursor, extra: rest, }
 }
 
 ///|
@@ -54,7 +54,7 @@ pub fn FeedGetLikesParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetLikesParams {
-  { uri, cid, limit, cursor, extra }
+  { uri, cid, limit, cursor, extra, }
 }
 
 ///|
@@ -87,7 +87,7 @@ pub fn FeedGetLikesOutput::from_lex(
   let likes = @data.require_object(rest, "likes", path~, (v, p) => {
     @data.expect_array(v, p, FeedGetLikesLike::from_lex)
   })
-  { uri, cid, cursor, likes, extra: rest }
+  { uri, cid, cursor, likes, extra: rest, }
 }
 
 ///|
@@ -109,7 +109,7 @@ pub fn FeedGetLikesOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetLikesOutput {
-  { uri, likes, cid, cursor, extra }
+  { uri, likes, cid, cursor, extra, }
 }
 
 ///|
@@ -144,7 +144,7 @@ pub fn FeedGetLikesLike::from_lex(
     path~,
     ActorProfileView::from_lex,
   )
-  { indexed_at, created_at, actor, extra: rest }
+  { indexed_at, created_at, actor, extra: rest, }
 }
 
 ///|
@@ -164,5 +164,5 @@ pub fn FeedGetLikesLike::new(
   actor~ : ActorProfileView,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetLikesLike {
-  { indexed_at, created_at, actor, extra }
+  { indexed_at, created_at, actor, extra, }
 }

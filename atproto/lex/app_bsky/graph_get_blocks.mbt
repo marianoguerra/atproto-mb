@@ -21,7 +21,7 @@ pub fn GraphGetBlocksParams::from_lex(
   rest.remove("$type") |> ignore
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { limit, cursor, extra: rest }
+  { limit, cursor, extra: rest, }
 }
 
 ///|
@@ -39,7 +39,7 @@ pub fn GraphGetBlocksParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetBlocksParams {
-  { limit, cursor, extra }
+  { limit, cursor, extra, }
 }
 
 ///|
@@ -64,7 +64,7 @@ pub fn GraphGetBlocksOutput::from_lex(
   let blocks = @data.require_object(rest, "blocks", path~, (v, p) => {
     @data.expect_array(v, p, ActorProfileView::from_lex)
   })
-  { cursor, blocks, extra: rest }
+  { cursor, blocks, extra: rest, }
 }
 
 ///|
@@ -82,5 +82,5 @@ pub fn GraphGetBlocksOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetBlocksOutput {
-  { blocks, cursor, extra }
+  { blocks, cursor, extra, }
 }

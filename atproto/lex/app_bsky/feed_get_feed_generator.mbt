@@ -22,7 +22,7 @@ pub fn FeedGetFeedGeneratorParams::from_lex(
   let feed = @data.require_object(rest, "feed", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.AtUri::parse)
   })
-  { feed, extra: rest }
+  { feed, extra: rest, }
 }
 
 ///|
@@ -38,7 +38,7 @@ pub fn FeedGetFeedGeneratorParams::new(
   feed~ : @syntax.AtUri,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetFeedGeneratorParams {
-  { feed, extra }
+  { feed, extra, }
 }
 
 ///|
@@ -74,7 +74,7 @@ pub fn FeedGetFeedGeneratorOutput::from_lex(
   )
   let is_online = @data.require_bool(rest, "isOnline", path~)
   let is_valid = @data.require_bool(rest, "isValid", path~)
-  { view, is_online, is_valid, extra: rest }
+  { view, is_online, is_valid, extra: rest, }
 }
 
 ///|
@@ -94,5 +94,5 @@ pub fn FeedGetFeedGeneratorOutput::new(
   is_valid~ : Bool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetFeedGeneratorOutput {
-  { view, is_online, is_valid, extra }
+  { view, is_online, is_valid, extra, }
 }

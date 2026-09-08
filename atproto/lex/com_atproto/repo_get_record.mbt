@@ -38,7 +38,7 @@ pub fn RepoGetRecordParams::from_lex(
   let cid = @data.take_object(rest, "cid", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Cid::parse)
   })
-  { repo, collection, rkey, cid, extra: rest }
+  { repo, collection, rkey, cid, extra: rest, }
 }
 
 ///|
@@ -60,7 +60,7 @@ pub fn RepoGetRecordParams::new(
   cid? : @syntax.Cid,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RepoGetRecordParams {
-  { repo, collection, rkey, cid, extra }
+  { repo, collection, rkey, cid, extra, }
 }
 
 ///|
@@ -89,7 +89,7 @@ pub fn RepoGetRecordOutput::from_lex(
     @data.expect_format(v, p, @syntax.Cid::parse)
   })
   let value = @data.require_lex(rest, "value", path~)
-  { uri, cid, value, extra: rest }
+  { uri, cid, value, extra: rest, }
 }
 
 ///|
@@ -109,7 +109,7 @@ pub fn RepoGetRecordOutput::new(
   cid? : @syntax.Cid,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RepoGetRecordOutput {
-  { uri, value, cid, extra }
+  { uri, value, cid, extra, }
 }
 
 ///|

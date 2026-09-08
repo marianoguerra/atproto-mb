@@ -17,7 +17,7 @@ pub fn ContactRemoveDataInput::from_lex(
 ) -> ContactRemoveDataInput raise @data.DecodeError {
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
-  { extra: rest }
+  { extra: rest, }
 }
 
 ///|
@@ -50,7 +50,7 @@ pub fn ContactRemoveDataOutput::from_lex(
 ) -> ContactRemoveDataOutput raise @data.DecodeError {
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
-  { extra: rest }
+  { extra: rest, }
 }
 
 ///|

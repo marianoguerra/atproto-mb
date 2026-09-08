@@ -23,7 +23,7 @@ pub fn AdminGetAccountInfosParams::from_lex(
       @data.expect_format(v, p, @syntax.Did::parse)
     })
   })
-  { dids, extra: rest }
+  { dids, extra: rest, }
 }
 
 ///|
@@ -41,7 +41,7 @@ pub fn AdminGetAccountInfosParams::new(
   dids~ : Array[@syntax.Did],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AdminGetAccountInfosParams {
-  { dids, extra }
+  { dids, extra, }
 }
 
 ///|
@@ -64,7 +64,7 @@ pub fn AdminGetAccountInfosOutput::from_lex(
   let infos = @data.require_object(rest, "infos", path~, (v, p) => {
     @data.expect_array(v, p, AdminAccountView::from_lex)
   })
-  { infos, extra: rest }
+  { infos, extra: rest, }
 }
 
 ///|
@@ -80,5 +80,5 @@ pub fn AdminGetAccountInfosOutput::new(
   infos~ : Array[AdminAccountView],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AdminGetAccountInfosOutput {
-  { infos, extra }
+  { infos, extra, }
 }

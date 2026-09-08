@@ -21,7 +21,7 @@ pub fn GraphGetMutesParams::from_lex(
   rest.remove("$type") |> ignore
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { limit, cursor, extra: rest }
+  { limit, cursor, extra: rest, }
 }
 
 ///|
@@ -39,7 +39,7 @@ pub fn GraphGetMutesParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetMutesParams {
-  { limit, cursor, extra }
+  { limit, cursor, extra, }
 }
 
 ///|
@@ -64,7 +64,7 @@ pub fn GraphGetMutesOutput::from_lex(
   let mutes = @data.require_object(rest, "mutes", path~, (v, p) => {
     @data.expect_array(v, p, ActorProfileView::from_lex)
   })
-  { cursor, mutes, extra: rest }
+  { cursor, mutes, extra: rest, }
 }
 
 ///|
@@ -82,5 +82,5 @@ pub fn GraphGetMutesOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetMutesOutput {
-  { mutes, cursor, extra }
+  { mutes, cursor, extra, }
 }

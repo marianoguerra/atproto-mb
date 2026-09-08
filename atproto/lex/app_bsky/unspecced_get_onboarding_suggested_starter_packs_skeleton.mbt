@@ -26,7 +26,7 @@ pub fn UnspeccedGetOnboardingSuggestedStarterPacksSkeletonParams::from_lex(
     @data.expect_format(v, p, @syntax.Did::parse)
   })
   let limit = @data.take_int(rest, "limit")
-  { viewer, limit, extra: rest }
+  { viewer, limit, extra: rest, }
 }
 
 ///|
@@ -48,7 +48,7 @@ pub fn UnspeccedGetOnboardingSuggestedStarterPacksSkeletonParams::new(
   limit? : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetOnboardingSuggestedStarterPacksSkeletonParams {
-  { viewer, limit, extra }
+  { viewer, limit, extra, }
 }
 
 ///|
@@ -75,7 +75,7 @@ pub fn UnspeccedGetOnboardingSuggestedStarterPacksSkeletonOutput::from_lex(
       @data.expect_format(v, p, @syntax.AtUri::parse)
     })
   })
-  { starter_packs, extra: rest }
+  { starter_packs, extra: rest, }
 }
 
 ///|
@@ -95,5 +95,5 @@ pub fn UnspeccedGetOnboardingSuggestedStarterPacksSkeletonOutput::new(
   starter_packs~ : Array[@syntax.AtUri],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetOnboardingSuggestedStarterPacksSkeletonOutput {
-  { starter_packs, extra }
+  { starter_packs, extra, }
 }

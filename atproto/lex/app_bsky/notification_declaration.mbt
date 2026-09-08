@@ -70,7 +70,7 @@ pub fn NotificationDeclaration::from_lex(
     path~,
     NotificationDeclarationAllowSubscriptions::from_lex,
   )
-  { allow_subscriptions, extra: rest }
+  { allow_subscriptions, extra: rest, }
 }
 
 ///|
@@ -87,5 +87,5 @@ pub fn NotificationDeclaration::new(
   allow_subscriptions~ : NotificationDeclarationAllowSubscriptions,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationDeclaration {
-  { allow_subscriptions, extra }
+  { allow_subscriptions, extra, }
 }

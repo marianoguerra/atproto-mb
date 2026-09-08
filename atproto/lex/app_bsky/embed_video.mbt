@@ -114,7 +114,7 @@ pub fn EmbedVideo::from_lex(
     path~,
     EmbedVideoPresentation::from_lex,
   )
-  { video, captions, alt, aspect_ratio, presentation, extra: rest }
+  { video, captions, alt, aspect_ratio, presentation, extra: rest, }
 }
 
 ///|
@@ -140,7 +140,7 @@ pub fn EmbedVideo::new(
   presentation? : EmbedVideoPresentation,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedVideo {
-  { video, captions, alt, aspect_ratio, presentation, extra }
+  { video, captions, alt, aspect_ratio, presentation, extra, }
 }
 
 ///|
@@ -166,7 +166,7 @@ pub fn EmbedVideoCaption::from_lex(
   let file = @data.require_object(rest, "file", path~, (v, p) => {
     @data.BlobRef::from_lex(v, path=p)
   })
-  { lang, file, extra: rest }
+  { lang, file, extra: rest, }
 }
 
 ///|
@@ -184,7 +184,7 @@ pub fn EmbedVideoCaption::new(
   file~ : @data.BlobRef,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedVideoCaption {
-  { lang, file, extra }
+  { lang, file, extra, }
 }
 
 ///|
@@ -232,7 +232,7 @@ pub fn EmbedVideoView::from_lex(
     path~,
     EmbedVideoViewPresentation::from_lex,
   )
-  { cid, playlist, thumbnail, alt, aspect_ratio, presentation, extra: rest }
+  { cid, playlist, thumbnail, alt, aspect_ratio, presentation, extra: rest, }
 }
 
 ///|
@@ -260,5 +260,5 @@ pub fn EmbedVideoView::new(
   presentation? : EmbedVideoViewPresentation,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedVideoView {
-  { cid, playlist, thumbnail, alt, aspect_ratio, presentation, extra }
+  { cid, playlist, thumbnail, alt, aspect_ratio, presentation, extra, }
 }

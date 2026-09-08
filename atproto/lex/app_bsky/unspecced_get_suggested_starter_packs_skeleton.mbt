@@ -26,7 +26,7 @@ pub fn UnspeccedGetSuggestedStarterPacksSkeletonParams::from_lex(
     @data.expect_format(v, p, @syntax.Did::parse)
   })
   let limit = @data.take_int(rest, "limit")
-  { viewer, limit, extra: rest }
+  { viewer, limit, extra: rest, }
 }
 
 ///|
@@ -48,7 +48,7 @@ pub fn UnspeccedGetSuggestedStarterPacksSkeletonParams::new(
   limit? : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestedStarterPacksSkeletonParams {
-  { viewer, limit, extra }
+  { viewer, limit, extra, }
 }
 
 ///|
@@ -74,7 +74,7 @@ pub fn UnspeccedGetSuggestedStarterPacksSkeletonOutput::from_lex(
       @data.expect_format(v, p, @syntax.AtUri::parse)
     })
   })
-  { starter_packs, extra: rest }
+  { starter_packs, extra: rest, }
 }
 
 ///|
@@ -94,5 +94,5 @@ pub fn UnspeccedGetSuggestedStarterPacksSkeletonOutput::new(
   starter_packs~ : Array[@syntax.AtUri],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestedStarterPacksSkeletonOutput {
-  { starter_packs, extra }
+  { starter_packs, extra, }
 }

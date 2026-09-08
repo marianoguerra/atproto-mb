@@ -171,5 +171,5 @@ pub fn VideoJobStatus::new(
   message? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> VideoJobStatus {
-  { job_id, did, state, progress, blob, error, failure_code, message, extra }
+  { job_id, did, state, progress, blob, error, failure_code, message, extra, }
 }

@@ -22,7 +22,7 @@ pub fn IdentityResolveHandleParams::from_lex(
   let handle = @data.require_object(rest, "handle", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Handle::parse)
   })
-  { handle, extra: rest }
+  { handle, extra: rest, }
 }
 
 ///|
@@ -38,7 +38,7 @@ pub fn IdentityResolveHandleParams::new(
   handle~ : @syntax.Handle,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> IdentityResolveHandleParams {
-  { handle, extra }
+  { handle, extra, }
 }
 
 ///|
@@ -61,7 +61,7 @@ pub fn IdentityResolveHandleOutput::from_lex(
   let did = @data.require_object(rest, "did", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Did::parse)
   })
-  { did, extra: rest }
+  { did, extra: rest, }
 }
 
 ///|
@@ -77,7 +77,7 @@ pub fn IdentityResolveHandleOutput::new(
   did~ : @syntax.Did,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> IdentityResolveHandleOutput {
-  { did, extra }
+  { did, extra, }
 }
 
 ///|

@@ -21,7 +21,7 @@ pub fn FeedGetSuggestedFeedsParams::from_lex(
   rest.remove("$type") |> ignore
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { limit, cursor, extra: rest }
+  { limit, cursor, extra: rest, }
 }
 
 ///|
@@ -39,7 +39,7 @@ pub fn FeedGetSuggestedFeedsParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetSuggestedFeedsParams {
-  { limit, cursor, extra }
+  { limit, cursor, extra, }
 }
 
 ///|
@@ -64,7 +64,7 @@ pub fn FeedGetSuggestedFeedsOutput::from_lex(
   let feeds = @data.require_object(rest, "feeds", path~, (v, p) => {
     @data.expect_array(v, p, FeedGeneratorView::from_lex)
   })
-  { cursor, feeds, extra: rest }
+  { cursor, feeds, extra: rest, }
 }
 
 ///|
@@ -82,5 +82,5 @@ pub fn FeedGetSuggestedFeedsOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetSuggestedFeedsOutput {
-  { feeds, cursor, extra }
+  { feeds, cursor, extra, }
 }

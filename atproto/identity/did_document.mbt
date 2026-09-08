@@ -170,7 +170,7 @@ pub fn DidDocument::from_lex(
   ).unwrap_or([])
   let service = @data.take_array(rest, "service", path~, service_of_lex).unwrap_or([],
   )
-  { id, also_known_as, verification_method, service, extra: rest }
+  { id, also_known_as, verification_method, service, extra: rest, }
 }
 
 ///|
@@ -183,7 +183,7 @@ fn verification_method_of_lex(
   let type_ = @data.require_string(rest, "type", path~)
   let controller = @data.require_string(rest, "controller", path~)
   let public_key_multibase = @data.take_string(rest, "publicKeyMultibase")
-  { id, type_, controller, public_key_multibase, extra: rest }
+  { id, type_, controller, public_key_multibase, extra: rest, }
 }
 
 ///|
@@ -200,7 +200,7 @@ fn service_of_lex(
   let service_endpoint = @data.take_string(rest, "serviceEndpoint").unwrap_or(
     "",
   )
-  { id, type_, service_endpoint, extra: rest }
+  { id, type_, service_endpoint, extra: rest, }
 }
 
 ///|

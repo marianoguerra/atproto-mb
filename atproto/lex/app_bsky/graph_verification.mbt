@@ -45,7 +45,7 @@ pub fn GraphVerification::from_lex(
   let created_at = @data.require_object(rest, "createdAt", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Datetime::parse)
   })
-  { subject, handle, display_name, created_at, extra: rest }
+  { subject, handle, display_name, created_at, extra: rest, }
 }
 
 ///|
@@ -68,5 +68,5 @@ pub fn GraphVerification::new(
   created_at~ : @syntax.Datetime,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphVerification {
-  { subject, handle, display_name, created_at, extra }
+  { subject, handle, display_name, created_at, extra, }
 }

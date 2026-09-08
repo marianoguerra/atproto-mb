@@ -24,7 +24,7 @@ pub fn ServerDeactivateAccountInput::from_lex(
   let delete_after = @data.take_object(rest, "deleteAfter", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Datetime::parse)
   })
-  { delete_after, extra: rest }
+  { delete_after, extra: rest, }
 }
 
 ///|
@@ -42,5 +42,5 @@ pub fn ServerDeactivateAccountInput::new(
   delete_after? : @syntax.Datetime,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ServerDeactivateAccountInput {
-  { delete_after, extra }
+  { delete_after, extra, }
 }

@@ -31,7 +31,7 @@ pub fn SyncGetRecordParams::from_lex(
   let rkey = @data.require_object(rest, "rkey", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.RecordKey::parse)
   })
-  { did, collection, rkey, extra: rest }
+  { did, collection, rkey, extra: rest, }
 }
 
 ///|
@@ -51,7 +51,7 @@ pub fn SyncGetRecordParams::new(
   rkey~ : @syntax.RecordKey,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> SyncGetRecordParams {
-  { did, collection, rkey, extra }
+  { did, collection, rkey, extra, }
 }
 
 ///|

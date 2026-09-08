@@ -22,7 +22,7 @@ pub fn SyncGetHeadParams::from_lex(
   let did = @data.require_object(rest, "did", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Did::parse)
   })
-  { did, extra: rest }
+  { did, extra: rest, }
 }
 
 ///|
@@ -38,7 +38,7 @@ pub fn SyncGetHeadParams::new(
   did~ : @syntax.Did,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> SyncGetHeadParams {
-  { did, extra }
+  { did, extra, }
 }
 
 ///|
@@ -61,7 +61,7 @@ pub fn SyncGetHeadOutput::from_lex(
   let root = @data.require_object(rest, "root", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Cid::parse)
   })
-  { root, extra: rest }
+  { root, extra: rest, }
 }
 
 ///|
@@ -77,7 +77,7 @@ pub fn SyncGetHeadOutput::new(
   root~ : @syntax.Cid,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> SyncGetHeadOutput {
-  { root, extra }
+  { root, extra, }
 }
 
 ///|

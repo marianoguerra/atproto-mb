@@ -25,7 +25,7 @@ pub fn ServerGetAccountInviteCodesParams::from_lex(
   rest.remove("$type") |> ignore
   let include_used = @data.take_bool(rest, "includeUsed")
   let create_available = @data.take_bool(rest, "createAvailable")
-  { include_used, create_available, extra: rest }
+  { include_used, create_available, extra: rest, }
 }
 
 ///|
@@ -47,7 +47,7 @@ pub fn ServerGetAccountInviteCodesParams::new(
   create_available? : Bool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ServerGetAccountInviteCodesParams {
-  { include_used, create_available, extra }
+  { include_used, create_available, extra, }
 }
 
 ///|
@@ -70,7 +70,7 @@ pub fn ServerGetAccountInviteCodesOutput::from_lex(
   let codes = @data.require_object(rest, "codes", path~, (v, p) => {
     @data.expect_array(v, p, ServerInviteCode::from_lex)
   })
-  { codes, extra: rest }
+  { codes, extra: rest, }
 }
 
 ///|
@@ -86,7 +86,7 @@ pub fn ServerGetAccountInviteCodesOutput::new(
   codes~ : Array[ServerInviteCode],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ServerGetAccountInviteCodesOutput {
-  { codes, extra }
+  { codes, extra, }
 }
 
 ///|

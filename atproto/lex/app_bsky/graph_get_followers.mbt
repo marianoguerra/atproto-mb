@@ -67,7 +67,7 @@ pub fn GraphGetFollowersParams::from_lex(
     path~,
     GraphGetFollowersParamsSort::from_lex,
   )
-  { actor, limit, cursor, sort, extra: rest }
+  { actor, limit, cursor, sort, extra: rest, }
 }
 
 ///|
@@ -89,7 +89,7 @@ pub fn GraphGetFollowersParams::new(
   sort? : GraphGetFollowersParamsSort,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetFollowersParams {
-  { actor, limit, cursor, sort, extra }
+  { actor, limit, cursor, sort, extra, }
 }
 
 ///|
@@ -121,7 +121,7 @@ pub fn GraphGetFollowersOutput::from_lex(
   let followers = @data.require_object(rest, "followers", path~, (v, p) => {
     @data.expect_array(v, p, ActorProfileView::from_lex)
   })
-  { subject, cursor, followers, extra: rest }
+  { subject, cursor, followers, extra: rest, }
 }
 
 ///|
@@ -141,5 +141,5 @@ pub fn GraphGetFollowersOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetFollowersOutput {
-  { subject, followers, cursor, extra }
+  { subject, followers, cursor, extra, }
 }

@@ -36,7 +36,7 @@ pub fn LabelQueryLabelsParams::from_lex(
   })
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { uri_patterns, sources, limit, cursor, extra: rest }
+  { uri_patterns, sources, limit, cursor, extra: rest, }
 }
 
 ///|
@@ -62,7 +62,7 @@ pub fn LabelQueryLabelsParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> LabelQueryLabelsParams {
-  { uri_patterns, sources, limit, cursor, extra }
+  { uri_patterns, sources, limit, cursor, extra, }
 }
 
 ///|
@@ -87,7 +87,7 @@ pub fn LabelQueryLabelsOutput::from_lex(
   let labels = @data.require_object(rest, "labels", path~, (v, p) => {
     @data.expect_array(v, p, LabelLabel::from_lex)
   })
-  { cursor, labels, extra: rest }
+  { cursor, labels, extra: rest, }
 }
 
 ///|
@@ -105,5 +105,5 @@ pub fn LabelQueryLabelsOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> LabelQueryLabelsOutput {
-  { labels, cursor, extra }
+  { labels, cursor, extra, }
 }

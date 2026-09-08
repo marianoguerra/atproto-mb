@@ -19,7 +19,7 @@ pub fn DraftCreateDraftInput::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let draft = @data.require_object(rest, "draft", path~, DraftDraft::from_lex)
-  { draft, extra: rest }
+  { draft, extra: rest, }
 }
 
 ///|
@@ -35,7 +35,7 @@ pub fn DraftCreateDraftInput::new(
   draft~ : DraftDraft,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> DraftCreateDraftInput {
-  { draft, extra }
+  { draft, extra, }
 }
 
 ///|
@@ -59,7 +59,7 @@ pub fn DraftCreateDraftOutput::from_lex(
   let id = @data.require_object(rest, "id", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Tid::parse)
   })
-  { id, extra: rest }
+  { id, extra: rest, }
 }
 
 ///|
@@ -75,7 +75,7 @@ pub fn DraftCreateDraftOutput::new(
   id~ : @syntax.Tid,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> DraftCreateDraftOutput {
-  { id, extra }
+  { id, extra, }
 }
 
 ///|

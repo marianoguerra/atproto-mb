@@ -133,7 +133,7 @@ pub struct Ticker {
 /// `clock_id` should be random per process; this package will not draw it,
 /// because a random number needs a source and a source needs a platform.
 pub fn Ticker::new(clock_id : Int) -> Ticker {
-  { clock_id, last: 0L }
+  { clock_id, last: 0L, }
 }
 
 ///|

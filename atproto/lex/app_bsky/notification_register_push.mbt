@@ -78,7 +78,7 @@ pub fn NotificationRegisterPushInput::from_lex(
   )
   let app_id = @data.require_string(rest, "appId", path~)
   let age_restricted = @data.take_bool(rest, "ageRestricted")
-  { service_did, token, platform, app_id, age_restricted, extra: rest }
+  { service_did, token, platform, app_id, age_restricted, extra: rest, }
 }
 
 ///|
@@ -104,5 +104,5 @@ pub fn NotificationRegisterPushInput::new(
   age_restricted? : Bool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationRegisterPushInput {
-  { service_did, token, platform, app_id, age_restricted, extra }
+  { service_did, token, platform, app_id, age_restricted, extra, }
 }

@@ -25,7 +25,7 @@ pub fn EmbedExternal::from_lex(
     path~,
     EmbedExternalExternal::from_lex,
   )
-  { external, extra: rest }
+  { external, extra: rest, }
 }
 
 ///|
@@ -41,7 +41,7 @@ pub fn EmbedExternal::new(
   external~ : EmbedExternalExternal,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedExternal {
-  { external, extra }
+  { external, extra, }
 }
 
 ///|
@@ -77,7 +77,7 @@ pub fn EmbedExternalExternal::from_lex(
   let associated_refs = @data.take_object(rest, "associatedRefs", path~, (v, p) => {
     @data.expect_array(v, p, @com_atproto.RepoStrongRef::from_lex)
   })
-  { uri, title, description, thumb, associated_refs, extra: rest }
+  { uri, title, description, thumb, associated_refs, extra: rest, }
 }
 
 ///|
@@ -103,7 +103,7 @@ pub fn EmbedExternalExternal::new(
   associated_refs? : Array[@com_atproto.RepoStrongRef],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedExternalExternal {
-  { uri, title, description, thumb, associated_refs, extra }
+  { uri, title, description, thumb, associated_refs, extra, }
 }
 
 ///|
@@ -128,7 +128,7 @@ pub fn EmbedExternalView::from_lex(
     path~,
     EmbedExternalViewExternal::from_lex,
   )
-  { external, extra: rest }
+  { external, extra: rest, }
 }
 
 ///|
@@ -144,7 +144,7 @@ pub fn EmbedExternalView::new(
   external~ : EmbedExternalViewExternal,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedExternalView {
-  { external, extra }
+  { external, extra, }
 }
 
 ///|
@@ -335,7 +335,7 @@ pub fn EmbedExternalViewExternalSource::from_lex(
     path~,
     EmbedExternalViewExternalSourceTheme::from_lex,
   )
-  { uri, icon, title, description, theme, extra: rest }
+  { uri, icon, title, description, theme, extra: rest, }
 }
 
 ///|
@@ -363,7 +363,7 @@ pub fn EmbedExternalViewExternalSource::new(
   theme? : EmbedExternalViewExternalSourceTheme,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedExternalViewExternalSource {
-  { uri, title, icon, description, theme, extra }
+  { uri, title, icon, description, theme, extra, }
 }
 
 ///|
@@ -448,7 +448,7 @@ pub fn EmbedExternalViewExternalSourceTheme::new(
   accent_foreground_rgb? : EmbedExternalColorRGB,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedExternalViewExternalSourceTheme {
-  { background_rgb, foreground_rgb, accent_rgb, accent_foreground_rgb, extra }
+  { background_rgb, foreground_rgb, accent_rgb, accent_foreground_rgb, extra, }
 }
 
 ///|
@@ -473,7 +473,7 @@ pub fn EmbedExternalColorRGB::from_lex(
   let r = @data.require_int(rest, "r", path~)
   let g = @data.require_int(rest, "g", path~)
   let b = @data.require_int(rest, "b", path~)
-  { r, g, b, extra: rest }
+  { r, g, b, extra: rest, }
 }
 
 ///|
@@ -493,5 +493,5 @@ pub fn EmbedExternalColorRGB::new(
   b~ : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedExternalColorRGB {
-  { r, g, b, extra }
+  { r, g, b, extra, }
 }

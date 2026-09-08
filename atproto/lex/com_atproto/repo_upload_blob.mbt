@@ -21,7 +21,7 @@ pub fn RepoUploadBlobOutput::from_lex(
   let blob = @data.require_object(rest, "blob", path~, (v, p) => {
     @data.BlobRef::from_lex(v, path=p)
   })
-  { blob, extra: rest }
+  { blob, extra: rest, }
 }
 
 ///|
@@ -37,5 +37,5 @@ pub fn RepoUploadBlobOutput::new(
   blob~ : @data.BlobRef,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RepoUploadBlobOutput {
-  { blob, extra }
+  { blob, extra, }
 }

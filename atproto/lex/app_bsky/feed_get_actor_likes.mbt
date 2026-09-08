@@ -25,7 +25,7 @@ pub fn FeedGetActorLikesParams::from_lex(
   })
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { actor, limit, cursor, extra: rest }
+  { actor, limit, cursor, extra: rest, }
 }
 
 ///|
@@ -45,7 +45,7 @@ pub fn FeedGetActorLikesParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetActorLikesParams {
-  { actor, limit, cursor, extra }
+  { actor, limit, cursor, extra, }
 }
 
 ///|
@@ -70,7 +70,7 @@ pub fn FeedGetActorLikesOutput::from_lex(
   let feed = @data.require_object(rest, "feed", path~, (v, p) => {
     @data.expect_array(v, p, FeedFeedViewPost::from_lex)
   })
-  { cursor, feed, extra: rest }
+  { cursor, feed, extra: rest, }
 }
 
 ///|
@@ -88,7 +88,7 @@ pub fn FeedGetActorLikesOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetActorLikesOutput {
-  { feed, cursor, extra }
+  { feed, cursor, extra, }
 }
 
 ///|

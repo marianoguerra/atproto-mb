@@ -20,7 +20,7 @@ pub fn TempDereferenceScopeParams::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let scope = @data.require_string(rest, "scope", path~)
-  { scope, extra: rest }
+  { scope, extra: rest, }
 }
 
 ///|
@@ -36,7 +36,7 @@ pub fn TempDereferenceScopeParams::new(
   scope~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> TempDereferenceScopeParams {
-  { scope, extra }
+  { scope, extra, }
 }
 
 ///|
@@ -58,7 +58,7 @@ pub fn TempDereferenceScopeOutput::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let scope = @data.require_string(rest, "scope", path~)
-  { scope, extra: rest }
+  { scope, extra: rest, }
 }
 
 ///|
@@ -74,7 +74,7 @@ pub fn TempDereferenceScopeOutput::new(
   scope~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> TempDereferenceScopeOutput {
-  { scope, extra }
+  { scope, extra, }
 }
 
 ///|

@@ -24,7 +24,7 @@ pub fn ActorPutPreferencesInput::from_lex(
     path~,
     actor_preferences_from_lex,
   )
-  { preferences, extra: rest }
+  { preferences, extra: rest, }
 }
 
 ///|
@@ -40,5 +40,5 @@ pub fn ActorPutPreferencesInput::new(
   preferences~ : ActorPreferences,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorPutPreferencesInput {
-  { preferences, extra }
+  { preferences, extra, }
 }

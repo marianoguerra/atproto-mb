@@ -88,7 +88,7 @@ pub fn EmbedRecord::from_lex(
     path~,
     @com_atproto.RepoStrongRef::from_lex,
   )
-  { record, extra: rest }
+  { record, extra: rest, }
 }
 
 ///|
@@ -104,7 +104,7 @@ pub fn EmbedRecord::new(
   record~ : @com_atproto.RepoStrongRef,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedRecord {
-  { record, extra }
+  { record, extra, }
 }
 
 ///|
@@ -129,7 +129,7 @@ pub fn EmbedRecordView::from_lex(
     path~,
     EmbedRecordViewRecordUnion::from_lex,
   )
-  { record, extra: rest }
+  { record, extra: rest, }
 }
 
 ///|
@@ -145,7 +145,7 @@ pub fn EmbedRecordView::new(
   record~ : EmbedRecordViewRecordUnion,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedRecordView {
-  { record, extra }
+  { record, extra, }
 }
 
 ///|
@@ -304,7 +304,7 @@ pub fn EmbedRecordViewNotFound::from_lex(
     @data.expect_format(v, p, @syntax.AtUri::parse)
   })
   let not_found = @data.require_bool(rest, "notFound", path~)
-  { uri, not_found, extra: rest }
+  { uri, not_found, extra: rest, }
 }
 
 ///|
@@ -322,7 +322,7 @@ pub fn EmbedRecordViewNotFound::new(
   not_found~ : Bool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedRecordViewNotFound {
-  { uri, not_found, extra }
+  { uri, not_found, extra, }
 }
 
 ///|
@@ -353,7 +353,7 @@ pub fn EmbedRecordViewBlocked::from_lex(
     path~,
     FeedBlockedAuthor::from_lex,
   )
-  { uri, blocked, author, extra: rest }
+  { uri, blocked, author, extra: rest, }
 }
 
 ///|
@@ -373,7 +373,7 @@ pub fn EmbedRecordViewBlocked::new(
   author~ : FeedBlockedAuthor,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedRecordViewBlocked {
-  { uri, blocked, author, extra }
+  { uri, blocked, author, extra, }
 }
 
 ///|
@@ -397,7 +397,7 @@ pub fn EmbedRecordViewDetached::from_lex(
     @data.expect_format(v, p, @syntax.AtUri::parse)
   })
   let detached = @data.require_bool(rest, "detached", path~)
-  { uri, detached, extra: rest }
+  { uri, detached, extra: rest, }
 }
 
 ///|
@@ -415,5 +415,5 @@ pub fn EmbedRecordViewDetached::new(
   detached~ : Bool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedRecordViewDetached {
-  { uri, detached, extra }
+  { uri, detached, extra, }
 }

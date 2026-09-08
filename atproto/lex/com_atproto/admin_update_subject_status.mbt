@@ -38,7 +38,7 @@ pub fn AdminUpdateSubjectStatusInput::from_lex(
     path~,
     AdminStatusAttr::from_lex,
   )
-  { subject, takedown, deactivated, extra: rest }
+  { subject, takedown, deactivated, extra: rest, }
 }
 
 ///|
@@ -58,7 +58,7 @@ pub fn AdminUpdateSubjectStatusInput::new(
   deactivated? : AdminStatusAttr,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AdminUpdateSubjectStatusInput {
-  { subject, takedown, deactivated, extra }
+  { subject, takedown, deactivated, extra, }
 }
 
 ///|
@@ -91,7 +91,7 @@ pub fn AdminUpdateSubjectStatusOutput::from_lex(
     path~,
     AdminStatusAttr::from_lex,
   )
-  { subject, takedown, extra: rest }
+  { subject, takedown, extra: rest, }
 }
 
 ///|
@@ -109,5 +109,5 @@ pub fn AdminUpdateSubjectStatusOutput::new(
   takedown? : AdminStatusAttr,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AdminUpdateSubjectStatusOutput {
-  { subject, takedown, extra }
+  { subject, takedown, extra, }
 }

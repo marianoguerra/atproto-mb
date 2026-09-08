@@ -21,7 +21,7 @@ pub fn DraftGetDraftsParams::from_lex(
   rest.remove("$type") |> ignore
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { limit, cursor, extra: rest }
+  { limit, cursor, extra: rest, }
 }
 
 ///|
@@ -39,7 +39,7 @@ pub fn DraftGetDraftsParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> DraftGetDraftsParams {
-  { limit, cursor, extra }
+  { limit, cursor, extra, }
 }
 
 ///|
@@ -64,7 +64,7 @@ pub fn DraftGetDraftsOutput::from_lex(
   let drafts = @data.require_object(rest, "drafts", path~, (v, p) => {
     @data.expect_array(v, p, DraftDraftView::from_lex)
   })
-  { cursor, drafts, extra: rest }
+  { cursor, drafts, extra: rest, }
 }
 
 ///|
@@ -82,5 +82,5 @@ pub fn DraftGetDraftsOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> DraftGetDraftsOutput {
-  { drafts, cursor, extra }
+  { drafts, cursor, extra, }
 }

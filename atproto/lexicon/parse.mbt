@@ -125,7 +125,7 @@ pub fn document_of_lex(value : @data.LexValue) -> LexiconDoc raise LexiconError 
     }
     defs.push((name, parsed))
   }
-  { id, revision, description: opt_str(fields, "description"), defs }
+  { id, revision, description: opt_str(fields, "description"), defs, }
 }
 
 ///|

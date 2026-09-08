@@ -50,7 +50,7 @@ pub fn Client::new(
   on_session? : (Session) -> Unit,
   extra_headers? : Map[String, String] = Map([]),
 ) -> Client {
-  { transport, service, auth, on_session, extra_headers, refreshing: false }
+  { transport, service, auth, on_session, extra_headers, refreshing: false, }
 }
 
 ///|

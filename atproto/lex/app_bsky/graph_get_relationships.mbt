@@ -67,7 +67,7 @@ pub fn GraphGetRelationshipsParams::from_lex(
       @data.expect_format(v, p, @syntax.AtIdentifier::parse)
     })
   })
-  { actor, others, extra: rest }
+  { actor, others, extra: rest, }
 }
 
 ///|
@@ -87,7 +87,7 @@ pub fn GraphGetRelationshipsParams::new(
   others? : Array[@syntax.AtIdentifier],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetRelationshipsParams {
-  { actor, others, extra }
+  { actor, others, extra, }
 }
 
 ///|
@@ -118,7 +118,7 @@ pub fn GraphGetRelationshipsOutput::from_lex(
       GraphGetRelationshipsOutputRelationshipsUnion::from_lex,
     )
   })
-  { actor, relationships, extra: rest }
+  { actor, relationships, extra: rest, }
 }
 
 ///|
@@ -140,7 +140,7 @@ pub fn GraphGetRelationshipsOutput::new(
   actor? : @syntax.Did,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetRelationshipsOutput {
-  { relationships, actor, extra }
+  { relationships, actor, extra, }
 }
 
 ///|

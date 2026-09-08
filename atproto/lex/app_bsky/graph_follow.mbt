@@ -34,7 +34,7 @@ pub fn GraphFollow::from_lex(
     path~,
     @com_atproto.RepoStrongRef::from_lex,
   )
-  { subject, created_at, via, extra: rest }
+  { subject, created_at, via, extra: rest, }
 }
 
 ///|
@@ -55,5 +55,5 @@ pub fn GraphFollow::new(
   via? : @com_atproto.RepoStrongRef,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphFollow {
-  { subject, created_at, via, extra }
+  { subject, created_at, via, extra, }
 }

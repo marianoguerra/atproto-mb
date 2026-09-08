@@ -114,7 +114,7 @@ pub fn EmbedRecordWithMedia::from_lex(
     path~,
     EmbedRecordWithMediaMediaUnion::from_lex,
   )
-  { record, media, extra: rest }
+  { record, media, extra: rest, }
 }
 
 ///|
@@ -132,7 +132,7 @@ pub fn EmbedRecordWithMedia::new(
   media~ : EmbedRecordWithMediaMediaUnion,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedRecordWithMedia {
-  { record, media, extra }
+  { record, media, extra, }
 }
 
 ///|
@@ -164,7 +164,7 @@ pub fn EmbedRecordWithMediaView::from_lex(
     path~,
     EmbedRecordWithMediaViewMediaUnion::from_lex,
   )
-  { record, media, extra: rest }
+  { record, media, extra: rest, }
 }
 
 ///|
@@ -182,5 +182,5 @@ pub fn EmbedRecordWithMediaView::new(
   media~ : EmbedRecordWithMediaViewMediaUnion,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedRecordWithMediaView {
-  { record, media, extra }
+  { record, media, extra, }
 }

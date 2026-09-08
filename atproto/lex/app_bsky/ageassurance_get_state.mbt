@@ -23,7 +23,7 @@ pub fn AgeassuranceGetStateParams::from_lex(
   rest.remove("$type") |> ignore
   let country_code = @data.require_string(rest, "countryCode", path~)
   let region_code = @data.take_string(rest, "regionCode")
-  { country_code, region_code, extra: rest }
+  { country_code, region_code, extra: rest, }
 }
 
 ///|
@@ -43,7 +43,7 @@ pub fn AgeassuranceGetStateParams::new(
   region_code? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AgeassuranceGetStateParams {
-  { country_code, region_code, extra }
+  { country_code, region_code, extra, }
 }
 
 ///|
@@ -76,7 +76,7 @@ pub fn AgeassuranceGetStateOutput::from_lex(
     path~,
     AgeassuranceStateMetadata::from_lex,
   )
-  { state, metadata, extra: rest }
+  { state, metadata, extra: rest, }
 }
 
 ///|
@@ -94,5 +94,5 @@ pub fn AgeassuranceGetStateOutput::new(
   metadata~ : AgeassuranceStateMetadata,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AgeassuranceGetStateOutput {
-  { state, metadata, extra }
+  { state, metadata, extra, }
 }

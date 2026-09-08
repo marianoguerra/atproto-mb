@@ -25,7 +25,7 @@ pub fn TempCheckSignupQueueOutput::from_lex(
   let activated = @data.require_bool(rest, "activated", path~)
   let place_in_queue = @data.take_int(rest, "placeInQueue")
   let estimated_time_ms = @data.take_int(rest, "estimatedTimeMs")
-  { activated, place_in_queue, estimated_time_ms, extra: rest }
+  { activated, place_in_queue, estimated_time_ms, extra: rest, }
 }
 
 ///|
@@ -49,5 +49,5 @@ pub fn TempCheckSignupQueueOutput::new(
   estimated_time_ms? : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> TempCheckSignupQueueOutput {
-  { activated, place_in_queue, estimated_time_ms, extra }
+  { activated, place_in_queue, estimated_time_ms, extra, }
 }

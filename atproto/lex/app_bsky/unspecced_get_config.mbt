@@ -25,7 +25,7 @@ pub fn UnspeccedGetConfigOutput::from_lex(
   let live_now = @data.take_object(rest, "liveNow", path~, (v, p) => {
     @data.expect_array(v, p, UnspeccedGetConfigLiveNowConfig::from_lex)
   })
-  { check_email_confirmed, live_now, extra: rest }
+  { check_email_confirmed, live_now, extra: rest, }
 }
 
 ///|
@@ -47,7 +47,7 @@ pub fn UnspeccedGetConfigOutput::new(
   live_now? : Array[UnspeccedGetConfigLiveNowConfig],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetConfigOutput {
-  { check_email_confirmed, live_now, extra }
+  { check_email_confirmed, live_now, extra, }
 }
 
 ///|
@@ -73,7 +73,7 @@ pub fn UnspeccedGetConfigLiveNowConfig::from_lex(
   let domains = @data.require_object(rest, "domains", path~, (v, p) => {
     @data.expect_array(v, p, @data.expect_string)
   })
-  { did, domains, extra: rest }
+  { did, domains, extra: rest, }
 }
 
 ///|
@@ -93,5 +93,5 @@ pub fn UnspeccedGetConfigLiveNowConfig::new(
   domains~ : Array[String],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetConfigLiveNowConfig {
-  { did, domains, extra }
+  { did, domains, extra, }
 }

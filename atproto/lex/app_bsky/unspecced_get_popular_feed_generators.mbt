@@ -23,7 +23,7 @@ pub fn UnspeccedGetPopularFeedGeneratorsParams::from_lex(
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
   let query = @data.take_string(rest, "query")
-  { limit, cursor, query, extra: rest }
+  { limit, cursor, query, extra: rest, }
 }
 
 ///|
@@ -45,7 +45,7 @@ pub fn UnspeccedGetPopularFeedGeneratorsParams::new(
   query? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetPopularFeedGeneratorsParams {
-  { limit, cursor, query, extra }
+  { limit, cursor, query, extra, }
 }
 
 ///|
@@ -70,7 +70,7 @@ pub fn UnspeccedGetPopularFeedGeneratorsOutput::from_lex(
   let feeds = @data.require_object(rest, "feeds", path~, (v, p) => {
     @data.expect_array(v, p, FeedGeneratorView::from_lex)
   })
-  { cursor, feeds, extra: rest }
+  { cursor, feeds, extra: rest, }
 }
 
 ///|
@@ -90,5 +90,5 @@ pub fn UnspeccedGetPopularFeedGeneratorsOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetPopularFeedGeneratorsOutput {
-  { feeds, cursor, extra }
+  { feeds, cursor, extra, }
 }

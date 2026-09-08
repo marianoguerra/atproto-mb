@@ -249,7 +249,7 @@ fn scan(s : String) -> DatetimeParts? {
     guard om <= 59 else { return None }
     sign * (oh * 60 + om)
   }
-  Some({ year, month, day, hour, minute, second, fraction, offset_minutes })
+  Some({ year, month, day, hour, minute, second, fraction, offset_minutes, })
 }
 
 ///|

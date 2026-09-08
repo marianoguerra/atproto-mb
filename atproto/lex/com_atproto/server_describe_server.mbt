@@ -146,7 +146,7 @@ pub fn ServerDescribeServerLinks::from_lex(
   let terms_of_service = @data.take_object(rest, "termsOfService", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Uri::parse)
   })
-  { privacy_policy, terms_of_service, extra: rest }
+  { privacy_policy, terms_of_service, extra: rest, }
 }
 
 ///|
@@ -168,7 +168,7 @@ pub fn ServerDescribeServerLinks::new(
   terms_of_service? : @syntax.Uri,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ServerDescribeServerLinks {
-  { privacy_policy, terms_of_service, extra }
+  { privacy_policy, terms_of_service, extra, }
 }
 
 ///|
@@ -188,7 +188,7 @@ pub fn ServerDescribeServerContact::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let email = @data.take_string(rest, "email")
-  { email, extra: rest }
+  { email, extra: rest, }
 }
 
 ///|
@@ -204,5 +204,5 @@ pub fn ServerDescribeServerContact::new(
   email? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ServerDescribeServerContact {
-  { email, extra }
+  { email, extra, }
 }

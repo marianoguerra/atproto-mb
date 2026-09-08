@@ -31,7 +31,7 @@ pub fn SyncListBlobsParams::from_lex(
   })
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { did, since, limit, cursor, extra: rest }
+  { did, since, limit, cursor, extra: rest, }
 }
 
 ///|
@@ -55,7 +55,7 @@ pub fn SyncListBlobsParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> SyncListBlobsParams {
-  { did, since, limit, cursor, extra }
+  { did, since, limit, cursor, extra, }
 }
 
 ///|
@@ -82,7 +82,7 @@ pub fn SyncListBlobsOutput::from_lex(
       @data.expect_format(v, p, @syntax.Cid::parse)
     })
   })
-  { cursor, cids, extra: rest }
+  { cursor, cids, extra: rest, }
 }
 
 ///|
@@ -102,7 +102,7 @@ pub fn SyncListBlobsOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> SyncListBlobsOutput {
-  { cids, cursor, extra }
+  { cids, cursor, extra, }
 }
 
 ///|

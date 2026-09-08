@@ -235,7 +235,7 @@ pub fn UnspeccedSearchPostsSkeletonOutput::from_lex(
   let posts = @data.require_object(rest, "posts", path~, (v, p) => {
     @data.expect_array(v, p, UnspeccedSkeletonSearchPost::from_lex)
   })
-  { cursor, hits_total, posts, extra: rest }
+  { cursor, hits_total, posts, extra: rest, }
 }
 
 ///|
@@ -259,7 +259,7 @@ pub fn UnspeccedSearchPostsSkeletonOutput::new(
   hits_total? : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedSearchPostsSkeletonOutput {
-  { posts, cursor, hits_total, extra }
+  { posts, cursor, hits_total, extra, }
 }
 
 ///|

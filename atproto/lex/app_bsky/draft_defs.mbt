@@ -56,7 +56,7 @@ pub fn DraftDraftWithId::from_lex(
     @data.expect_format(v, p, @syntax.Tid::parse)
   })
   let draft = @data.require_object(rest, "draft", path~, DraftDraft::from_lex)
-  { id, draft, extra: rest }
+  { id, draft, extra: rest, }
 }
 
 ///|
@@ -74,7 +74,7 @@ pub fn DraftDraftWithId::new(
   draft~ : DraftDraft,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> DraftDraftWithId {
-  { id, draft, extra }
+  { id, draft, extra, }
 }
 
 ///|
@@ -353,7 +353,7 @@ pub fn DraftDraftView::from_lex(
   let updated_at = @data.require_object(rest, "updatedAt", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Datetime::parse)
   })
-  { id, draft, created_at, updated_at, extra: rest }
+  { id, draft, created_at, updated_at, extra: rest, }
 }
 
 ///|
@@ -375,7 +375,7 @@ pub fn DraftDraftView::new(
   updated_at~ : @syntax.Datetime,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> DraftDraftView {
-  { id, draft, created_at, updated_at, extra }
+  { id, draft, created_at, updated_at, extra, }
 }
 
 ///|
@@ -397,7 +397,7 @@ pub fn DraftDraftEmbedLocalRef::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let path = @data.require_string(rest, "path", path~)
-  { path, extra: rest }
+  { path, extra: rest, }
 }
 
 ///|
@@ -413,7 +413,7 @@ pub fn DraftDraftEmbedLocalRef::new(
   path~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> DraftDraftEmbedLocalRef {
-  { path, extra }
+  { path, extra, }
 }
 
 ///|
@@ -437,7 +437,7 @@ pub fn DraftDraftEmbedCaption::from_lex(
     @data.expect_format(v, p, @syntax.Language::parse_lenient)
   })
   let content = @data.require_string(rest, "content", path~)
-  { lang, content, extra: rest }
+  { lang, content, extra: rest, }
 }
 
 ///|
@@ -455,7 +455,7 @@ pub fn DraftDraftEmbedCaption::new(
   content~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> DraftDraftEmbedCaption {
-  { lang, content, extra }
+  { lang, content, extra, }
 }
 
 ///|
@@ -480,7 +480,7 @@ pub fn DraftDraftEmbedGallery::from_lex(
     path~,
     draft_draft_embed_gallery_items_from_lex,
   )
-  { items, extra: rest }
+  { items, extra: rest, }
 }
 
 ///|
@@ -496,7 +496,7 @@ pub fn DraftDraftEmbedGallery::new(
   items~ : DraftDraftEmbedGalleryItems,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> DraftDraftEmbedGallery {
-  { items, extra }
+  { items, extra, }
 }
 
 ///|
@@ -545,7 +545,7 @@ pub fn DraftDraftEmbedImage::from_lex(
     DraftDraftEmbedLocalRef::from_lex,
   )
   let alt = @data.take_string(rest, "alt")
-  { local_ref, alt, extra: rest }
+  { local_ref, alt, extra: rest, }
 }
 
 ///|
@@ -563,7 +563,7 @@ pub fn DraftDraftEmbedImage::new(
   alt? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> DraftDraftEmbedImage {
-  { local_ref, alt, extra }
+  { local_ref, alt, extra, }
 }
 
 ///|
@@ -595,7 +595,7 @@ pub fn DraftDraftEmbedVideo::from_lex(
   let captions = @data.take_object(rest, "captions", path~, (v, p) => {
     @data.expect_array(v, p, DraftDraftEmbedCaption::from_lex)
   })
-  { local_ref, alt, captions, extra: rest }
+  { local_ref, alt, captions, extra: rest, }
 }
 
 ///|
@@ -617,7 +617,7 @@ pub fn DraftDraftEmbedVideo::new(
   captions? : Array[DraftDraftEmbedCaption],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> DraftDraftEmbedVideo {
-  { local_ref, alt, captions, extra }
+  { local_ref, alt, captions, extra, }
 }
 
 ///|
@@ -639,7 +639,7 @@ pub fn DraftDraftEmbedExternal::from_lex(
   let uri = @data.require_object(rest, "uri", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Uri::parse)
   })
-  { uri, extra: rest }
+  { uri, extra: rest, }
 }
 
 ///|
@@ -655,7 +655,7 @@ pub fn DraftDraftEmbedExternal::new(
   uri~ : @syntax.Uri,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> DraftDraftEmbedExternal {
-  { uri, extra }
+  { uri, extra, }
 }
 
 ///|
@@ -680,7 +680,7 @@ pub fn DraftDraftEmbedRecord::from_lex(
     path~,
     @com_atproto.RepoStrongRef::from_lex,
   )
-  { record, extra: rest }
+  { record, extra: rest, }
 }
 
 ///|
@@ -696,5 +696,5 @@ pub fn DraftDraftEmbedRecord::new(
   record~ : @com_atproto.RepoStrongRef,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> DraftDraftEmbedRecord {
-  { record, extra }
+  { record, extra, }
 }

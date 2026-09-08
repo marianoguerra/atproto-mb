@@ -137,7 +137,7 @@ pub fn UnspeccedGetPostThreadV2Params::from_lex(
     path~,
     UnspeccedGetPostThreadV2ParamsSort::from_lex,
   )
-  { anchor, above, below, branching_factor, sort, extra: rest }
+  { anchor, above, below, branching_factor, sort, extra: rest, }
 }
 
 ///|
@@ -163,7 +163,7 @@ pub fn UnspeccedGetPostThreadV2Params::new(
   sort? : UnspeccedGetPostThreadV2ParamsSort,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetPostThreadV2Params {
-  { anchor, above, below, branching_factor, sort, extra }
+  { anchor, above, below, branching_factor, sort, extra, }
 }
 
 ///|
@@ -200,7 +200,7 @@ pub fn UnspeccedGetPostThreadV2Output::from_lex(
     FeedThreadgateView::from_lex,
   )
   let has_other_replies = @data.require_bool(rest, "hasOtherReplies", path~)
-  { thread, threadgate, has_other_replies, extra: rest }
+  { thread, threadgate, has_other_replies, extra: rest, }
 }
 
 ///|
@@ -220,7 +220,7 @@ pub fn UnspeccedGetPostThreadV2Output::new(
   threadgate? : FeedThreadgateView,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetPostThreadV2Output {
-  { thread, has_other_replies, threadgate, extra }
+  { thread, has_other_replies, threadgate, extra, }
 }
 
 ///|
@@ -253,7 +253,7 @@ pub fn UnspeccedGetPostThreadV2ThreadItem::from_lex(
     path~,
     UnspeccedGetPostThreadV2ThreadItemValueUnion::from_lex,
   )
-  { uri, depth, value, extra: rest }
+  { uri, depth, value, extra: rest, }
 }
 
 ///|
@@ -275,5 +275,5 @@ pub fn UnspeccedGetPostThreadV2ThreadItem::new(
   value~ : UnspeccedGetPostThreadV2ThreadItemValueUnion,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetPostThreadV2ThreadItem {
-  { uri, depth, value, extra }
+  { uri, depth, value, extra, }
 }

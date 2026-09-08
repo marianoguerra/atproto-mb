@@ -21,7 +21,7 @@ pub fn ActorGetSuggestionsParams::from_lex(
   rest.remove("$type") |> ignore
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { limit, cursor, extra: rest }
+  { limit, cursor, extra: rest, }
 }
 
 ///|
@@ -39,7 +39,7 @@ pub fn ActorGetSuggestionsParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorGetSuggestionsParams {
-  { limit, cursor, extra }
+  { limit, cursor, extra, }
 }
 
 ///|
@@ -73,7 +73,7 @@ pub fn ActorGetSuggestionsOutput::from_lex(
   })
   let rec_id = @data.take_int(rest, "recId")
   let rec_id_str = @data.take_string(rest, "recIdStr")
-  { cursor, actors, rec_id, rec_id_str, extra: rest }
+  { cursor, actors, rec_id, rec_id_str, extra: rest, }
 }
 
 ///|
@@ -95,5 +95,5 @@ pub fn ActorGetSuggestionsOutput::new(
   rec_id_str? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorGetSuggestionsOutput {
-  { actors, cursor, rec_id, rec_id_str, extra }
+  { actors, cursor, rec_id, rec_id_str, extra, }
 }

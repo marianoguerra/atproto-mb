@@ -28,7 +28,7 @@ pub fn GraphBlock::from_lex(
   let created_at = @data.require_object(rest, "createdAt", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Datetime::parse)
   })
-  { subject, created_at, extra: rest }
+  { subject, created_at, extra: rest, }
 }
 
 ///|
@@ -47,5 +47,5 @@ pub fn GraphBlock::new(
   created_at~ : @syntax.Datetime,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphBlock {
-  { subject, created_at, extra }
+  { subject, created_at, extra, }
 }

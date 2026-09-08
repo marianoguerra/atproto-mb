@@ -19,7 +19,7 @@ pub fn UnspeccedGetSuggestedFeedsParams::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let limit = @data.take_int(rest, "limit")
-  { limit, extra: rest }
+  { limit, extra: rest, }
 }
 
 ///|
@@ -35,7 +35,7 @@ pub fn UnspeccedGetSuggestedFeedsParams::new(
   limit? : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestedFeedsParams {
-  { limit, extra }
+  { limit, extra, }
 }
 
 ///|
@@ -58,7 +58,7 @@ pub fn UnspeccedGetSuggestedFeedsOutput::from_lex(
   let feeds = @data.require_object(rest, "feeds", path~, (v, p) => {
     @data.expect_array(v, p, FeedGeneratorView::from_lex)
   })
-  { feeds, extra: rest }
+  { feeds, extra: rest, }
 }
 
 ///|
@@ -74,5 +74,5 @@ pub fn UnspeccedGetSuggestedFeedsOutput::new(
   feeds~ : Array[FeedGeneratorView],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestedFeedsOutput {
-  { feeds, extra }
+  { feeds, extra, }
 }

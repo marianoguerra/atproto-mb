@@ -28,7 +28,7 @@ pub fn ActorSearchActorsParams::from_lex(
   let q = @data.take_string(rest, "q")
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { term, q, limit, cursor, extra: rest }
+  { term, q, limit, cursor, extra: rest, }
 }
 
 ///|
@@ -50,7 +50,7 @@ pub fn ActorSearchActorsParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorSearchActorsParams {
-  { term, q, limit, cursor, extra }
+  { term, q, limit, cursor, extra, }
 }
 
 ///|
@@ -75,7 +75,7 @@ pub fn ActorSearchActorsOutput::from_lex(
   let actors = @data.require_object(rest, "actors", path~, (v, p) => {
     @data.expect_array(v, p, ActorProfileView::from_lex)
   })
-  { cursor, actors, extra: rest }
+  { cursor, actors, extra: rest, }
 }
 
 ///|
@@ -93,5 +93,5 @@ pub fn ActorSearchActorsOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorSearchActorsOutput {
-  { actors, cursor, extra }
+  { actors, cursor, extra, }
 }

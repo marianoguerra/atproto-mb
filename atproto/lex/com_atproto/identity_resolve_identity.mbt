@@ -22,7 +22,7 @@ pub fn IdentityResolveIdentityParams::from_lex(
   let identifier = @data.require_object(rest, "identifier", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.AtIdentifier::parse)
   })
-  { identifier, extra: rest }
+  { identifier, extra: rest, }
 }
 
 ///|
@@ -38,7 +38,7 @@ pub fn IdentityResolveIdentityParams::new(
   identifier~ : @syntax.AtIdentifier,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> IdentityResolveIdentityParams {
-  { identifier, extra }
+  { identifier, extra, }
 }
 
 ///|

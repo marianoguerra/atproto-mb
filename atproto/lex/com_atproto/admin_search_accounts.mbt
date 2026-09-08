@@ -23,7 +23,7 @@ pub fn AdminSearchAccountsParams::from_lex(
   let email = @data.take_string(rest, "email")
   let cursor = @data.take_string(rest, "cursor")
   let limit = @data.take_int(rest, "limit")
-  { email, cursor, limit, extra: rest }
+  { email, cursor, limit, extra: rest, }
 }
 
 ///|
@@ -43,7 +43,7 @@ pub fn AdminSearchAccountsParams::new(
   limit? : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AdminSearchAccountsParams {
-  { email, cursor, limit, extra }
+  { email, cursor, limit, extra, }
 }
 
 ///|
@@ -68,7 +68,7 @@ pub fn AdminSearchAccountsOutput::from_lex(
   let accounts = @data.require_object(rest, "accounts", path~, (v, p) => {
     @data.expect_array(v, p, AdminAccountView::from_lex)
   })
-  { cursor, accounts, extra: rest }
+  { cursor, accounts, extra: rest, }
 }
 
 ///|
@@ -86,5 +86,5 @@ pub fn AdminSearchAccountsOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AdminSearchAccountsOutput {
-  { accounts, cursor, extra }
+  { accounts, cursor, extra, }
 }

@@ -50,7 +50,7 @@ pub fn LabelerLabelerView::from_lex(
   let labels = @data.take_object(rest, "labels", path~, (v, p) => {
     @data.expect_array(v, p, @com_atproto.LabelLabel::from_lex)
   })
-  { uri, cid, creator, like_count, viewer, indexed_at, labels, extra: rest }
+  { uri, cid, creator, like_count, viewer, indexed_at, labels, extra: rest, }
 }
 
 ///|
@@ -82,7 +82,7 @@ pub fn LabelerLabelerView::new(
   labels? : Array[@com_atproto.LabelLabel],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> LabelerLabelerView {
-  { uri, cid, creator, indexed_at, like_count, viewer, labels, extra }
+  { uri, cid, creator, indexed_at, like_count, viewer, labels, extra, }
 }
 
 ///|
@@ -265,7 +265,7 @@ pub fn LabelerLabelerViewerState::from_lex(
   let like = @data.take_object(rest, "like", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.AtUri::parse)
   })
-  { like, extra: rest }
+  { like, extra: rest, }
 }
 
 ///|
@@ -283,7 +283,7 @@ pub fn LabelerLabelerViewerState::new(
   like? : @syntax.AtUri,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> LabelerLabelerViewerState {
-  { like, extra }
+  { like, extra, }
 }
 
 ///|
@@ -320,7 +320,7 @@ pub fn LabelerLabelerPolicies::from_lex(
       @data.expect_array(v, p, @com_atproto.LabelLabelValueDefinition::from_lex)
     },
   )
-  { label_values, label_value_definitions, extra: rest }
+  { label_values, label_value_definitions, extra: rest, }
 }
 
 ///|
@@ -342,5 +342,5 @@ pub fn LabelerLabelerPolicies::new(
   label_value_definitions? : Array[@com_atproto.LabelLabelValueDefinition],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> LabelerLabelerPolicies {
-  { label_values, label_value_definitions, extra }
+  { label_values, label_value_definitions, extra, }
 }

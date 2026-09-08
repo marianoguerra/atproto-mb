@@ -27,7 +27,7 @@ pub fn FeedGetFeedSkeletonParams::from_lex(
   })
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { feed, limit, cursor, extra: rest }
+  { feed, limit, cursor, extra: rest, }
 }
 
 ///|
@@ -47,7 +47,7 @@ pub fn FeedGetFeedSkeletonParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetFeedSkeletonParams {
-  { feed, limit, cursor, extra }
+  { feed, limit, cursor, extra, }
 }
 
 ///|
@@ -77,7 +77,7 @@ pub fn FeedGetFeedSkeletonOutput::from_lex(
     @data.expect_array(v, p, FeedSkeletonFeedPost::from_lex)
   })
   let req_id = @data.take_string(rest, "reqId")
-  { cursor, feed, req_id, extra: rest }
+  { cursor, feed, req_id, extra: rest, }
 }
 
 ///|
@@ -97,7 +97,7 @@ pub fn FeedGetFeedSkeletonOutput::new(
   req_id? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetFeedSkeletonOutput {
-  { feed, cursor, req_id, extra }
+  { feed, cursor, req_id, extra, }
 }
 
 ///|

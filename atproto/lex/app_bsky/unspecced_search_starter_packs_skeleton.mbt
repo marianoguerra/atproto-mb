@@ -33,7 +33,7 @@ pub fn UnspeccedSearchStarterPacksSkeletonParams::from_lex(
   })
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { q, viewer, limit, cursor, extra: rest }
+  { q, viewer, limit, cursor, extra: rest, }
 }
 
 ///|
@@ -59,7 +59,7 @@ pub fn UnspeccedSearchStarterPacksSkeletonParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedSearchStarterPacksSkeletonParams {
-  { q, viewer, limit, cursor, extra }
+  { q, viewer, limit, cursor, extra, }
 }
 
 ///|
@@ -90,7 +90,7 @@ pub fn UnspeccedSearchStarterPacksSkeletonOutput::from_lex(
   let starter_packs = @data.require_object(rest, "starterPacks", path~, (v, p) => {
     @data.expect_array(v, p, UnspeccedSkeletonSearchStarterPack::from_lex)
   })
-  { cursor, hits_total, starter_packs, extra: rest }
+  { cursor, hits_total, starter_packs, extra: rest, }
 }
 
 ///|
@@ -116,7 +116,7 @@ pub fn UnspeccedSearchStarterPacksSkeletonOutput::new(
   hits_total? : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedSearchStarterPacksSkeletonOutput {
-  { starter_packs, cursor, hits_total, extra }
+  { starter_packs, cursor, hits_total, extra, }
 }
 
 ///|

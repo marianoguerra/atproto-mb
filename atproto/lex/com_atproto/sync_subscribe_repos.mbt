@@ -301,7 +301,7 @@ pub fn SyncSubscribeReposSync::from_lex(
   let time = @data.require_object(rest, "time", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Datetime::parse)
   })
-  { seq, did, blocks, rev, time, extra: rest }
+  { seq, did, blocks, rev, time, extra: rest, }
 }
 
 ///|
@@ -325,7 +325,7 @@ pub fn SyncSubscribeReposSync::new(
   time~ : @syntax.Datetime,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> SyncSubscribeReposSync {
-  { seq, did, blocks, rev, time, extra }
+  { seq, did, blocks, rev, time, extra, }
 }
 
 ///|
@@ -364,7 +364,7 @@ pub fn SyncSubscribeReposIdentity::from_lex(
   let handle = @data.take_object(rest, "handle", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Handle::parse)
   })
-  { seq, did, time, handle, extra: rest }
+  { seq, did, time, handle, extra: rest, }
 }
 
 ///|
@@ -388,7 +388,7 @@ pub fn SyncSubscribeReposIdentity::new(
   handle? : @syntax.Handle,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> SyncSubscribeReposIdentity {
-  { seq, did, time, handle, extra }
+  { seq, did, time, handle, extra, }
 }
 
 ///|
@@ -434,7 +434,7 @@ pub fn SyncSubscribeReposAccount::from_lex(
     path~,
     SyncSubscribeReposAccountStatus::from_lex,
   )
-  { seq, did, time, active, status, extra: rest }
+  { seq, did, time, active, status, extra: rest, }
 }
 
 ///|
@@ -458,7 +458,7 @@ pub fn SyncSubscribeReposAccount::new(
   status? : SyncSubscribeReposAccountStatus,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> SyncSubscribeReposAccount {
-  { seq, did, time, active, status, extra }
+  { seq, did, time, active, status, extra, }
 }
 
 ///|
@@ -485,7 +485,7 @@ pub fn SyncSubscribeReposInfo::from_lex(
     SyncSubscribeReposInfoName::from_lex,
   )
   let message = @data.take_string(rest, "message")
-  { name, message, extra: rest }
+  { name, message, extra: rest, }
 }
 
 ///|
@@ -503,7 +503,7 @@ pub fn SyncSubscribeReposInfo::new(
   message? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> SyncSubscribeReposInfo {
-  { name, message, extra }
+  { name, message, extra, }
 }
 
 ///|
@@ -535,7 +535,7 @@ pub fn SyncSubscribeReposRepoOp::from_lex(
   let path = @data.require_string(rest, "path", path~)
   let cid = @data.take_nullable(rest, "cid", path~, @data.expect_link)
   let prev = @data.take_link(rest, "prev")
-  { action, path, cid, prev, extra: rest }
+  { action, path, cid, prev, extra: rest, }
 }
 
 ///|
@@ -557,5 +557,5 @@ pub fn SyncSubscribeReposRepoOp::new(
   prev? : @syntax.Cid,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> SyncSubscribeReposRepoOp {
-  { action, path, cid, prev, extra }
+  { action, path, cid, prev, extra, }
 }

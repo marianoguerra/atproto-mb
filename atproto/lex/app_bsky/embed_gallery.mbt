@@ -82,7 +82,7 @@ pub fn EmbedGallery::from_lex(
   let items = @data.require_object(rest, "items", path~, (v, p) => {
     @data.expect_array(v, p, EmbedGalleryItemsUnion::from_lex)
   })
-  { items, extra: rest }
+  { items, extra: rest, }
 }
 
 ///|
@@ -98,7 +98,7 @@ pub fn EmbedGallery::new(
   items~ : Array[EmbedGalleryItemsUnion],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedGallery {
-  { items, extra }
+  { items, extra, }
 }
 
 ///|
@@ -131,7 +131,7 @@ pub fn EmbedGalleryImage::from_lex(
     path~,
     EmbedAspectRatio::from_lex,
   )
-  { image, alt, aspect_ratio, extra: rest }
+  { image, alt, aspect_ratio, extra: rest, }
 }
 
 ///|
@@ -151,7 +151,7 @@ pub fn EmbedGalleryImage::new(
   aspect_ratio~ : EmbedAspectRatio,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedGalleryImage {
-  { image, alt, aspect_ratio, extra }
+  { image, alt, aspect_ratio, extra, }
 }
 
 ///|
@@ -173,7 +173,7 @@ pub fn EmbedGalleryView::from_lex(
   let items = @data.require_object(rest, "items", path~, (v, p) => {
     @data.expect_array(v, p, EmbedGalleryViewItemsUnion::from_lex)
   })
-  { items, extra: rest }
+  { items, extra: rest, }
 }
 
 ///|
@@ -189,7 +189,7 @@ pub fn EmbedGalleryView::new(
   items~ : Array[EmbedGalleryViewItemsUnion],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedGalleryView {
-  { items, extra }
+  { items, extra, }
 }
 
 ///|
@@ -231,7 +231,7 @@ pub fn EmbedGalleryViewImage::from_lex(
     path~,
     EmbedAspectRatio::from_lex,
   )
-  { thumbnail, fullsize, alt, aspect_ratio, extra: rest }
+  { thumbnail, fullsize, alt, aspect_ratio, extra: rest, }
 }
 
 ///|
@@ -253,5 +253,5 @@ pub fn EmbedGalleryViewImage::new(
   aspect_ratio~ : EmbedAspectRatio,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedGalleryViewImage {
-  { thumbnail, fullsize, alt, aspect_ratio, extra }
+  { thumbnail, fullsize, alt, aspect_ratio, extra, }
 }

@@ -48,7 +48,7 @@ pub fn FeedThreadgate::from_lex(
       @data.expect_format(v, p, @syntax.AtUri::parse)
     })
   })
-  { post, allow, created_at, hidden_replies, extra: rest }
+  { post, allow, created_at, hidden_replies, extra: rest, }
 }
 
 ///|
@@ -75,7 +75,7 @@ pub fn FeedThreadgate::new(
   hidden_replies? : Array[@syntax.AtUri],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedThreadgate {
-  { post, created_at, allow, hidden_replies, extra }
+  { post, created_at, allow, hidden_replies, extra, }
 }
 
 ///|
@@ -94,7 +94,7 @@ pub fn FeedThreadgateMentionRule::from_lex(
 ) -> FeedThreadgateMentionRule raise @data.DecodeError {
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
-  { extra: rest }
+  { extra: rest, }
 }
 
 ///|
@@ -127,7 +127,7 @@ pub fn FeedThreadgateFollowerRule::from_lex(
 ) -> FeedThreadgateFollowerRule raise @data.DecodeError {
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
-  { extra: rest }
+  { extra: rest, }
 }
 
 ///|
@@ -160,7 +160,7 @@ pub fn FeedThreadgateFollowingRule::from_lex(
 ) -> FeedThreadgateFollowingRule raise @data.DecodeError {
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
-  { extra: rest }
+  { extra: rest, }
 }
 
 ///|
@@ -197,7 +197,7 @@ pub fn FeedThreadgateListRule::from_lex(
   let list = @data.require_object(rest, "list", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.AtUri::parse)
   })
-  { list, extra: rest }
+  { list, extra: rest, }
 }
 
 ///|
@@ -213,5 +213,5 @@ pub fn FeedThreadgateListRule::new(
   list~ : @syntax.AtUri,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedThreadgateListRule {
-  { list, extra }
+  { list, extra, }
 }

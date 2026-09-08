@@ -112,7 +112,7 @@ pub fn AtUri::make(
   path : AtUriPath,
   fragment? : String,
 ) -> AtUri {
-  { authority, path, fragment }
+  { authority, path, fragment, }
 }
 
 ///|
@@ -190,7 +190,7 @@ pub fn AtUri::parse(uri : String) -> AtUri raise SyntaxError {
   if fragment is Some(f) {
     guard is_valid_fragment(f) else { raise bad("ATURI has invalid fragment") }
   }
-  { authority, path, fragment }
+  { authority, path, fragment, }
 }
 
 ///|

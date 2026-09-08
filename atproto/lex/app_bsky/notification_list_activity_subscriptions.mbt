@@ -21,7 +21,7 @@ pub fn NotificationListActivitySubscriptionsParams::from_lex(
   rest.remove("$type") |> ignore
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { limit, cursor, extra: rest }
+  { limit, cursor, extra: rest, }
 }
 
 ///|
@@ -41,7 +41,7 @@ pub fn NotificationListActivitySubscriptionsParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationListActivitySubscriptionsParams {
-  { limit, cursor, extra }
+  { limit, cursor, extra, }
 }
 
 ///|
@@ -66,7 +66,7 @@ pub fn NotificationListActivitySubscriptionsOutput::from_lex(
   let subscriptions = @data.require_object(rest, "subscriptions", path~, (v, p) => {
     @data.expect_array(v, p, ActorProfileView::from_lex)
   })
-  { cursor, subscriptions, extra: rest }
+  { cursor, subscriptions, extra: rest, }
 }
 
 ///|
@@ -88,5 +88,5 @@ pub fn NotificationListActivitySubscriptionsOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationListActivitySubscriptionsOutput {
-  { subscriptions, cursor, extra }
+  { subscriptions, cursor, extra, }
 }

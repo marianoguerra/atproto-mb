@@ -28,7 +28,7 @@ pub fn SyncGetBlocksParams::from_lex(
       @data.expect_format(v, p, @syntax.Cid::parse)
     })
   })
-  { did, cids, extra: rest }
+  { did, cids, extra: rest, }
 }
 
 ///|
@@ -48,7 +48,7 @@ pub fn SyncGetBlocksParams::new(
   cids~ : Array[@syntax.Cid],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> SyncGetBlocksParams {
-  { did, cids, extra }
+  { did, cids, extra, }
 }
 
 ///|

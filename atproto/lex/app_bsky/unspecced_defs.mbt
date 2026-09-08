@@ -163,7 +163,7 @@ pub fn UnspeccedSkeletonSearchPost::from_lex(
   let uri = @data.require_object(rest, "uri", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.AtUri::parse)
   })
-  { uri, extra: rest }
+  { uri, extra: rest, }
 }
 
 ///|
@@ -179,7 +179,7 @@ pub fn UnspeccedSkeletonSearchPost::new(
   uri~ : @syntax.AtUri,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedSkeletonSearchPost {
-  { uri, extra }
+  { uri, extra, }
 }
 
 ///|
@@ -201,7 +201,7 @@ pub fn UnspeccedSkeletonSearchActor::from_lex(
   let did = @data.require_object(rest, "did", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Did::parse)
   })
-  { did, extra: rest }
+  { did, extra: rest, }
 }
 
 ///|
@@ -217,7 +217,7 @@ pub fn UnspeccedSkeletonSearchActor::new(
   did~ : @syntax.Did,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedSkeletonSearchActor {
-  { did, extra }
+  { did, extra, }
 }
 
 ///|
@@ -239,7 +239,7 @@ pub fn UnspeccedSkeletonSearchStarterPack::from_lex(
   let uri = @data.require_object(rest, "uri", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.AtUri::parse)
   })
-  { uri, extra: rest }
+  { uri, extra: rest, }
 }
 
 ///|
@@ -257,7 +257,7 @@ pub fn UnspeccedSkeletonSearchStarterPack::new(
   uri~ : @syntax.AtUri,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedSkeletonSearchStarterPack {
-  { uri, extra }
+  { uri, extra, }
 }
 
 ///|
@@ -284,7 +284,7 @@ pub fn UnspeccedTrendingTopic::from_lex(
   let display_name = @data.take_string(rest, "displayName")
   let description = @data.take_string(rest, "description")
   let link = @data.require_string(rest, "link", path~)
-  { topic, display_name, description, link, extra: rest }
+  { topic, display_name, description, link, extra: rest, }
 }
 
 ///|
@@ -310,7 +310,7 @@ pub fn UnspeccedTrendingTopic::new(
   description? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedTrendingTopic {
-  { topic, link, display_name, description, extra }
+  { topic, link, display_name, description, extra, }
 }
 
 ///|
@@ -653,7 +653,7 @@ pub fn UnspeccedThreadItemNoUnauthenticated::from_lex(
 ) -> UnspeccedThreadItemNoUnauthenticated raise @data.DecodeError {
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
-  { extra: rest }
+  { extra: rest, }
 }
 
 ///|
@@ -687,7 +687,7 @@ pub fn UnspeccedThreadItemNotFound::from_lex(
 ) -> UnspeccedThreadItemNotFound raise @data.DecodeError {
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
-  { extra: rest }
+  { extra: rest, }
 }
 
 ///|
@@ -726,7 +726,7 @@ pub fn UnspeccedThreadItemBlocked::from_lex(
     path~,
     FeedBlockedAuthor::from_lex,
   )
-  { author, extra: rest }
+  { author, extra: rest, }
 }
 
 ///|
@@ -742,7 +742,7 @@ pub fn UnspeccedThreadItemBlocked::new(
   author~ : FeedBlockedAuthor,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedThreadItemBlocked {
-  { author, extra }
+  { author, extra, }
 }
 
 ///|
@@ -777,7 +777,7 @@ pub fn UnspeccedAgeAssuranceState::from_lex(
     path~,
     UnspeccedAgeAssuranceStateStatus::from_lex,
   )
-  { last_initiated_at, status, extra: rest }
+  { last_initiated_at, status, extra: rest, }
 }
 
 ///|
@@ -797,7 +797,7 @@ pub fn UnspeccedAgeAssuranceState::new(
   last_initiated_at? : @syntax.Datetime,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedAgeAssuranceState {
-  { status, last_initiated_at, extra }
+  { status, last_initiated_at, extra, }
 }
 
 ///|

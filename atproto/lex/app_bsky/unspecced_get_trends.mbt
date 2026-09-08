@@ -19,7 +19,7 @@ pub fn UnspeccedGetTrendsParams::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let limit = @data.take_int(rest, "limit")
-  { limit, extra: rest }
+  { limit, extra: rest, }
 }
 
 ///|
@@ -35,7 +35,7 @@ pub fn UnspeccedGetTrendsParams::new(
   limit? : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetTrendsParams {
-  { limit, extra }
+  { limit, extra, }
 }
 
 ///|
@@ -63,7 +63,7 @@ pub fn UnspeccedGetTrendsOutput::from_lex(
     @data.expect_array(v, p, UnspeccedTrendView::from_lex)
   })
   let rec_id_str = @data.take_string(rest, "recIdStr")
-  { trends, rec_id_str, extra: rest }
+  { trends, rec_id_str, extra: rest, }
 }
 
 ///|
@@ -81,5 +81,5 @@ pub fn UnspeccedGetTrendsOutput::new(
   rec_id_str? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetTrendsOutput {
-  { trends, rec_id_str, extra }
+  { trends, rec_id_str, extra, }
 }

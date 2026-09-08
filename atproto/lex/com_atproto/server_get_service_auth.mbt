@@ -31,7 +31,7 @@ pub fn ServerGetServiceAuthParams::from_lex(
   let lxm = @data.take_object(rest, "lxm", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Nsid::parse)
   })
-  { aud, exp, lxm, extra: rest }
+  { aud, exp, lxm, extra: rest, }
 }
 
 ///|
@@ -51,7 +51,7 @@ pub fn ServerGetServiceAuthParams::new(
   lxm? : @syntax.Nsid,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ServerGetServiceAuthParams {
-  { aud, exp, lxm, extra }
+  { aud, exp, lxm, extra, }
 }
 
 ///|
@@ -72,7 +72,7 @@ pub fn ServerGetServiceAuthOutput::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let token = @data.require_string(rest, "token", path~)
-  { token, extra: rest }
+  { token, extra: rest, }
 }
 
 ///|
@@ -88,7 +88,7 @@ pub fn ServerGetServiceAuthOutput::new(
   token~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ServerGetServiceAuthOutput {
-  { token, extra }
+  { token, extra, }
 }
 
 ///|

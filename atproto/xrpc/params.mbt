@@ -29,7 +29,7 @@ pub(all) struct Params {
 
 ///|
 pub fn Params::new() -> Params {
-  { entries: [] }
+  { entries: [], }
 }
 
 ///|

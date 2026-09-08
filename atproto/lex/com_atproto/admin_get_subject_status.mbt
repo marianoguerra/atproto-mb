@@ -70,7 +70,7 @@ pub fn AdminGetSubjectStatusParams::from_lex(
   let blob = @data.take_object(rest, "blob", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Cid::parse)
   })
-  { did, uri, blob, extra: rest }
+  { did, uri, blob, extra: rest, }
 }
 
 ///|
@@ -92,7 +92,7 @@ pub fn AdminGetSubjectStatusParams::new(
   blob? : @syntax.Cid,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AdminGetSubjectStatusParams {
-  { did, uri, blob, extra }
+  { did, uri, blob, extra, }
 }
 
 ///|
@@ -132,7 +132,7 @@ pub fn AdminGetSubjectStatusOutput::from_lex(
     path~,
     AdminStatusAttr::from_lex,
   )
-  { subject, takedown, deactivated, extra: rest }
+  { subject, takedown, deactivated, extra: rest, }
 }
 
 ///|
@@ -152,5 +152,5 @@ pub fn AdminGetSubjectStatusOutput::new(
   deactivated? : AdminStatusAttr,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AdminGetSubjectStatusOutput {
-  { subject, takedown, deactivated, extra }
+  { subject, takedown, deactivated, extra, }
 }

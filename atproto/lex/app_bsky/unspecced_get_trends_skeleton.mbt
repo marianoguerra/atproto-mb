@@ -25,7 +25,7 @@ pub fn UnspeccedGetTrendsSkeletonParams::from_lex(
     @data.expect_format(v, p, @syntax.Did::parse)
   })
   let limit = @data.take_int(rest, "limit")
-  { viewer, limit, extra: rest }
+  { viewer, limit, extra: rest, }
 }
 
 ///|
@@ -45,7 +45,7 @@ pub fn UnspeccedGetTrendsSkeletonParams::new(
   limit? : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetTrendsSkeletonParams {
-  { viewer, limit, extra }
+  { viewer, limit, extra, }
 }
 
 ///|
@@ -73,7 +73,7 @@ pub fn UnspeccedGetTrendsSkeletonOutput::from_lex(
     @data.expect_array(v, p, UnspeccedSkeletonTrend::from_lex)
   })
   let rec_id_str = @data.take_string(rest, "recIdStr")
-  { trends, rec_id_str, extra: rest }
+  { trends, rec_id_str, extra: rest, }
 }
 
 ///|
@@ -91,5 +91,5 @@ pub fn UnspeccedGetTrendsSkeletonOutput::new(
   rec_id_str? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetTrendsSkeletonOutput {
-  { trends, rec_id_str, extra }
+  { trends, rec_id_str, extra, }
 }

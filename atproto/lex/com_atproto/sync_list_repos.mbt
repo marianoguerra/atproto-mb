@@ -68,7 +68,7 @@ pub fn SyncListReposParams::from_lex(
   rest.remove("$type") |> ignore
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { limit, cursor, extra: rest }
+  { limit, cursor, extra: rest, }
 }
 
 ///|
@@ -86,7 +86,7 @@ pub fn SyncListReposParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> SyncListReposParams {
-  { limit, cursor, extra }
+  { limit, cursor, extra, }
 }
 
 ///|
@@ -111,7 +111,7 @@ pub fn SyncListReposOutput::from_lex(
   let repos = @data.require_object(rest, "repos", path~, (v, p) => {
     @data.expect_array(v, p, SyncListReposRepo::from_lex)
   })
-  { cursor, repos, extra: rest }
+  { cursor, repos, extra: rest, }
 }
 
 ///|
@@ -129,7 +129,7 @@ pub fn SyncListReposOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> SyncListReposOutput {
-  { repos, cursor, extra }
+  { repos, cursor, extra, }
 }
 
 ///|
@@ -172,7 +172,7 @@ pub fn SyncListReposRepo::from_lex(
     path~,
     SyncListReposRepoStatus::from_lex,
   )
-  { did, head, rev, active, status, extra: rest }
+  { did, head, rev, active, status, extra: rest, }
 }
 
 ///|
@@ -196,5 +196,5 @@ pub fn SyncListReposRepo::new(
   status? : SyncListReposRepoStatus,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> SyncListReposRepo {
-  { did, head, rev, active, status, extra }
+  { did, head, rev, active, status, extra, }
 }

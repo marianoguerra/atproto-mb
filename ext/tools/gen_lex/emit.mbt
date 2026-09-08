@@ -37,7 +37,7 @@ pub fn Registry::new() -> Registry {
     unions[ns.package_name] = Map([])
     claimed[ns.package_name] = Map([])
   }
-  { docs: Map([]), unions, claimed, pending: [] }
+  { docs: Map([]), unions, claimed, pending: [], }
 }
 
 ///|

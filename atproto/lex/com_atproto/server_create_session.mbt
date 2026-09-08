@@ -69,7 +69,7 @@ pub fn ServerCreateSessionInput::from_lex(
   let password = @data.require_string(rest, "password", path~)
   let auth_factor_token = @data.take_string(rest, "authFactorToken")
   let allow_takendown = @data.take_bool(rest, "allowTakendown")
-  { identifier, password, auth_factor_token, allow_takendown, extra: rest }
+  { identifier, password, auth_factor_token, allow_takendown, extra: rest, }
 }
 
 ///|
@@ -95,7 +95,7 @@ pub fn ServerCreateSessionInput::new(
   allow_takendown? : Bool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ServerCreateSessionInput {
-  { identifier, password, auth_factor_token, allow_takendown, extra }
+  { identifier, password, auth_factor_token, allow_takendown, extra, }
 }
 
 ///|

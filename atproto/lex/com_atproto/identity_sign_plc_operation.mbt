@@ -70,7 +70,14 @@ pub fn IdentitySignPlcOperationInput::new(
   services? : @data.LexValue,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> IdentitySignPlcOperationInput {
-  { token, rotation_keys, also_known_as, verification_methods, services, extra }
+  {
+    token,
+    rotation_keys,
+    also_known_as,
+    verification_methods,
+    services,
+    extra,
+  }
 }
 
 ///|
@@ -91,7 +98,7 @@ pub fn IdentitySignPlcOperationOutput::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let operation = @data.require_lex(rest, "operation", path~)
-  { operation, extra: rest }
+  { operation, extra: rest, }
 }
 
 ///|
@@ -107,5 +114,5 @@ pub fn IdentitySignPlcOperationOutput::new(
   operation~ : @data.LexValue,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> IdentitySignPlcOperationOutput {
-  { operation, extra }
+  { operation, extra, }
 }

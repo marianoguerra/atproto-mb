@@ -25,7 +25,7 @@ pub fn GraphGetKnownFollowersParams::from_lex(
   })
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { actor, limit, cursor, extra: rest }
+  { actor, limit, cursor, extra: rest, }
 }
 
 ///|
@@ -45,7 +45,7 @@ pub fn GraphGetKnownFollowersParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetKnownFollowersParams {
-  { actor, limit, cursor, extra }
+  { actor, limit, cursor, extra, }
 }
 
 ///|
@@ -77,7 +77,7 @@ pub fn GraphGetKnownFollowersOutput::from_lex(
   let followers = @data.require_object(rest, "followers", path~, (v, p) => {
     @data.expect_array(v, p, ActorProfileView::from_lex)
   })
-  { subject, cursor, followers, extra: rest }
+  { subject, cursor, followers, extra: rest, }
 }
 
 ///|
@@ -97,5 +97,5 @@ pub fn GraphGetKnownFollowersOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetKnownFollowersOutput {
-  { subject, followers, cursor, extra }
+  { subject, followers, cursor, extra, }
 }

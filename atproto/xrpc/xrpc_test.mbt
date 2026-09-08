@@ -362,5 +362,5 @@ test "the content type drops its parameters" {
 
 ///|
 fn response_of(status : Int, body : String) -> HttpResponse {
-  { status, headers: Map([]), body: @utf8.encode(body) }
+  { status, headers: Map([]), body: @utf8.encode(body), }
 }

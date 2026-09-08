@@ -27,7 +27,7 @@ pub fn ContactSendNotificationInput::from_lex(
   let to = @data.require_object(rest, "to", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Did::parse)
   })
-  { from, to, extra: rest }
+  { from, to, extra: rest, }
 }
 
 ///|
@@ -45,7 +45,7 @@ pub fn ContactSendNotificationInput::new(
   to~ : @syntax.Did,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ContactSendNotificationInput {
-  { from, to, extra }
+  { from, to, extra, }
 }
 
 ///|
@@ -64,7 +64,7 @@ pub fn ContactSendNotificationOutput::from_lex(
 ) -> ContactSendNotificationOutput raise @data.DecodeError {
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
-  { extra: rest }
+  { extra: rest, }
 }
 
 ///|

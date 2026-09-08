@@ -27,7 +27,7 @@ pub fn SyncListReposByCollectionParams::from_lex(
   })
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { collection, limit, cursor, extra: rest }
+  { collection, limit, cursor, extra: rest, }
 }
 
 ///|
@@ -47,7 +47,7 @@ pub fn SyncListReposByCollectionParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> SyncListReposByCollectionParams {
-  { collection, limit, cursor, extra }
+  { collection, limit, cursor, extra, }
 }
 
 ///|
@@ -72,7 +72,7 @@ pub fn SyncListReposByCollectionOutput::from_lex(
   let repos = @data.require_object(rest, "repos", path~, (v, p) => {
     @data.expect_array(v, p, SyncListReposByCollectionRepo::from_lex)
   })
-  { cursor, repos, extra: rest }
+  { cursor, repos, extra: rest, }
 }
 
 ///|
@@ -90,7 +90,7 @@ pub fn SyncListReposByCollectionOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> SyncListReposByCollectionOutput {
-  { repos, cursor, extra }
+  { repos, cursor, extra, }
 }
 
 ///|
@@ -112,7 +112,7 @@ pub fn SyncListReposByCollectionRepo::from_lex(
   let did = @data.require_object(rest, "did", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Did::parse)
   })
-  { did, extra: rest }
+  { did, extra: rest, }
 }
 
 ///|
@@ -128,5 +128,5 @@ pub fn SyncListReposByCollectionRepo::new(
   did~ : @syntax.Did,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> SyncListReposByCollectionRepo {
-  { did, extra }
+  { did, extra, }
 }

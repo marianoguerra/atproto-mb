@@ -29,7 +29,7 @@ pub fn FeedGetPostThreadParams::from_lex(
   })
   let depth = @data.take_int(rest, "depth")
   let parent_height = @data.take_int(rest, "parentHeight")
-  { uri, depth, parent_height, extra: rest }
+  { uri, depth, parent_height, extra: rest, }
 }
 
 ///|
@@ -51,7 +51,7 @@ pub fn FeedGetPostThreadParams::new(
   parent_height? : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetPostThreadParams {
-  { uri, depth, parent_height, extra }
+  { uri, depth, parent_height, extra, }
 }
 
 ///|
@@ -84,7 +84,7 @@ pub fn FeedGetPostThreadOutput::from_lex(
     path~,
     FeedThreadgateView::from_lex,
   )
-  { thread, threadgate, extra: rest }
+  { thread, threadgate, extra: rest, }
 }
 
 ///|
@@ -102,7 +102,7 @@ pub fn FeedGetPostThreadOutput::new(
   threadgate? : FeedThreadgateView,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetPostThreadOutput {
-  { thread, threadgate, extra }
+  { thread, threadgate, extra, }
 }
 
 ///|

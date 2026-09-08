@@ -34,7 +34,7 @@ pub fn IdentityGetRecommendedDidCredentialsOutput::from_lex(
   })
   let verification_methods = @data.take_lex(rest, "verificationMethods")
   let services = @data.take_lex(rest, "services")
-  { rotation_keys, also_known_as, verification_methods, services, extra: rest }
+  { rotation_keys, also_known_as, verification_methods, services, extra: rest, }
 }
 
 ///|
@@ -62,5 +62,5 @@ pub fn IdentityGetRecommendedDidCredentialsOutput::new(
   services? : @data.LexValue,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> IdentityGetRecommendedDidCredentialsOutput {
-  { rotation_keys, also_known_as, verification_methods, services, extra }
+  { rotation_keys, also_known_as, verification_methods, services, extra, }
 }

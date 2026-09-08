@@ -24,7 +24,7 @@ pub fn FeedGetPostsParams::from_lex(
       @data.expect_format(v, p, @syntax.AtUri::parse)
     })
   })
-  { uris, extra: rest }
+  { uris, extra: rest, }
 }
 
 ///|
@@ -42,7 +42,7 @@ pub fn FeedGetPostsParams::new(
   uris~ : Array[@syntax.AtUri],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetPostsParams {
-  { uris, extra }
+  { uris, extra, }
 }
 
 ///|
@@ -65,7 +65,7 @@ pub fn FeedGetPostsOutput::from_lex(
   let posts = @data.require_object(rest, "posts", path~, (v, p) => {
     @data.expect_array(v, p, FeedPostView::from_lex)
   })
-  { posts, extra: rest }
+  { posts, extra: rest, }
 }
 
 ///|
@@ -81,5 +81,5 @@ pub fn FeedGetPostsOutput::new(
   posts~ : Array[FeedPostView],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetPostsOutput {
-  { posts, extra }
+  { posts, extra, }
 }

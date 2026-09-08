@@ -24,7 +24,7 @@ pub fn BookmarkBookmark::from_lex(
     path~,
     @com_atproto.RepoStrongRef::from_lex,
   )
-  { subject, extra: rest }
+  { subject, extra: rest, }
 }
 
 ///|
@@ -40,7 +40,7 @@ pub fn BookmarkBookmark::new(
   subject~ : @com_atproto.RepoStrongRef,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> BookmarkBookmark {
-  { subject, extra }
+  { subject, extra, }
 }
 
 ///|
@@ -77,7 +77,7 @@ pub fn BookmarkBookmarkView::from_lex(
     path~,
     FeedReplyRefRootUnion::from_lex,
   )
-  { subject, created_at, item, extra: rest }
+  { subject, created_at, item, extra: rest, }
 }
 
 ///|
@@ -99,5 +99,5 @@ pub fn BookmarkBookmarkView::new(
   created_at? : @syntax.Datetime,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> BookmarkBookmarkView {
-  { subject, item, created_at, extra }
+  { subject, item, created_at, extra, }
 }

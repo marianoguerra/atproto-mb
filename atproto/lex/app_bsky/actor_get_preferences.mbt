@@ -17,7 +17,7 @@ pub fn ActorGetPreferencesParams::from_lex(
 ) -> ActorGetPreferencesParams raise @data.DecodeError {
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
-  { extra: rest }
+  { extra: rest, }
 }
 
 ///|
@@ -57,7 +57,7 @@ pub fn ActorGetPreferencesOutput::from_lex(
     path~,
     actor_preferences_from_lex,
   )
-  { preferences, extra: rest }
+  { preferences, extra: rest, }
 }
 
 ///|
@@ -73,5 +73,5 @@ pub fn ActorGetPreferencesOutput::new(
   preferences~ : ActorPreferences,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorGetPreferencesOutput {
-  { preferences, extra }
+  { preferences, extra, }
 }

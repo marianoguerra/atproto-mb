@@ -25,7 +25,7 @@ pub fn VideoUploadVideoOutput::from_lex(
     path~,
     VideoJobStatus::from_lex,
   )
-  { job_status, extra: rest }
+  { job_status, extra: rest, }
 }
 
 ///|
@@ -41,5 +41,5 @@ pub fn VideoUploadVideoOutput::new(
   job_status~ : VideoJobStatus,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> VideoUploadVideoOutput {
-  { job_status, extra }
+  { job_status, extra, }
 }

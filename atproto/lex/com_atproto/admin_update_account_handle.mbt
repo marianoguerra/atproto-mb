@@ -25,7 +25,7 @@ pub fn AdminUpdateAccountHandleInput::from_lex(
   let handle = @data.require_object(rest, "handle", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Handle::parse)
   })
-  { did, handle, extra: rest }
+  { did, handle, extra: rest, }
 }
 
 ///|
@@ -43,5 +43,5 @@ pub fn AdminUpdateAccountHandleInput::new(
   handle~ : @syntax.Handle,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AdminUpdateAccountHandleInput {
-  { did, handle, extra }
+  { did, handle, extra, }
 }

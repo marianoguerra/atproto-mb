@@ -55,7 +55,7 @@ pub fn UnspeccedGetPostThreadOtherV2Params::from_lex(
   let anchor = @data.require_object(rest, "anchor", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.AtUri::parse)
   })
-  { anchor, extra: rest }
+  { anchor, extra: rest, }
 }
 
 ///|
@@ -73,7 +73,7 @@ pub fn UnspeccedGetPostThreadOtherV2Params::new(
   anchor~ : @syntax.AtUri,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetPostThreadOtherV2Params {
-  { anchor, extra }
+  { anchor, extra, }
 }
 
 ///|
@@ -98,7 +98,7 @@ pub fn UnspeccedGetPostThreadOtherV2Output::from_lex(
   let thread = @data.require_object(rest, "thread", path~, (v, p) => {
     @data.expect_array(v, p, UnspeccedGetPostThreadOtherV2ThreadItem::from_lex)
   })
-  { thread, extra: rest }
+  { thread, extra: rest, }
 }
 
 ///|
@@ -116,7 +116,7 @@ pub fn UnspeccedGetPostThreadOtherV2Output::new(
   thread~ : Array[UnspeccedGetPostThreadOtherV2ThreadItem],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetPostThreadOtherV2Output {
-  { thread, extra }
+  { thread, extra, }
 }
 
 ///|
@@ -149,7 +149,7 @@ pub fn UnspeccedGetPostThreadOtherV2ThreadItem::from_lex(
     path~,
     UnspeccedGetPostThreadOtherV2ThreadItemValueUnion::from_lex,
   )
-  { uri, depth, value, extra: rest }
+  { uri, depth, value, extra: rest, }
 }
 
 ///|
@@ -171,5 +171,5 @@ pub fn UnspeccedGetPostThreadOtherV2ThreadItem::new(
   value~ : UnspeccedGetPostThreadOtherV2ThreadItemValueUnion,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetPostThreadOtherV2ThreadItem {
-  { uri, depth, value, extra }
+  { uri, depth, value, extra, }
 }

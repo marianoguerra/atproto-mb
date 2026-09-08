@@ -66,7 +66,7 @@ pub fn RichtextFacet::from_lex(
   let features = @data.require_object(rest, "features", path~, (v, p) => {
     @data.expect_array(v, p, RichtextFacetFeaturesUnion::from_lex)
   })
-  { index, features, extra: rest }
+  { index, features, extra: rest, }
 }
 
 ///|
@@ -84,7 +84,7 @@ pub fn RichtextFacet::new(
   features~ : Array[RichtextFacetFeaturesUnion],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RichtextFacet {
-  { index, features, extra }
+  { index, features, extra, }
 }
 
 ///|
@@ -108,7 +108,7 @@ pub fn RichtextFacetMention::from_lex(
   let did = @data.require_object(rest, "did", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Did::parse)
   })
-  { did, extra: rest }
+  { did, extra: rest, }
 }
 
 ///|
@@ -124,7 +124,7 @@ pub fn RichtextFacetMention::new(
   did~ : @syntax.Did,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RichtextFacetMention {
-  { did, extra }
+  { did, extra, }
 }
 
 ///|
@@ -148,7 +148,7 @@ pub fn RichtextFacetLink::from_lex(
   let uri = @data.require_object(rest, "uri", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Uri::parse)
   })
-  { uri, extra: rest }
+  { uri, extra: rest, }
 }
 
 ///|
@@ -164,7 +164,7 @@ pub fn RichtextFacetLink::new(
   uri~ : @syntax.Uri,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RichtextFacetLink {
-  { uri, extra }
+  { uri, extra, }
 }
 
 ///|
@@ -186,7 +186,7 @@ pub fn RichtextFacetTag::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let tag = @data.require_string(rest, "tag", path~)
-  { tag, extra: rest }
+  { tag, extra: rest, }
 }
 
 ///|
@@ -202,7 +202,7 @@ pub fn RichtextFacetTag::new(
   tag~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RichtextFacetTag {
-  { tag, extra }
+  { tag, extra, }
 }
 
 ///|
@@ -231,7 +231,7 @@ pub fn RichtextFacetByteSlice::from_lex(
   rest.remove("$type") |> ignore
   let byte_start = @data.require_int(rest, "byteStart", path~)
   let byte_end = @data.require_int(rest, "byteEnd", path~)
-  { byte_start, byte_end, extra: rest }
+  { byte_start, byte_end, extra: rest, }
 }
 
 ///|
@@ -249,5 +249,5 @@ pub fn RichtextFacetByteSlice::new(
   byte_end~ : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RichtextFacetByteSlice {
-  { byte_start, byte_end, extra }
+  { byte_start, byte_end, extra, }
 }

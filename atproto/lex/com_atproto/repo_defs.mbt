@@ -24,7 +24,7 @@ pub fn RepoCommitMeta::from_lex(
   let rev = @data.require_object(rest, "rev", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Tid::parse)
   })
-  { cid, rev, extra: rest }
+  { cid, rev, extra: rest, }
 }
 
 ///|
@@ -42,5 +42,5 @@ pub fn RepoCommitMeta::new(
   rev~ : @syntax.Tid,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RepoCommitMeta {
-  { cid, rev, extra }
+  { cid, rev, extra, }
 }

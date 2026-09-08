@@ -25,7 +25,7 @@ pub fn GraphSearchStarterPacksV2Params::from_lex(
   let q = @data.require_string(rest, "q", path~)
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { q, limit, cursor, extra: rest }
+  { q, limit, cursor, extra: rest, }
 }
 
 ///|
@@ -45,7 +45,7 @@ pub fn GraphSearchStarterPacksV2Params::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphSearchStarterPacksV2Params {
-  { q, limit, cursor, extra }
+  { q, limit, cursor, extra, }
 }
 
 ///|
@@ -75,7 +75,7 @@ pub fn GraphSearchStarterPacksV2Output::from_lex(
   let starter_packs = @data.require_object(rest, "starterPacks", path~, (v, p) => {
     @data.expect_array(v, p, GraphStarterPackView::from_lex)
   })
-  { cursor, hits_total, starter_packs, extra: rest }
+  { cursor, hits_total, starter_packs, extra: rest, }
 }
 
 ///|
@@ -99,5 +99,5 @@ pub fn GraphSearchStarterPacksV2Output::new(
   hits_total? : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphSearchStarterPacksV2Output {
-  { starter_packs, cursor, hits_total, extra }
+  { starter_packs, cursor, hits_total, extra, }
 }

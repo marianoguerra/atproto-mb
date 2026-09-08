@@ -75,7 +75,7 @@ pub fn GraphGetListsWithMembershipParams::from_lex(
       GraphGetListsWithMembershipParamsPurposes::from_lex,
     )
   })
-  { actor, limit, cursor, purposes, extra: rest }
+  { actor, limit, cursor, purposes, extra: rest, }
 }
 
 ///|
@@ -99,7 +99,7 @@ pub fn GraphGetListsWithMembershipParams::new(
   purposes? : Array[GraphGetListsWithMembershipParamsPurposes],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetListsWithMembershipParams {
-  { actor, limit, cursor, purposes, extra }
+  { actor, limit, cursor, purposes, extra, }
 }
 
 ///|
@@ -134,7 +134,7 @@ pub fn GraphGetListsWithMembershipOutput::from_lex(
       )
     },
   )
-  { cursor, lists_with_membership, extra: rest }
+  { cursor, lists_with_membership, extra: rest, }
 }
 
 ///|
@@ -154,7 +154,7 @@ pub fn GraphGetListsWithMembershipOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetListsWithMembershipOutput {
-  { lists_with_membership, cursor, extra }
+  { lists_with_membership, cursor, extra, }
 }
 
 ///|
@@ -184,7 +184,7 @@ pub fn GraphGetListsWithMembershipListWithMembership::from_lex(
     path~,
     GraphListItemView::from_lex,
   )
-  { list, list_item, extra: rest }
+  { list, list_item, extra: rest, }
 }
 
 ///|
@@ -204,5 +204,5 @@ pub fn GraphGetListsWithMembershipListWithMembership::new(
   list_item? : GraphListItemView,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetListsWithMembershipListWithMembership {
-  { list, list_item, extra }
+  { list, list_item, extra, }
 }

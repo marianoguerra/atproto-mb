@@ -36,7 +36,7 @@ pub fn FeedLike::from_lex(
     path~,
     @com_atproto.RepoStrongRef::from_lex,
   )
-  { subject, created_at, via, extra: rest }
+  { subject, created_at, via, extra: rest, }
 }
 
 ///|
@@ -57,5 +57,5 @@ pub fn FeedLike::new(
   via? : @com_atproto.RepoStrongRef,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedLike {
-  { subject, created_at, via, extra }
+  { subject, created_at, via, extra, }
 }

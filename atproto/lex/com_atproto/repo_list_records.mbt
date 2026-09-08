@@ -35,7 +35,7 @@ pub fn RepoListRecordsParams::from_lex(
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
   let reverse = @data.take_bool(rest, "reverse")
-  { repo, collection, limit, cursor, reverse, extra: rest }
+  { repo, collection, limit, cursor, reverse, extra: rest, }
 }
 
 ///|
@@ -59,7 +59,7 @@ pub fn RepoListRecordsParams::new(
   reverse? : Bool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RepoListRecordsParams {
-  { repo, collection, limit, cursor, reverse, extra }
+  { repo, collection, limit, cursor, reverse, extra, }
 }
 
 ///|
@@ -84,7 +84,7 @@ pub fn RepoListRecordsOutput::from_lex(
   let records = @data.require_object(rest, "records", path~, (v, p) => {
     @data.expect_array(v, p, RepoListRecordsRecord::from_lex)
   })
-  { cursor, records, extra: rest }
+  { cursor, records, extra: rest, }
 }
 
 ///|
@@ -102,7 +102,7 @@ pub fn RepoListRecordsOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RepoListRecordsOutput {
-  { records, cursor, extra }
+  { records, cursor, extra, }
 }
 
 ///|
@@ -130,7 +130,7 @@ pub fn RepoListRecordsRecord::from_lex(
     @data.expect_format(v, p, @syntax.Cid::parse)
   })
   let value = @data.require_lex(rest, "value", path~)
-  { uri, cid, value, extra: rest }
+  { uri, cid, value, extra: rest, }
 }
 
 ///|
@@ -150,5 +150,5 @@ pub fn RepoListRecordsRecord::new(
   value~ : @data.LexValue,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RepoListRecordsRecord {
-  { uri, cid, value, extra }
+  { uri, cid, value, extra, }
 }

@@ -28,7 +28,7 @@ pub fn UnspeccedInitAgeAssuranceInput::from_lex(
   let email = @data.require_string(rest, "email", path~)
   let language = @data.require_string(rest, "language", path~)
   let country_code = @data.require_string(rest, "countryCode", path~)
-  { email, language, country_code, extra: rest }
+  { email, language, country_code, extra: rest, }
 }
 
 ///|
@@ -48,7 +48,7 @@ pub fn UnspeccedInitAgeAssuranceInput::new(
   country_code~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedInitAgeAssuranceInput {
-  { email, language, country_code, extra }
+  { email, language, country_code, extra, }
 }
 
 ///|

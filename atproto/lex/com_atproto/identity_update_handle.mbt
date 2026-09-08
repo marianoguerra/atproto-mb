@@ -22,7 +22,7 @@ pub fn IdentityUpdateHandleInput::from_lex(
   let handle = @data.require_object(rest, "handle", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Handle::parse)
   })
-  { handle, extra: rest }
+  { handle, extra: rest, }
 }
 
 ///|
@@ -38,5 +38,5 @@ pub fn IdentityUpdateHandleInput::new(
   handle~ : @syntax.Handle,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> IdentityUpdateHandleInput {
-  { handle, extra }
+  { handle, extra, }
 }

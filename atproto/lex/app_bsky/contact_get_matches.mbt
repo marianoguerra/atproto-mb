@@ -21,7 +21,7 @@ pub fn ContactGetMatchesParams::from_lex(
   rest.remove("$type") |> ignore
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { limit, cursor, extra: rest }
+  { limit, cursor, extra: rest, }
 }
 
 ///|
@@ -39,7 +39,7 @@ pub fn ContactGetMatchesParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ContactGetMatchesParams {
-  { limit, cursor, extra }
+  { limit, cursor, extra, }
 }
 
 ///|
@@ -64,7 +64,7 @@ pub fn ContactGetMatchesOutput::from_lex(
   let matches = @data.require_object(rest, "matches", path~, (v, p) => {
     @data.expect_array(v, p, ActorProfileView::from_lex)
   })
-  { cursor, matches, extra: rest }
+  { cursor, matches, extra: rest, }
 }
 
 ///|
@@ -82,7 +82,7 @@ pub fn ContactGetMatchesOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ContactGetMatchesOutput {
-  { matches, cursor, extra }
+  { matches, cursor, extra, }
 }
 
 ///|

@@ -25,7 +25,7 @@ pub fn ServerDeleteAccountInput::from_lex(
   })
   let password = @data.require_string(rest, "password", path~)
   let token = @data.require_string(rest, "token", path~)
-  { did, password, token, extra: rest }
+  { did, password, token, extra: rest, }
 }
 
 ///|
@@ -45,7 +45,7 @@ pub fn ServerDeleteAccountInput::new(
   token~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ServerDeleteAccountInput {
-  { did, password, token, extra }
+  { did, password, token, extra, }
 }
 
 ///|

@@ -111,7 +111,7 @@ pub fn build_request(
   for name, value in extra_headers {
     headers[name.to_lower()] = value
   }
-  { url, http_method: kind.http_method(), headers, body: bytes }
+  { url, http_method: kind.http_method(), headers, body: bytes, }
 }
 
 ///|

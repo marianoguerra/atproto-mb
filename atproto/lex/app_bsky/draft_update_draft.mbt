@@ -24,7 +24,7 @@ pub fn DraftUpdateDraftInput::from_lex(
     path~,
     DraftDraftWithId::from_lex,
   )
-  { draft, extra: rest }
+  { draft, extra: rest, }
 }
 
 ///|
@@ -40,5 +40,5 @@ pub fn DraftUpdateDraftInput::new(
   draft~ : DraftDraftWithId,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> DraftUpdateDraftInput {
-  { draft, extra }
+  { draft, extra, }
 }

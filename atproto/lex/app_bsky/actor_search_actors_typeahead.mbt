@@ -25,7 +25,7 @@ pub fn ActorSearchActorsTypeaheadParams::from_lex(
   let term = @data.take_string(rest, "term")
   let q = @data.take_string(rest, "q")
   let limit = @data.take_int(rest, "limit")
-  { term, q, limit, extra: rest }
+  { term, q, limit, extra: rest, }
 }
 
 ///|
@@ -45,7 +45,7 @@ pub fn ActorSearchActorsTypeaheadParams::new(
   limit? : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorSearchActorsTypeaheadParams {
-  { term, q, limit, extra }
+  { term, q, limit, extra, }
 }
 
 ///|
@@ -68,7 +68,7 @@ pub fn ActorSearchActorsTypeaheadOutput::from_lex(
   let actors = @data.require_object(rest, "actors", path~, (v, p) => {
     @data.expect_array(v, p, ActorProfileViewBasic::from_lex)
   })
-  { actors, extra: rest }
+  { actors, extra: rest, }
 }
 
 ///|
@@ -84,5 +84,5 @@ pub fn ActorSearchActorsTypeaheadOutput::new(
   actors~ : Array[ActorProfileViewBasic],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorSearchActorsTypeaheadOutput {
-  { actors, extra }
+  { actors, extra, }
 }

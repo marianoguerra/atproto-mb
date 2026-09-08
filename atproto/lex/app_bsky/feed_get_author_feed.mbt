@@ -80,7 +80,7 @@ pub fn FeedGetAuthorFeedParams::from_lex(
     FeedGetAuthorFeedParamsFilter::from_lex,
   )
   let include_pins = @data.take_bool(rest, "includePins")
-  { actor, limit, cursor, filter, include_pins, extra: rest }
+  { actor, limit, cursor, filter, include_pins, extra: rest, }
 }
 
 ///|
@@ -106,7 +106,7 @@ pub fn FeedGetAuthorFeedParams::new(
   include_pins? : Bool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetAuthorFeedParams {
-  { actor, limit, cursor, filter, include_pins, extra }
+  { actor, limit, cursor, filter, include_pins, extra, }
 }
 
 ///|
@@ -131,7 +131,7 @@ pub fn FeedGetAuthorFeedOutput::from_lex(
   let feed = @data.require_object(rest, "feed", path~, (v, p) => {
     @data.expect_array(v, p, FeedFeedViewPost::from_lex)
   })
-  { cursor, feed, extra: rest }
+  { cursor, feed, extra: rest, }
 }
 
 ///|
@@ -149,7 +149,7 @@ pub fn FeedGetAuthorFeedOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetAuthorFeedOutput {
-  { feed, cursor, extra }
+  { feed, cursor, extra, }
 }
 
 ///|

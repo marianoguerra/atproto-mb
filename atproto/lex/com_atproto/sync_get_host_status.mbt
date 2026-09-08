@@ -20,7 +20,7 @@ pub fn SyncGetHostStatusParams::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let hostname = @data.require_string(rest, "hostname", path~)
-  { hostname, extra: rest }
+  { hostname, extra: rest, }
 }
 
 ///|
@@ -36,7 +36,7 @@ pub fn SyncGetHostStatusParams::new(
   hostname~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> SyncGetHostStatusParams {
-  { hostname, extra }
+  { hostname, extra, }
 }
 
 ///|
@@ -73,7 +73,7 @@ pub fn SyncGetHostStatusOutput::from_lex(
     path~,
     SyncHostStatus::from_lex,
   )
-  { hostname, seq, account_count, status, extra: rest }
+  { hostname, seq, account_count, status, extra: rest, }
 }
 
 ///|
@@ -97,7 +97,7 @@ pub fn SyncGetHostStatusOutput::new(
   status? : SyncHostStatus,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> SyncGetHostStatusOutput {
-  { hostname, seq, account_count, status, extra }
+  { hostname, seq, account_count, status, extra, }
 }
 
 ///|

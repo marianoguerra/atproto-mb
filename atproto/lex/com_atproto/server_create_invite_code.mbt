@@ -25,7 +25,7 @@ pub fn ServerCreateInviteCodeInput::from_lex(
   let for_account = @data.take_object(rest, "forAccount", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Did::parse)
   })
-  { use_count, for_account, extra: rest }
+  { use_count, for_account, extra: rest, }
 }
 
 ///|
@@ -45,7 +45,7 @@ pub fn ServerCreateInviteCodeInput::new(
   for_account? : @syntax.Did,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ServerCreateInviteCodeInput {
-  { use_count, for_account, extra }
+  { use_count, for_account, extra, }
 }
 
 ///|
@@ -66,7 +66,7 @@ pub fn ServerCreateInviteCodeOutput::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let code = @data.require_string(rest, "code", path~)
-  { code, extra: rest }
+  { code, extra: rest, }
 }
 
 ///|
@@ -82,5 +82,5 @@ pub fn ServerCreateInviteCodeOutput::new(
   code~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ServerCreateInviteCodeOutput {
-  { code, extra }
+  { code, extra, }
 }

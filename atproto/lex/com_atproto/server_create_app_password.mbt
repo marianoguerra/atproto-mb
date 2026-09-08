@@ -24,7 +24,7 @@ pub fn ServerCreateAppPasswordInput::from_lex(
   rest.remove("$type") |> ignore
   let name = @data.require_string(rest, "name", path~)
   let privileged = @data.take_bool(rest, "privileged")
-  { name, privileged, extra: rest }
+  { name, privileged, extra: rest, }
 }
 
 ///|
@@ -44,7 +44,7 @@ pub fn ServerCreateAppPasswordInput::new(
   privileged? : Bool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ServerCreateAppPasswordInput {
-  { name, privileged, extra }
+  { name, privileged, extra, }
 }
 
 ///|
@@ -78,7 +78,7 @@ pub fn ServerCreateAppPasswordAppPassword::from_lex(
     @data.expect_format(v, p, @syntax.Datetime::parse)
   })
   let privileged = @data.take_bool(rest, "privileged")
-  { name, password, created_at, privileged, extra: rest }
+  { name, password, created_at, privileged, extra: rest, }
 }
 
 ///|
@@ -104,5 +104,5 @@ pub fn ServerCreateAppPasswordAppPassword::new(
   privileged? : Bool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ServerCreateAppPasswordAppPassword {
-  { name, password, created_at, privileged, extra }
+  { name, password, created_at, privileged, extra, }
 }

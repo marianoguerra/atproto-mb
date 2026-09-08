@@ -219,7 +219,7 @@ pub fn FeedSearchPostsOutput::from_lex(
   let posts = @data.require_object(rest, "posts", path~, (v, p) => {
     @data.expect_array(v, p, FeedPostView::from_lex)
   })
-  { cursor, hits_total, posts, extra: rest }
+  { cursor, hits_total, posts, extra: rest, }
 }
 
 ///|
@@ -241,7 +241,7 @@ pub fn FeedSearchPostsOutput::new(
   hits_total? : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedSearchPostsOutput {
-  { posts, cursor, hits_total, extra }
+  { posts, cursor, hits_total, extra, }
 }
 
 ///|

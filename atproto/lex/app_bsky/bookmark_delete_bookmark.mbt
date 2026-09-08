@@ -21,7 +21,7 @@ pub fn BookmarkDeleteBookmarkInput::from_lex(
   let uri = @data.require_object(rest, "uri", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.AtUri::parse)
   })
-  { uri, extra: rest }
+  { uri, extra: rest, }
 }
 
 ///|
@@ -37,7 +37,7 @@ pub fn BookmarkDeleteBookmarkInput::new(
   uri~ : @syntax.AtUri,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> BookmarkDeleteBookmarkInput {
-  { uri, extra }
+  { uri, extra, }
 }
 
 ///|

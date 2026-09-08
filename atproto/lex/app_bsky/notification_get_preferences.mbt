@@ -17,7 +17,7 @@ pub fn NotificationGetPreferencesParams::from_lex(
 ) -> NotificationGetPreferencesParams raise @data.DecodeError {
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
-  { extra: rest }
+  { extra: rest, }
 }
 
 ///|
@@ -57,7 +57,7 @@ pub fn NotificationGetPreferencesOutput::from_lex(
     path~,
     NotificationPreferences::from_lex,
   )
-  { preferences, extra: rest }
+  { preferences, extra: rest, }
 }
 
 ///|
@@ -73,5 +73,5 @@ pub fn NotificationGetPreferencesOutput::new(
   preferences~ : NotificationPreferences,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationGetPreferencesOutput {
-  { preferences, extra }
+  { preferences, extra, }
 }

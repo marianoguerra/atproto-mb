@@ -21,7 +21,7 @@ pub fn SyncListHostsParams::from_lex(
   rest.remove("$type") |> ignore
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { limit, cursor, extra: rest }
+  { limit, cursor, extra: rest, }
 }
 
 ///|
@@ -39,7 +39,7 @@ pub fn SyncListHostsParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> SyncListHostsParams {
-  { limit, cursor, extra }
+  { limit, cursor, extra, }
 }
 
 ///|
@@ -66,7 +66,7 @@ pub fn SyncListHostsOutput::from_lex(
   let hosts = @data.require_object(rest, "hosts", path~, (v, p) => {
     @data.expect_array(v, p, SyncListHostsHost::from_lex)
   })
-  { cursor, hosts, extra: rest }
+  { cursor, hosts, extra: rest, }
 }
 
 ///|
@@ -84,7 +84,7 @@ pub fn SyncListHostsOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> SyncListHostsOutput {
-  { hosts, cursor, extra }
+  { hosts, cursor, extra, }
 }
 
 ///|
@@ -119,7 +119,7 @@ pub fn SyncListHostsHost::from_lex(
     path~,
     SyncHostStatus::from_lex,
   )
-  { hostname, seq, account_count, status, extra: rest }
+  { hostname, seq, account_count, status, extra: rest, }
 }
 
 ///|
@@ -143,5 +143,5 @@ pub fn SyncListHostsHost::new(
   status? : SyncHostStatus,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> SyncListHostsHost {
-  { hostname, seq, account_count, status, extra }
+  { hostname, seq, account_count, status, extra, }
 }

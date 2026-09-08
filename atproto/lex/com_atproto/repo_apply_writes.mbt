@@ -203,7 +203,7 @@ pub fn RepoApplyWritesInput::from_lex(
   let swap_commit = @data.take_object(rest, "swapCommit", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Cid::parse)
   })
-  { repo, validate, writes, swap_commit, extra: rest }
+  { repo, validate, writes, swap_commit, extra: rest, }
 }
 
 ///|
@@ -227,7 +227,7 @@ pub fn RepoApplyWritesInput::new(
   swap_commit? : @syntax.Cid,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RepoApplyWritesInput {
-  { repo, writes, validate, swap_commit, extra }
+  { repo, writes, validate, swap_commit, extra, }
 }
 
 ///|
@@ -257,7 +257,7 @@ pub fn RepoApplyWritesOutput::from_lex(
   let results = @data.take_object(rest, "results", path~, (v, p) => {
     @data.expect_array(v, p, RepoApplyWritesOutputResultsUnion::from_lex)
   })
-  { commit, results, extra: rest }
+  { commit, results, extra: rest, }
 }
 
 ///|
@@ -277,7 +277,7 @@ pub fn RepoApplyWritesOutput::new(
   results? : Array[RepoApplyWritesOutputResultsUnion],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RepoApplyWritesOutput {
-  { commit, results, extra }
+  { commit, results, extra, }
 }
 
 ///|
@@ -314,7 +314,7 @@ pub fn RepoApplyWritesCreate::from_lex(
     @data.expect_format(v, p, @syntax.RecordKey::parse)
   })
   let value = @data.require_lex(rest, "value", path~)
-  { collection, rkey, value, extra: rest }
+  { collection, rkey, value, extra: rest, }
 }
 
 ///|
@@ -336,7 +336,7 @@ pub fn RepoApplyWritesCreate::new(
   rkey? : @syntax.RecordKey,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RepoApplyWritesCreate {
-  { collection, value, rkey, extra }
+  { collection, value, rkey, extra, }
 }
 
 ///|
@@ -365,7 +365,7 @@ pub fn RepoApplyWritesUpdate::from_lex(
     @data.expect_format(v, p, @syntax.RecordKey::parse)
   })
   let value = @data.require_lex(rest, "value", path~)
-  { collection, rkey, value, extra: rest }
+  { collection, rkey, value, extra: rest, }
 }
 
 ///|
@@ -385,7 +385,7 @@ pub fn RepoApplyWritesUpdate::new(
   value~ : @data.LexValue,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RepoApplyWritesUpdate {
-  { collection, rkey, value, extra }
+  { collection, rkey, value, extra, }
 }
 
 ///|
@@ -412,7 +412,7 @@ pub fn RepoApplyWritesDelete::from_lex(
   let rkey = @data.require_object(rest, "rkey", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.RecordKey::parse)
   })
-  { collection, rkey, extra: rest }
+  { collection, rkey, extra: rest, }
 }
 
 ///|
@@ -430,7 +430,7 @@ pub fn RepoApplyWritesDelete::new(
   rkey~ : @syntax.RecordKey,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RepoApplyWritesDelete {
-  { collection, rkey, extra }
+  { collection, rkey, extra, }
 }
 
 ///|
@@ -464,7 +464,7 @@ pub fn RepoApplyWritesCreateResult::from_lex(
     path~,
     RepoApplyWritesCreateResultValidationStatus::from_lex,
   )
-  { uri, cid, validation_status, extra: rest }
+  { uri, cid, validation_status, extra: rest, }
 }
 
 ///|
@@ -486,7 +486,7 @@ pub fn RepoApplyWritesCreateResult::new(
   validation_status? : RepoApplyWritesCreateResultValidationStatus,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RepoApplyWritesCreateResult {
-  { uri, cid, validation_status, extra }
+  { uri, cid, validation_status, extra, }
 }
 
 ///|
@@ -520,7 +520,7 @@ pub fn RepoApplyWritesUpdateResult::from_lex(
     path~,
     RepoApplyWritesUpdateResultValidationStatus::from_lex,
   )
-  { uri, cid, validation_status, extra: rest }
+  { uri, cid, validation_status, extra: rest, }
 }
 
 ///|
@@ -542,7 +542,7 @@ pub fn RepoApplyWritesUpdateResult::new(
   validation_status? : RepoApplyWritesUpdateResultValidationStatus,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RepoApplyWritesUpdateResult {
-  { uri, cid, validation_status, extra }
+  { uri, cid, validation_status, extra, }
 }
 
 ///|
@@ -560,7 +560,7 @@ pub fn RepoApplyWritesDeleteResult::from_lex(
 ) -> RepoApplyWritesDeleteResult raise @data.DecodeError {
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
-  { extra: rest }
+  { extra: rest, }
 }
 
 ///|

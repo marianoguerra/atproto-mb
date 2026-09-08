@@ -26,7 +26,7 @@ pub fn ServerUpdateEmailInput::from_lex(
   let email = @data.require_string(rest, "email", path~)
   let email_auth_factor = @data.take_bool(rest, "emailAuthFactor")
   let token = @data.take_string(rest, "token")
-  { email, email_auth_factor, token, extra: rest }
+  { email, email_auth_factor, token, extra: rest, }
 }
 
 ///|
@@ -48,7 +48,7 @@ pub fn ServerUpdateEmailInput::new(
   token? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ServerUpdateEmailInput {
-  { email, email_auth_factor, token, extra }
+  { email, email_auth_factor, token, extra, }
 }
 
 ///|

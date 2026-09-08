@@ -24,7 +24,7 @@ pub fn AdminUpdateAccountEmailInput::from_lex(
     @data.expect_format(v, p, @syntax.AtIdentifier::parse)
   })
   let email = @data.require_string(rest, "email", path~)
-  { account, email, extra: rest }
+  { account, email, extra: rest, }
 }
 
 ///|
@@ -42,5 +42,5 @@ pub fn AdminUpdateAccountEmailInput::new(
   email~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AdminUpdateAccountEmailInput {
-  { account, email, extra }
+  { account, email, extra, }
 }

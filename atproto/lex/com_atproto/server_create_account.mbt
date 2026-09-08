@@ -149,7 +149,7 @@ pub fn ServerCreateAccountOutput::from_lex(
     @data.expect_format(v, p, @syntax.Did::parse)
   })
   let did_doc = @data.take_lex(rest, "didDoc")
-  { access_jwt, refresh_jwt, handle, did, did_doc, extra: rest }
+  { access_jwt, refresh_jwt, handle, did, did_doc, extra: rest, }
 }
 
 ///|
@@ -173,7 +173,7 @@ pub fn ServerCreateAccountOutput::new(
   did_doc? : @data.LexValue,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ServerCreateAccountOutput {
-  { access_jwt, refresh_jwt, handle, did, did_doc, extra }
+  { access_jwt, refresh_jwt, handle, did, did_doc, extra, }
 }
 
 ///|

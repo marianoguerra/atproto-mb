@@ -21,7 +21,7 @@ pub fn ServerListAppPasswordsOutput::from_lex(
   let passwords = @data.require_object(rest, "passwords", path~, (v, p) => {
     @data.expect_array(v, p, ServerListAppPasswordsAppPassword::from_lex)
   })
-  { passwords, extra: rest }
+  { passwords, extra: rest, }
 }
 
 ///|
@@ -37,7 +37,7 @@ pub fn ServerListAppPasswordsOutput::new(
   passwords~ : Array[ServerListAppPasswordsAppPassword],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ServerListAppPasswordsOutput {
-  { passwords, extra }
+  { passwords, extra, }
 }
 
 ///|
@@ -69,7 +69,7 @@ pub fn ServerListAppPasswordsAppPassword::from_lex(
     @data.expect_format(v, p, @syntax.Datetime::parse)
   })
   let privileged = @data.take_bool(rest, "privileged")
-  { name, created_at, privileged, extra: rest }
+  { name, created_at, privileged, extra: rest, }
 }
 
 ///|
@@ -91,5 +91,5 @@ pub fn ServerListAppPasswordsAppPassword::new(
   privileged? : Bool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ServerListAppPasswordsAppPassword {
-  { name, created_at, privileged, extra }
+  { name, created_at, privileged, extra, }
 }

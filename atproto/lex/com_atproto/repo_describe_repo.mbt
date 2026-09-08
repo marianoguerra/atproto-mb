@@ -22,7 +22,7 @@ pub fn RepoDescribeRepoParams::from_lex(
   let repo = @data.require_object(rest, "repo", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.AtIdentifier::parse)
   })
-  { repo, extra: rest }
+  { repo, extra: rest, }
 }
 
 ///|
@@ -38,7 +38,7 @@ pub fn RepoDescribeRepoParams::new(
   repo~ : @syntax.AtIdentifier,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RepoDescribeRepoParams {
-  { repo, extra }
+  { repo, extra, }
 }
 
 ///|
@@ -80,7 +80,7 @@ pub fn RepoDescribeRepoOutput::from_lex(
     })
   })
   let handle_is_correct = @data.require_bool(rest, "handleIsCorrect", path~)
-  { handle, did, did_doc, collections, handle_is_correct, extra: rest }
+  { handle, did, did_doc, collections, handle_is_correct, extra: rest, }
 }
 
 ///|
@@ -106,5 +106,5 @@ pub fn RepoDescribeRepoOutput::new(
   handle_is_correct~ : Bool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RepoDescribeRepoOutput {
-  { handle, did, did_doc, collections, handle_is_correct, extra }
+  { handle, did, did_doc, collections, handle_is_correct, extra, }
 }

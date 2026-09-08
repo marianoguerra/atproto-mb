@@ -33,7 +33,7 @@ pub fn GraphListitem::from_lex(
   let created_at = @data.require_object(rest, "createdAt", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Datetime::parse)
   })
-  { subject, list, created_at, extra: rest }
+  { subject, list, created_at, extra: rest, }
 }
 
 ///|
@@ -54,5 +54,5 @@ pub fn GraphListitem::new(
   created_at~ : @syntax.Datetime,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphListitem {
-  { subject, list, created_at, extra }
+  { subject, list, created_at, extra, }
 }

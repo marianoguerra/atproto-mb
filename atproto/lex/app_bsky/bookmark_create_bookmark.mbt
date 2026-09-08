@@ -25,7 +25,7 @@ pub fn BookmarkCreateBookmarkInput::from_lex(
   let cid = @data.require_object(rest, "cid", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Cid::parse)
   })
-  { uri, cid, extra: rest }
+  { uri, cid, extra: rest, }
 }
 
 ///|
@@ -43,7 +43,7 @@ pub fn BookmarkCreateBookmarkInput::new(
   cid~ : @syntax.Cid,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> BookmarkCreateBookmarkInput {
-  { uri, cid, extra }
+  { uri, cid, extra, }
 }
 
 ///|

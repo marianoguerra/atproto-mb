@@ -22,7 +22,7 @@ pub fn NotificationUpdateSeenInput::from_lex(
   let seen_at = @data.require_object(rest, "seenAt", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Datetime::parse)
   })
-  { seen_at, extra: rest }
+  { seen_at, extra: rest, }
 }
 
 ///|
@@ -38,5 +38,5 @@ pub fn NotificationUpdateSeenInput::new(
   seen_at~ : @syntax.Datetime,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationUpdateSeenInput {
-  { seen_at, extra }
+  { seen_at, extra, }
 }

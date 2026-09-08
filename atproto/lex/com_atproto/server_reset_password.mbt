@@ -21,7 +21,7 @@ pub fn ServerResetPasswordInput::from_lex(
   rest.remove("$type") |> ignore
   let token = @data.require_string(rest, "token", path~)
   let password = @data.require_string(rest, "password", path~)
-  { token, password, extra: rest }
+  { token, password, extra: rest, }
 }
 
 ///|
@@ -39,7 +39,7 @@ pub fn ServerResetPasswordInput::new(
   password~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ServerResetPasswordInput {
-  { token, password, extra }
+  { token, password, extra, }
 }
 
 ///|

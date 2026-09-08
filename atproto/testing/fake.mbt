@@ -26,7 +26,7 @@ pub fn FakeTransport::new(
   responses : Array[@xrpc.HttpResponse],
   description? : String = "fake transport",
 ) -> FakeTransport {
-  { responses, sent: [], index: 0, description }
+  { responses, sent: [], index: 0, description, }
 }
 
 ///|
@@ -67,7 +67,7 @@ pub fn response(
   for header in headers {
     map[header.0.to_lower()] = header.1
   }
-  { status, headers: map, body: @utf8.encode(body) }
+  { status, headers: map, body: @utf8.encode(body), }
 }
 
 ///|

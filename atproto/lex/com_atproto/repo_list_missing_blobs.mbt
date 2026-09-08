@@ -21,7 +21,7 @@ pub fn RepoListMissingBlobsParams::from_lex(
   rest.remove("$type") |> ignore
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { limit, cursor, extra: rest }
+  { limit, cursor, extra: rest, }
 }
 
 ///|
@@ -39,7 +39,7 @@ pub fn RepoListMissingBlobsParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RepoListMissingBlobsParams {
-  { limit, cursor, extra }
+  { limit, cursor, extra, }
 }
 
 ///|
@@ -64,7 +64,7 @@ pub fn RepoListMissingBlobsOutput::from_lex(
   let blobs = @data.require_object(rest, "blobs", path~, (v, p) => {
     @data.expect_array(v, p, RepoListMissingBlobsRecordBlob::from_lex)
   })
-  { cursor, blobs, extra: rest }
+  { cursor, blobs, extra: rest, }
 }
 
 ///|
@@ -82,7 +82,7 @@ pub fn RepoListMissingBlobsOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RepoListMissingBlobsOutput {
-  { blobs, cursor, extra }
+  { blobs, cursor, extra, }
 }
 
 ///|
@@ -109,7 +109,7 @@ pub fn RepoListMissingBlobsRecordBlob::from_lex(
   let record_uri = @data.require_object(rest, "recordUri", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.AtUri::parse)
   })
-  { cid, record_uri, extra: rest }
+  { cid, record_uri, extra: rest, }
 }
 
 ///|
@@ -127,5 +127,5 @@ pub fn RepoListMissingBlobsRecordBlob::new(
   record_uri~ : @syntax.AtUri,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RepoListMissingBlobsRecordBlob {
-  { cid, record_uri, extra }
+  { cid, record_uri, extra, }
 }

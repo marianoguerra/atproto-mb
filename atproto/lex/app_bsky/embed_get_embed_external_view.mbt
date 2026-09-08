@@ -33,7 +33,7 @@ pub fn EmbedGetEmbedExternalViewParams::from_lex(
       @data.expect_format(v, p, @syntax.AtUri::parse)
     })
   })
-  { url, uris, extra: rest }
+  { url, uris, extra: rest, }
 }
 
 ///|
@@ -53,7 +53,7 @@ pub fn EmbedGetEmbedExternalViewParams::new(
   uris~ : Array[@syntax.AtUri],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedGetEmbedExternalViewParams {
-  { url, uris, extra }
+  { url, uris, extra, }
 }
 
 ///|
@@ -87,7 +87,7 @@ pub fn EmbedGetEmbedExternalViewOutput::from_lex(
     v,
     p,
   ) => @data.expect_array(v, p, (v, _p) => v))
-  { view, associated_refs, associated_records, extra: rest }
+  { view, associated_refs, associated_records, extra: rest, }
 }
 
 ///|
@@ -111,5 +111,5 @@ pub fn EmbedGetEmbedExternalViewOutput::new(
   associated_records? : Array[@data.LexValue],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedGetEmbedExternalViewOutput {
-  { view, associated_refs, associated_records, extra }
+  { view, associated_refs, associated_records, extra, }
 }

@@ -26,7 +26,7 @@ pub fn GraphGetListParams::from_lex(
   })
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { list, limit, cursor, extra: rest }
+  { list, limit, cursor, extra: rest, }
 }
 
 ///|
@@ -46,7 +46,7 @@ pub fn GraphGetListParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetListParams {
-  { list, limit, cursor, extra }
+  { list, limit, cursor, extra, }
 }
 
 ///|
@@ -73,7 +73,7 @@ pub fn GraphGetListOutput::from_lex(
   let items = @data.require_object(rest, "items", path~, (v, p) => {
     @data.expect_array(v, p, GraphListItemView::from_lex)
   })
-  { cursor, list, items, extra: rest }
+  { cursor, list, items, extra: rest, }
 }
 
 ///|
@@ -93,5 +93,5 @@ pub fn GraphGetListOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetListOutput {
-  { list, items, cursor, extra }
+  { list, items, cursor, extra, }
 }

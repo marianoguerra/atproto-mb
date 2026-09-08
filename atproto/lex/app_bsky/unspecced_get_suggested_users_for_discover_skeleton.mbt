@@ -26,7 +26,7 @@ pub fn UnspeccedGetSuggestedUsersForDiscoverSkeletonParams::from_lex(
     @data.expect_format(v, p, @syntax.Did::parse)
   })
   let limit = @data.take_int(rest, "limit")
-  { viewer, limit, extra: rest }
+  { viewer, limit, extra: rest, }
 }
 
 ///|
@@ -48,7 +48,7 @@ pub fn UnspeccedGetSuggestedUsersForDiscoverSkeletonParams::new(
   limit? : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestedUsersForDiscoverSkeletonParams {
-  { viewer, limit, extra }
+  { viewer, limit, extra, }
 }
 
 ///|
@@ -79,7 +79,7 @@ pub fn UnspeccedGetSuggestedUsersForDiscoverSkeletonOutput::from_lex(
     })
   })
   let rec_id_str = @data.take_string(rest, "recIdStr")
-  { dids, rec_id_str, extra: rest }
+  { dids, rec_id_str, extra: rest, }
 }
 
 ///|
@@ -101,5 +101,5 @@ pub fn UnspeccedGetSuggestedUsersForDiscoverSkeletonOutput::new(
   rec_id_str? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestedUsersForDiscoverSkeletonOutput {
-  { dids, rec_id_str, extra }
+  { dids, rec_id_str, extra, }
 }

@@ -63,7 +63,7 @@ pub fn AdminGetInviteCodesParams::from_lex(
   )
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { sort, limit, cursor, extra: rest }
+  { sort, limit, cursor, extra: rest, }
 }
 
 ///|
@@ -83,7 +83,7 @@ pub fn AdminGetInviteCodesParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AdminGetInviteCodesParams {
-  { sort, limit, cursor, extra }
+  { sort, limit, cursor, extra, }
 }
 
 ///|
@@ -108,7 +108,7 @@ pub fn AdminGetInviteCodesOutput::from_lex(
   let codes = @data.require_object(rest, "codes", path~, (v, p) => {
     @data.expect_array(v, p, ServerInviteCode::from_lex)
   })
-  { cursor, codes, extra: rest }
+  { cursor, codes, extra: rest, }
 }
 
 ///|
@@ -126,5 +126,5 @@ pub fn AdminGetInviteCodesOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AdminGetInviteCodesOutput {
-  { codes, cursor, extra }
+  { codes, cursor, extra, }
 }

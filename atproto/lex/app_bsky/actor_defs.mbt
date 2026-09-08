@@ -1377,7 +1377,7 @@ pub fn ActorProfileAssociatedChat::from_lex(
     path~,
     ActorProfileAssociatedChatAllowGroupInvites::from_lex,
   )
-  { allow_incoming, allow_group_invites, extra: rest }
+  { allow_incoming, allow_group_invites, extra: rest, }
 }
 
 ///|
@@ -1397,7 +1397,7 @@ pub fn ActorProfileAssociatedChat::new(
   allow_group_invites? : ActorProfileAssociatedChatAllowGroupInvites,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorProfileAssociatedChat {
-  { allow_incoming, allow_group_invites, extra }
+  { allow_incoming, allow_group_invites, extra, }
 }
 
 ///|
@@ -1428,7 +1428,7 @@ pub fn ActorProfileAssociatedGerm::from_lex(
     path~,
     ActorProfileAssociatedGermShowButtonTo::from_lex,
   )
-  { message_me_url, show_button_to, extra: rest }
+  { message_me_url, show_button_to, extra: rest, }
 }
 
 ///|
@@ -1446,7 +1446,7 @@ pub fn ActorProfileAssociatedGerm::new(
   show_button_to~ : ActorProfileAssociatedGermShowButtonTo,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorProfileAssociatedGerm {
-  { message_me_url, show_button_to, extra }
+  { message_me_url, show_button_to, extra, }
 }
 
 ///|
@@ -1472,7 +1472,7 @@ pub fn ActorProfileAssociatedActivitySubscription::from_lex(
     path~,
     ActorProfileAssociatedActivitySubscriptionAllowSubscriptions::from_lex,
   )
-  { allow_subscriptions, extra: rest }
+  { allow_subscriptions, extra: rest, }
 }
 
 ///|
@@ -1490,7 +1490,7 @@ pub fn ActorProfileAssociatedActivitySubscription::new(
   allow_subscriptions~ : ActorProfileAssociatedActivitySubscriptionAllowSubscriptions,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorProfileAssociatedActivitySubscription {
-  { allow_subscriptions, extra }
+  { allow_subscriptions, extra, }
 }
 
 ///|
@@ -1676,7 +1676,7 @@ pub fn ActorKnownFollowers::from_lex(
   let followers = @data.require_object(rest, "followers", path~, (v, p) => {
     @data.expect_array(v, p, ActorProfileViewBasic::from_lex)
   })
-  { count, followers, extra: rest }
+  { count, followers, extra: rest, }
 }
 
 ///|
@@ -1694,7 +1694,7 @@ pub fn ActorKnownFollowers::new(
   followers~ : Array[ActorProfileViewBasic],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorKnownFollowers {
-  { count, followers, extra }
+  { count, followers, extra, }
 }
 
 ///|
@@ -1738,7 +1738,7 @@ pub fn ActorVerificationState::from_lex(
     path~,
     ActorVerificationStateTrustedVerifierStatus::from_lex,
   )
-  { verifications, verified_status, trusted_verifier_status, extra: rest }
+  { verifications, verified_status, trusted_verifier_status, extra: rest, }
 }
 
 ///|
@@ -1760,7 +1760,7 @@ pub fn ActorVerificationState::new(
   trusted_verifier_status~ : ActorVerificationStateTrustedVerifierStatus,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorVerificationState {
-  { verifications, verified_status, trusted_verifier_status, extra }
+  { verifications, verified_status, trusted_verifier_status, extra, }
 }
 
 ///|
@@ -1894,7 +1894,7 @@ pub fn ActorAdultContentPref::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let enabled = @data.require_bool(rest, "enabled", path~)
-  { enabled, extra: rest }
+  { enabled, extra: rest, }
 }
 
 ///|
@@ -1910,7 +1910,7 @@ pub fn ActorAdultContentPref::new(
   enabled~ : Bool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorAdultContentPref {
-  { enabled, extra }
+  { enabled, extra, }
 }
 
 ///|
@@ -1944,7 +1944,7 @@ pub fn ActorContentLabelPref::from_lex(
     path~,
     ActorContentLabelPrefVisibility::from_lex,
   )
-  { labeler_did, label, visibility, extra: rest }
+  { labeler_did, label, visibility, extra: rest, }
 }
 
 ///|
@@ -1966,7 +1966,7 @@ pub fn ActorContentLabelPref::new(
   labeler_did? : @syntax.Did,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorContentLabelPref {
-  { label, visibility, labeler_did, extra }
+  { label, visibility, labeler_did, extra, }
 }
 
 ///|
@@ -1998,7 +1998,7 @@ pub fn ActorSavedFeed::from_lex(
   )
   let value = @data.require_string(rest, "value", path~)
   let pinned = @data.require_bool(rest, "pinned", path~)
-  { id, type_, value, pinned, extra: rest }
+  { id, type_, value, pinned, extra: rest, }
 }
 
 ///|
@@ -2020,7 +2020,7 @@ pub fn ActorSavedFeed::new(
   pinned~ : Bool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorSavedFeed {
-  { id, type_, value, pinned, extra }
+  { id, type_, value, pinned, extra, }
 }
 
 ///|
@@ -2042,7 +2042,7 @@ pub fn ActorSavedFeedsPrefV2::from_lex(
   let items = @data.require_object(rest, "items", path~, (v, p) => {
     @data.expect_array(v, p, ActorSavedFeed::from_lex)
   })
-  { items, extra: rest }
+  { items, extra: rest, }
 }
 
 ///|
@@ -2058,7 +2058,7 @@ pub fn ActorSavedFeedsPrefV2::new(
   items~ : Array[ActorSavedFeed],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorSavedFeedsPrefV2 {
-  { items, extra }
+  { items, extra, }
 }
 
 ///|
@@ -2091,7 +2091,7 @@ pub fn ActorSavedFeedsPref::from_lex(
     })
   })
   let timeline_index = @data.take_int(rest, "timelineIndex")
-  { pinned, saved, timeline_index, extra: rest }
+  { pinned, saved, timeline_index, extra: rest, }
 }
 
 ///|
@@ -2117,7 +2117,7 @@ pub fn ActorSavedFeedsPref::new(
   timeline_index? : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorSavedFeedsPref {
-  { pinned, saved, timeline_index, extra }
+  { pinned, saved, timeline_index, extra, }
 }
 
 ///|
@@ -2141,7 +2141,7 @@ pub fn ActorPersonalDetailsPref::from_lex(
   let birth_date = @data.take_object(rest, "birthDate", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Datetime::parse)
   })
-  { birth_date, extra: rest }
+  { birth_date, extra: rest, }
 }
 
 ///|
@@ -2159,7 +2159,7 @@ pub fn ActorPersonalDetailsPref::new(
   birth_date? : @syntax.Datetime,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorPersonalDetailsPref {
-  { birth_date, extra }
+  { birth_date, extra, }
 }
 
 ///|
@@ -2192,7 +2192,7 @@ pub fn ActorDeclaredAgePref::from_lex(
   let is_over_age13 = @data.take_bool(rest, "isOverAge13")
   let is_over_age16 = @data.take_bool(rest, "isOverAge16")
   let is_over_age18 = @data.take_bool(rest, "isOverAge18")
-  { is_over_age13, is_over_age16, is_over_age18, extra: rest }
+  { is_over_age13, is_over_age16, is_over_age18, extra: rest, }
 }
 
 ///|
@@ -2218,7 +2218,7 @@ pub fn ActorDeclaredAgePref::new(
   is_over_age18? : Bool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorDeclaredAgePref {
-  { is_over_age13, is_over_age16, is_over_age18, extra }
+  { is_over_age13, is_over_age16, is_over_age18, extra, }
 }
 
 ///|
@@ -2347,7 +2347,7 @@ pub fn ActorThreadViewPref::from_lex(
     path~,
     ActorThreadViewPrefSort::from_lex,
   )
-  { sort, extra: rest }
+  { sort, extra: rest, }
 }
 
 ///|
@@ -2363,7 +2363,7 @@ pub fn ActorThreadViewPref::new(
   sort? : ActorThreadViewPrefSort,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorThreadViewPref {
-  { sort, extra }
+  { sort, extra, }
 }
 
 ///|
@@ -2387,7 +2387,7 @@ pub fn ActorInterestsPref::from_lex(
   let tags = @data.require_object(rest, "tags", path~, (v, p) => {
     @data.expect_array(v, p, @data.expect_string)
   })
-  { tags, extra: rest }
+  { tags, extra: rest, }
 }
 
 ///|
@@ -2403,7 +2403,7 @@ pub fn ActorInterestsPref::new(
   tags~ : Array[String],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorInterestsPref {
-  { tags, extra }
+  { tags, extra, }
 }
 
 ///|
@@ -2449,7 +2449,7 @@ pub fn ActorMutedWord::from_lex(
   let expires_at = @data.take_object(rest, "expiresAt", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Datetime::parse)
   })
-  { id, value, targets, actor_target, expires_at, extra: rest }
+  { id, value, targets, actor_target, expires_at, extra: rest, }
 }
 
 ///|
@@ -2475,7 +2475,7 @@ pub fn ActorMutedWord::new(
   expires_at? : @syntax.Datetime,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorMutedWord {
-  { value, targets, id, actor_target, expires_at, extra }
+  { value, targets, id, actor_target, expires_at, extra, }
 }
 
 ///|
@@ -2498,7 +2498,7 @@ pub fn ActorMutedWordsPref::from_lex(
   let items = @data.require_object(rest, "items", path~, (v, p) => {
     @data.expect_array(v, p, ActorMutedWord::from_lex)
   })
-  { items, extra: rest }
+  { items, extra: rest, }
 }
 
 ///|
@@ -2514,7 +2514,7 @@ pub fn ActorMutedWordsPref::new(
   items~ : Array[ActorMutedWord],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorMutedWordsPref {
-  { items, extra }
+  { items, extra, }
 }
 
 ///|
@@ -2539,7 +2539,7 @@ pub fn ActorHiddenPostsPref::from_lex(
       @data.expect_format(v, p, @syntax.AtUri::parse)
     })
   })
-  { items, extra: rest }
+  { items, extra: rest, }
 }
 
 ///|
@@ -2557,7 +2557,7 @@ pub fn ActorHiddenPostsPref::new(
   items~ : Array[@syntax.AtUri],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorHiddenPostsPref {
-  { items, extra }
+  { items, extra, }
 }
 
 ///|
@@ -2579,7 +2579,7 @@ pub fn ActorLabelersPref::from_lex(
   let labelers = @data.require_object(rest, "labelers", path~, (v, p) => {
     @data.expect_array(v, p, ActorLabelerPrefItem::from_lex)
   })
-  { labelers, extra: rest }
+  { labelers, extra: rest, }
 }
 
 ///|
@@ -2595,7 +2595,7 @@ pub fn ActorLabelersPref::new(
   labelers~ : Array[ActorLabelerPrefItem],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorLabelersPref {
-  { labelers, extra }
+  { labelers, extra, }
 }
 
 ///|
@@ -2617,7 +2617,7 @@ pub fn ActorLabelerPrefItem::from_lex(
   let did = @data.require_object(rest, "did", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Did::parse)
   })
-  { did, extra: rest }
+  { did, extra: rest, }
 }
 
 ///|
@@ -2633,7 +2633,7 @@ pub fn ActorLabelerPrefItem::new(
   did~ : @syntax.Did,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorLabelerPrefItem {
-  { did, extra }
+  { did, extra, }
 }
 
 ///|
@@ -2677,7 +2677,7 @@ pub fn ActorBskyAppStatePref::from_lex(
   let nuxs = @data.take_object(rest, "nuxs", path~, (v, p) => {
     @data.expect_array(v, p, ActorNux::from_lex)
   })
-  { active_progress_guide, is_beta_user, queued_nudges, nuxs, extra: rest }
+  { active_progress_guide, is_beta_user, queued_nudges, nuxs, extra: rest, }
 }
 
 ///|
@@ -2707,7 +2707,7 @@ pub fn ActorBskyAppStatePref::new(
   nuxs? : Array[ActorNux],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorBskyAppStatePref {
-  { active_progress_guide, is_beta_user, queued_nudges, nuxs, extra }
+  { active_progress_guide, is_beta_user, queued_nudges, nuxs, extra, }
 }
 
 ///|
@@ -2729,7 +2729,7 @@ pub fn ActorBskyAppProgressGuide::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let guide = @data.require_string(rest, "guide", path~)
-  { guide, extra: rest }
+  { guide, extra: rest, }
 }
 
 ///|
@@ -2745,7 +2745,7 @@ pub fn ActorBskyAppProgressGuide::new(
   guide~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorBskyAppProgressGuide {
-  { guide, extra }
+  { guide, extra, }
 }
 
 ///|
@@ -2779,7 +2779,7 @@ pub fn ActorNux::from_lex(
   let expires_at = @data.take_object(rest, "expiresAt", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Datetime::parse)
   })
-  { id, completed, data, expires_at, extra: rest }
+  { id, completed, data, expires_at, extra: rest, }
 }
 
 ///|
@@ -2803,7 +2803,7 @@ pub fn ActorNux::new(
   expires_at? : @syntax.Datetime,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorNux {
-  { id, completed, data, expires_at, extra }
+  { id, completed, data, expires_at, extra, }
 }
 
 ///|
@@ -2826,7 +2826,7 @@ pub fn ActorVerificationPrefs::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let hide_badges = @data.take_bool(rest, "hideBadges")
-  { hide_badges, extra: rest }
+  { hide_badges, extra: rest, }
 }
 
 ///|
@@ -2844,7 +2844,7 @@ pub fn ActorVerificationPrefs::new(
   hide_badges? : Bool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorVerificationPrefs {
-  { hide_badges, extra }
+  { hide_badges, extra, }
 }
 
 ///|
@@ -2873,7 +2873,7 @@ pub fn ActorLiveEventPreferences::from_lex(
     @data.expect_array(v, p, @data.expect_string)
   })
   let hide_all_feeds = @data.take_bool(rest, "hideAllFeeds")
-  { hidden_feed_ids, hide_all_feeds, extra: rest }
+  { hidden_feed_ids, hide_all_feeds, extra: rest, }
 }
 
 ///|
@@ -2895,7 +2895,7 @@ pub fn ActorLiveEventPreferences::new(
   hide_all_feeds? : Bool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorLiveEventPreferences {
-  { hidden_feed_ids, hide_all_feeds, extra }
+  { hidden_feed_ids, hide_all_feeds, extra, }
 }
 
 ///|
@@ -2954,7 +2954,7 @@ pub fn ActorPostInteractionSettingsPref::from_lex(
       )
     },
   )
-  { threadgate_allow_rules, postgate_embedding_rules, extra: rest }
+  { threadgate_allow_rules, postgate_embedding_rules, extra: rest, }
 }
 
 ///|
@@ -2983,7 +2983,7 @@ pub fn ActorPostInteractionSettingsPref::new(
   ],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorPostInteractionSettingsPref {
-  { threadgate_allow_rules, postgate_embedding_rules, extra }
+  { threadgate_allow_rules, postgate_embedding_rules, extra, }
 }
 
 ///|

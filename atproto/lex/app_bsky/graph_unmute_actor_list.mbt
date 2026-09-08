@@ -21,7 +21,7 @@ pub fn GraphUnmuteActorListInput::from_lex(
   let list = @data.require_object(rest, "list", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.AtUri::parse)
   })
-  { list, extra: rest }
+  { list, extra: rest, }
 }
 
 ///|
@@ -37,5 +37,5 @@ pub fn GraphUnmuteActorListInput::new(
   list~ : @syntax.AtUri,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphUnmuteActorListInput {
-  { list, extra }
+  { list, extra, }
 }

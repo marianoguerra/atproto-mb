@@ -35,7 +35,7 @@ pub fn UnspeccedGetSuggestionsSkeletonParams::from_lex(
   let relative_to_did = @data.take_object(rest, "relativeToDid", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Did::parse)
   })
-  { viewer, limit, cursor, relative_to_did, extra: rest }
+  { viewer, limit, cursor, relative_to_did, extra: rest, }
 }
 
 ///|
@@ -63,7 +63,7 @@ pub fn UnspeccedGetSuggestionsSkeletonParams::new(
   relative_to_did? : @syntax.Did,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestionsSkeletonParams {
-  { viewer, limit, cursor, relative_to_did, extra }
+  { viewer, limit, cursor, relative_to_did, extra, }
 }
 
 ///|
@@ -104,7 +104,7 @@ pub fn UnspeccedGetSuggestionsSkeletonOutput::from_lex(
   })
   let rec_id = @data.take_int(rest, "recId")
   let rec_id_str = @data.take_string(rest, "recIdStr")
-  { cursor, actors, relative_to_did, rec_id, rec_id_str, extra: rest }
+  { cursor, actors, relative_to_did, rec_id, rec_id_str, extra: rest, }
 }
 
 ///|
@@ -132,5 +132,5 @@ pub fn UnspeccedGetSuggestionsSkeletonOutput::new(
   rec_id_str? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestionsSkeletonOutput {
-  { actors, cursor, relative_to_did, rec_id, rec_id_str, extra }
+  { actors, cursor, relative_to_did, rec_id, rec_id_str, extra, }
 }

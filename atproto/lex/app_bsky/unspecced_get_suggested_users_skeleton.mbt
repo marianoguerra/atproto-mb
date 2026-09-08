@@ -28,7 +28,7 @@ pub fn UnspeccedGetSuggestedUsersSkeletonParams::from_lex(
   })
   let category = @data.take_string(rest, "category")
   let limit = @data.take_int(rest, "limit")
-  { viewer, category, limit, extra: rest }
+  { viewer, category, limit, extra: rest, }
 }
 
 ///|
@@ -52,7 +52,7 @@ pub fn UnspeccedGetSuggestedUsersSkeletonParams::new(
   limit? : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestedUsersSkeletonParams {
-  { viewer, category, limit, extra }
+  { viewer, category, limit, extra, }
 }
 
 ///|
@@ -86,7 +86,7 @@ pub fn UnspeccedGetSuggestedUsersSkeletonOutput::from_lex(
   })
   let rec_id = @data.take_string(rest, "recId")
   let rec_id_str = @data.take_string(rest, "recIdStr")
-  { dids, rec_id, rec_id_str, extra: rest }
+  { dids, rec_id, rec_id_str, extra: rest, }
 }
 
 ///|
@@ -110,5 +110,5 @@ pub fn UnspeccedGetSuggestedUsersSkeletonOutput::new(
   rec_id_str? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestedUsersSkeletonOutput {
-  { dids, rec_id, rec_id_str, extra }
+  { dids, rec_id, rec_id_str, extra, }
 }

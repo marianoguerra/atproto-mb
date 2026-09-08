@@ -21,7 +21,7 @@ pub fn SyncRequestCrawlInput::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let hostname = @data.require_string(rest, "hostname", path~)
-  { hostname, extra: rest }
+  { hostname, extra: rest, }
 }
 
 ///|
@@ -37,7 +37,7 @@ pub fn SyncRequestCrawlInput::new(
   hostname~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> SyncRequestCrawlInput {
-  { hostname, extra }
+  { hostname, extra, }
 }
 
 ///|

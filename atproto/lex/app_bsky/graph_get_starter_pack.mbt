@@ -23,7 +23,7 @@ pub fn GraphGetStarterPackParams::from_lex(
   let starter_pack = @data.require_object(rest, "starterPack", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.AtUri::parse)
   })
-  { starter_pack, extra: rest }
+  { starter_pack, extra: rest, }
 }
 
 ///|
@@ -39,7 +39,7 @@ pub fn GraphGetStarterPackParams::new(
   starter_pack~ : @syntax.AtUri,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetStarterPackParams {
-  { starter_pack, extra }
+  { starter_pack, extra, }
 }
 
 ///|
@@ -66,7 +66,7 @@ pub fn GraphGetStarterPackOutput::from_lex(
     path~,
     GraphStarterPackView::from_lex,
   )
-  { starter_pack, extra: rest }
+  { starter_pack, extra: rest, }
 }
 
 ///|
@@ -82,5 +82,5 @@ pub fn GraphGetStarterPackOutput::new(
   starter_pack~ : GraphStarterPackView,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetStarterPackOutput {
-  { starter_pack, extra }
+  { starter_pack, extra, }
 }

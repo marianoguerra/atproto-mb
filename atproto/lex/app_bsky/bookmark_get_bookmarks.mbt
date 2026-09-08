@@ -21,7 +21,7 @@ pub fn BookmarkGetBookmarksParams::from_lex(
   rest.remove("$type") |> ignore
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { limit, cursor, extra: rest }
+  { limit, cursor, extra: rest, }
 }
 
 ///|
@@ -39,7 +39,7 @@ pub fn BookmarkGetBookmarksParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> BookmarkGetBookmarksParams {
-  { limit, cursor, extra }
+  { limit, cursor, extra, }
 }
 
 ///|
@@ -64,7 +64,7 @@ pub fn BookmarkGetBookmarksOutput::from_lex(
   let bookmarks = @data.require_object(rest, "bookmarks", path~, (v, p) => {
     @data.expect_array(v, p, BookmarkBookmarkView::from_lex)
   })
-  { cursor, bookmarks, extra: rest }
+  { cursor, bookmarks, extra: rest, }
 }
 
 ///|
@@ -82,5 +82,5 @@ pub fn BookmarkGetBookmarksOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> BookmarkGetBookmarksOutput {
-  { bookmarks, cursor, extra }
+  { bookmarks, cursor, extra, }
 }

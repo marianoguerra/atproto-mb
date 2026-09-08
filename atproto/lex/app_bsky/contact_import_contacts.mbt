@@ -29,7 +29,7 @@ pub fn ContactImportContactsInput::from_lex(
   let contacts = @data.require_object(rest, "contacts", path~, (v, p) => {
     @data.expect_array(v, p, @data.expect_string)
   })
-  { token, contacts, extra: rest }
+  { token, contacts, extra: rest, }
 }
 
 ///|
@@ -49,7 +49,7 @@ pub fn ContactImportContactsInput::new(
   contacts~ : Array[String],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ContactImportContactsInput {
-  { token, contacts, extra }
+  { token, contacts, extra, }
 }
 
 ///|
@@ -78,7 +78,7 @@ pub fn ContactImportContactsOutput::from_lex(
     path~,
     (v, p) => @data.expect_array(v, p, ContactMatchAndContactIndex::from_lex),
   )
-  { matches_and_contact_indexes, extra: rest }
+  { matches_and_contact_indexes, extra: rest, }
 }
 
 ///|
@@ -96,7 +96,7 @@ pub fn ContactImportContactsOutput::new(
   matches_and_contact_indexes~ : Array[ContactMatchAndContactIndex],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ContactImportContactsOutput {
-  { matches_and_contact_indexes, extra }
+  { matches_and_contact_indexes, extra, }
 }
 
 ///|

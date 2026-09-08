@@ -55,7 +55,7 @@ pub fn FeedPostgate::from_lex(
       ActorPostInteractionSettingsPrefPostgateEmbeddingRulesUnion::from_lex,
     )
   })
-  { created_at, post, detached_embedding_uris, embedding_rules, extra: rest }
+  { created_at, post, detached_embedding_uris, embedding_rules, extra: rest, }
 }
 
 ///|
@@ -84,7 +84,7 @@ pub fn FeedPostgate::new(
   ],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedPostgate {
-  { created_at, post, detached_embedding_uris, embedding_rules, extra }
+  { created_at, post, detached_embedding_uris, embedding_rules, extra, }
 }
 
 ///|
@@ -103,7 +103,7 @@ pub fn FeedPostgateDisableRule::from_lex(
 ) -> FeedPostgateDisableRule raise @data.DecodeError {
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
-  { extra: rest }
+  { extra: rest, }
 }
 
 ///|

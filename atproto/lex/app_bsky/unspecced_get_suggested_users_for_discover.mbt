@@ -19,7 +19,7 @@ pub fn UnspeccedGetSuggestedUsersForDiscoverParams::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let limit = @data.take_int(rest, "limit")
-  { limit, extra: rest }
+  { limit, extra: rest, }
 }
 
 ///|
@@ -37,7 +37,7 @@ pub fn UnspeccedGetSuggestedUsersForDiscoverParams::new(
   limit? : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestedUsersForDiscoverParams {
-  { limit, extra }
+  { limit, extra, }
 }
 
 ///|
@@ -65,7 +65,7 @@ pub fn UnspeccedGetSuggestedUsersForDiscoverOutput::from_lex(
     @data.expect_array(v, p, ActorProfileView::from_lex)
   })
   let rec_id_str = @data.take_string(rest, "recIdStr")
-  { actors, rec_id_str, extra: rest }
+  { actors, rec_id_str, extra: rest, }
 }
 
 ///|
@@ -85,5 +85,5 @@ pub fn UnspeccedGetSuggestedUsersForDiscoverOutput::new(
   rec_id_str? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestedUsersForDiscoverOutput {
-  { actors, rec_id_str, extra }
+  { actors, rec_id_str, extra, }
 }

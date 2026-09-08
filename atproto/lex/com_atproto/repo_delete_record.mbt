@@ -44,7 +44,7 @@ pub fn RepoDeleteRecordInput::from_lex(
   let swap_commit = @data.take_object(rest, "swapCommit", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Cid::parse)
   })
-  { repo, collection, rkey, swap_record, swap_commit, extra: rest }
+  { repo, collection, rkey, swap_record, swap_commit, extra: rest, }
 }
 
 ///|
@@ -72,7 +72,7 @@ pub fn RepoDeleteRecordInput::new(
   swap_commit? : @syntax.Cid,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RepoDeleteRecordInput {
-  { repo, collection, rkey, swap_record, swap_commit, extra }
+  { repo, collection, rkey, swap_record, swap_commit, extra, }
 }
 
 ///|
@@ -98,7 +98,7 @@ pub fn RepoDeleteRecordOutput::from_lex(
     path~,
     RepoCommitMeta::from_lex,
   )
-  { commit, extra: rest }
+  { commit, extra: rest, }
 }
 
 ///|
@@ -114,7 +114,7 @@ pub fn RepoDeleteRecordOutput::new(
   commit? : RepoCommitMeta,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RepoDeleteRecordOutput {
-  { commit, extra }
+  { commit, extra, }
 }
 
 ///|

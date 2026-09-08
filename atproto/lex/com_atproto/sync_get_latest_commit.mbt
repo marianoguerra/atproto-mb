@@ -22,7 +22,7 @@ pub fn SyncGetLatestCommitParams::from_lex(
   let did = @data.require_object(rest, "did", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Did::parse)
   })
-  { did, extra: rest }
+  { did, extra: rest, }
 }
 
 ///|
@@ -38,7 +38,7 @@ pub fn SyncGetLatestCommitParams::new(
   did~ : @syntax.Did,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> SyncGetLatestCommitParams {
-  { did, extra }
+  { did, extra, }
 }
 
 ///|
@@ -65,7 +65,7 @@ pub fn SyncGetLatestCommitOutput::from_lex(
   let rev = @data.require_object(rest, "rev", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Tid::parse)
   })
-  { cid, rev, extra: rest }
+  { cid, rev, extra: rest, }
 }
 
 ///|
@@ -83,7 +83,7 @@ pub fn SyncGetLatestCommitOutput::new(
   rev~ : @syntax.Tid,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> SyncGetLatestCommitOutput {
-  { cid, rev, extra }
+  { cid, rev, extra, }
 }
 
 ///|

@@ -557,7 +557,7 @@ pub fn FeedSearchPostsV2Output::from_lex(
       )
     },
   )
-  { cursor, hits_total, posts, detected_query_languages, extra: rest }
+  { cursor, hits_total, posts, detected_query_languages, extra: rest, }
 }
 
 ///|
@@ -588,7 +588,7 @@ pub fn FeedSearchPostsV2Output::new(
   ],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedSearchPostsV2Output {
-  { posts, cursor, hits_total, detected_query_languages, extra }
+  { posts, cursor, hits_total, detected_query_languages, extra, }
 }
 
 ///|

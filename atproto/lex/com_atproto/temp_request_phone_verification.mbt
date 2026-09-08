@@ -20,7 +20,7 @@ pub fn TempRequestPhoneVerificationInput::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let phone_number = @data.require_string(rest, "phoneNumber", path~)
-  { phone_number, extra: rest }
+  { phone_number, extra: rest, }
 }
 
 ///|
@@ -36,5 +36,5 @@ pub fn TempRequestPhoneVerificationInput::new(
   phone_number~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> TempRequestPhoneVerificationInput {
-  { phone_number, extra }
+  { phone_number, extra, }
 }

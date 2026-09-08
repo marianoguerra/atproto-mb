@@ -227,7 +227,7 @@ pub fn LabelLabel::from_lex(
     @data.expect_format(v, p, @syntax.Datetime::parse)
   })
   let sig = @data.take_bytes(rest, "sig")
-  { ver, src, uri, cid, val, neg, cts, exp, sig, extra: rest }
+  { ver, src, uri, cid, val, neg, cts, exp, sig, extra: rest, }
 }
 
 ///|
@@ -259,7 +259,7 @@ pub fn LabelLabel::new(
   sig? : Bytes,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> LabelLabel {
-  { src, uri, val, cts, ver, cid, neg, exp, sig, extra }
+  { src, uri, val, cts, ver, cid, neg, exp, sig, extra, }
 }
 
 ///|
@@ -283,7 +283,7 @@ pub fn LabelSelfLabels::from_lex(
   let values = @data.require_object(rest, "values", path~, (v, p) => {
     @data.expect_array(v, p, LabelSelfLabel::from_lex)
   })
-  { values, extra: rest }
+  { values, extra: rest, }
 }
 
 ///|
@@ -299,7 +299,7 @@ pub fn LabelSelfLabels::new(
   values~ : Array[LabelSelfLabel],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> LabelSelfLabels {
-  { values, extra }
+  { values, extra, }
 }
 
 ///|
@@ -322,7 +322,7 @@ pub fn LabelSelfLabel::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let val = @data.require_string(rest, "val", path~)
-  { val, extra: rest }
+  { val, extra: rest, }
 }
 
 ///|
@@ -338,7 +338,7 @@ pub fn LabelSelfLabel::new(
   val~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> LabelSelfLabel {
-  { val, extra }
+  { val, extra, }
 }
 
 ///|
@@ -434,7 +434,7 @@ pub fn LabelLabelValueDefinition::new(
   adult_only? : Bool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> LabelLabelValueDefinition {
-  { identifier, severity, blurs, locales, default_setting, adult_only, extra }
+  { identifier, severity, blurs, locales, default_setting, adult_only, extra, }
 }
 
 ///|
@@ -465,7 +465,7 @@ pub fn LabelLabelValueDefinitionStrings::from_lex(
   })
   let name = @data.require_string(rest, "name", path~)
   let description = @data.require_string(rest, "description", path~)
-  { lang, name, description, extra: rest }
+  { lang, name, description, extra: rest, }
 }
 
 ///|
@@ -485,5 +485,5 @@ pub fn LabelLabelValueDefinitionStrings::new(
   description~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> LabelLabelValueDefinitionStrings {
-  { lang, name, description, extra }
+  { lang, name, description, extra, }
 }

@@ -33,7 +33,7 @@ pub fn HttpTransport::new(
   trust? : @tls.TrustedRoot,
   proxy? : @http.Client,
 ) -> HttpTransport {
-  { description, trust, proxy }
+  { description, trust, proxy, }
 }
 
 ///|
@@ -85,5 +85,5 @@ pub impl @xrpc.Transport for HttpTransport with fn send(self, request) {
   // The body is read as BYTES, not text. `getBlob` and `getRepo` return images
   // and CAR files, and decoding those as UTF-8 would corrupt them; `@xrpc`
   // decodes text where text is expected.
-  { status: response.code, headers: out, body: body.binary() }
+  { status: response.code, headers: out, body: body.binary(), }
 }

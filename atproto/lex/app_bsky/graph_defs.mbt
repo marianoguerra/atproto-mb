@@ -334,7 +334,7 @@ pub fn GraphListItemView::from_lex(
     path~,
     ActorProfileView::from_lex,
   )
-  { uri, subject, extra: rest }
+  { uri, subject, extra: rest, }
 }
 
 ///|
@@ -352,7 +352,7 @@ pub fn GraphListItemView::new(
   subject~ : ActorProfileView,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphListItemView {
-  { uri, subject, extra }
+  { uri, subject, extra, }
 }
 
 ///|
@@ -650,7 +650,7 @@ pub fn GraphListViewerState::from_lex(
   let blocked = @data.take_object(rest, "blocked", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.AtUri::parse)
   })
-  { muted, blocked, extra: rest }
+  { muted, blocked, extra: rest, }
 }
 
 ///|
@@ -670,7 +670,7 @@ pub fn GraphListViewerState::new(
   blocked? : @syntax.AtUri,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphListViewerState {
-  { muted, blocked, extra }
+  { muted, blocked, extra, }
 }
 
 ///|
@@ -696,7 +696,7 @@ pub fn GraphNotFoundActor::from_lex(
     @data.expect_format(v, p, @syntax.AtIdentifier::parse)
   })
   let not_found = @data.require_bool(rest, "notFound", path~)
-  { actor, not_found, extra: rest }
+  { actor, not_found, extra: rest, }
 }
 
 ///|
@@ -714,7 +714,7 @@ pub fn GraphNotFoundActor::new(
   not_found~ : Bool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphNotFoundActor {
-  { actor, not_found, extra }
+  { actor, not_found, extra, }
 }
 
 ///|

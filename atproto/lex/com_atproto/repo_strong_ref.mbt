@@ -24,7 +24,7 @@ pub fn RepoStrongRef::from_lex(
   let cid = @data.require_object(rest, "cid", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Cid::parse)
   })
-  { uri, cid, extra: rest }
+  { uri, cid, extra: rest, }
 }
 
 ///|
@@ -42,5 +42,5 @@ pub fn RepoStrongRef::new(
   cid~ : @syntax.Cid,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RepoStrongRef {
-  { uri, cid, extra }
+  { uri, cid, extra, }
 }

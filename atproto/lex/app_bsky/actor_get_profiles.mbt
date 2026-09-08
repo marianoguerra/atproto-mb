@@ -23,7 +23,7 @@ pub fn ActorGetProfilesParams::from_lex(
       @data.expect_format(v, p, @syntax.AtIdentifier::parse)
     })
   })
-  { actors, extra: rest }
+  { actors, extra: rest, }
 }
 
 ///|
@@ -41,7 +41,7 @@ pub fn ActorGetProfilesParams::new(
   actors~ : Array[@syntax.AtIdentifier],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorGetProfilesParams {
-  { actors, extra }
+  { actors, extra, }
 }
 
 ///|
@@ -64,7 +64,7 @@ pub fn ActorGetProfilesOutput::from_lex(
   let profiles = @data.require_object(rest, "profiles", path~, (v, p) => {
     @data.expect_array(v, p, ActorProfileViewDetailed::from_lex)
   })
-  { profiles, extra: rest }
+  { profiles, extra: rest, }
 }
 
 ///|
@@ -80,5 +80,5 @@ pub fn ActorGetProfilesOutput::new(
   profiles~ : Array[ActorProfileViewDetailed],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorGetProfilesOutput {
-  { profiles, extra }
+  { profiles, extra, }
 }

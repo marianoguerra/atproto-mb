@@ -20,7 +20,7 @@ pub fn ServerRequestEmailUpdateOutput::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let token_required = @data.require_bool(rest, "tokenRequired", path~)
-  { token_required, extra: rest }
+  { token_required, extra: rest, }
 }
 
 ///|
@@ -36,5 +36,5 @@ pub fn ServerRequestEmailUpdateOutput::new(
   token_required~ : Bool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ServerRequestEmailUpdateOutput {
-  { token_required, extra }
+  { token_required, extra, }
 }

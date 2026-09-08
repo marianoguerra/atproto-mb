@@ -31,7 +31,7 @@ pub fn GraphMuteActorInput::from_lex(
   })
   let only_reposts = @data.take_bool(rest, "onlyReposts")
   let only_quoteposts = @data.take_bool(rest, "onlyQuoteposts")
-  { actor, only_reposts, only_quoteposts, extra: rest }
+  { actor, only_reposts, only_quoteposts, extra: rest, }
 }
 
 ///|
@@ -55,5 +55,5 @@ pub fn GraphMuteActorInput::new(
   only_quoteposts? : Bool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphMuteActorInput {
-  { actor, only_reposts, only_quoteposts, extra }
+  { actor, only_reposts, only_quoteposts, extra, }
 }

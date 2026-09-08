@@ -30,7 +30,7 @@ pub fn ServerCreateInviteCodesInput::from_lex(
       @data.expect_format(v, p, @syntax.Did::parse)
     })
   })
-  { code_count, use_count, for_accounts, extra: rest }
+  { code_count, use_count, for_accounts, extra: rest, }
 }
 
 ///|
@@ -52,7 +52,7 @@ pub fn ServerCreateInviteCodesInput::new(
   for_accounts? : Array[@syntax.Did],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ServerCreateInviteCodesInput {
-  { code_count, use_count, for_accounts, extra }
+  { code_count, use_count, for_accounts, extra, }
 }
 
 ///|
@@ -75,7 +75,7 @@ pub fn ServerCreateInviteCodesOutput::from_lex(
   let codes = @data.require_object(rest, "codes", path~, (v, p) => {
     @data.expect_array(v, p, ServerCreateInviteCodesAccountCodes::from_lex)
   })
-  { codes, extra: rest }
+  { codes, extra: rest, }
 }
 
 ///|
@@ -91,7 +91,7 @@ pub fn ServerCreateInviteCodesOutput::new(
   codes~ : Array[ServerCreateInviteCodesAccountCodes],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ServerCreateInviteCodesOutput {
-  { codes, extra }
+  { codes, extra, }
 }
 
 ///|
@@ -115,7 +115,7 @@ pub fn ServerCreateInviteCodesAccountCodes::from_lex(
   let codes = @data.require_object(rest, "codes", path~, (v, p) => {
     @data.expect_array(v, p, @data.expect_string)
   })
-  { account, codes, extra: rest }
+  { account, codes, extra: rest, }
 }
 
 ///|
@@ -137,5 +137,5 @@ pub fn ServerCreateInviteCodesAccountCodes::new(
   codes~ : Array[String],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ServerCreateInviteCodesAccountCodes {
-  { account, codes, extra }
+  { account, codes, extra, }
 }

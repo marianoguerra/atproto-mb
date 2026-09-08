@@ -21,7 +21,7 @@ pub fn ServerConfirmEmailInput::from_lex(
   rest.remove("$type") |> ignore
   let email = @data.require_string(rest, "email", path~)
   let token = @data.require_string(rest, "token", path~)
-  { email, token, extra: rest }
+  { email, token, extra: rest, }
 }
 
 ///|
@@ -39,7 +39,7 @@ pub fn ServerConfirmEmailInput::new(
   token~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ServerConfirmEmailInput {
-  { email, token, extra }
+  { email, token, extra, }
 }
 
 ///|

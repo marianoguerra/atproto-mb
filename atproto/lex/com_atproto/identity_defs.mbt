@@ -29,7 +29,7 @@ pub fn IdentityIdentityInfo::from_lex(
     @data.expect_format(v, p, @syntax.Handle::parse)
   })
   let did_doc = @data.require_lex(rest, "didDoc", path~)
-  { did, handle, did_doc, extra: rest }
+  { did, handle, did_doc, extra: rest, }
 }
 
 ///|
@@ -49,5 +49,5 @@ pub fn IdentityIdentityInfo::new(
   did_doc~ : @data.LexValue,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> IdentityIdentityInfo {
-  { did, handle, did_doc, extra }
+  { did, handle, did_doc, extra, }
 }

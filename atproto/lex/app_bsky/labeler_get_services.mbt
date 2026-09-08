@@ -63,7 +63,7 @@ pub fn LabelerGetServicesParams::from_lex(
     })
   })
   let detailed = @data.take_bool(rest, "detailed")
-  { dids, detailed, extra: rest }
+  { dids, detailed, extra: rest, }
 }
 
 ///|
@@ -83,7 +83,7 @@ pub fn LabelerGetServicesParams::new(
   detailed? : Bool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> LabelerGetServicesParams {
-  { dids, detailed, extra }
+  { dids, detailed, extra, }
 }
 
 ///|
@@ -106,7 +106,7 @@ pub fn LabelerGetServicesOutput::from_lex(
   let views = @data.require_object(rest, "views", path~, (v, p) => {
     @data.expect_array(v, p, LabelerGetServicesOutputViewsUnion::from_lex)
   })
-  { views, extra: rest }
+  { views, extra: rest, }
 }
 
 ///|
@@ -122,5 +122,5 @@ pub fn LabelerGetServicesOutput::new(
   views~ : Array[LabelerGetServicesOutputViewsUnion],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> LabelerGetServicesOutput {
-  { views, extra }
+  { views, extra, }
 }

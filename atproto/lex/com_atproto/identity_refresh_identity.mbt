@@ -21,7 +21,7 @@ pub fn IdentityRefreshIdentityInput::from_lex(
   let identifier = @data.require_object(rest, "identifier", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.AtIdentifier::parse)
   })
-  { identifier, extra: rest }
+  { identifier, extra: rest, }
 }
 
 ///|
@@ -37,7 +37,7 @@ pub fn IdentityRefreshIdentityInput::new(
   identifier~ : @syntax.AtIdentifier,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> IdentityRefreshIdentityInput {
-  { identifier, extra }
+  { identifier, extra, }
 }
 
 ///|

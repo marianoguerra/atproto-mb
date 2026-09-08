@@ -67,7 +67,7 @@ pub fn GraphGetListsParams::from_lex(
   let purposes = @data.take_object(rest, "purposes", path~, (v, p) => {
     @data.expect_array(v, p, GraphGetListsParamsPurposes::from_lex)
   })
-  { actor, limit, cursor, purposes, extra: rest }
+  { actor, limit, cursor, purposes, extra: rest, }
 }
 
 ///|
@@ -91,7 +91,7 @@ pub fn GraphGetListsParams::new(
   purposes? : Array[GraphGetListsParamsPurposes],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetListsParams {
-  { actor, limit, cursor, purposes, extra }
+  { actor, limit, cursor, purposes, extra, }
 }
 
 ///|
@@ -116,7 +116,7 @@ pub fn GraphGetListsOutput::from_lex(
   let lists = @data.require_object(rest, "lists", path~, (v, p) => {
     @data.expect_array(v, p, GraphListView::from_lex)
   })
-  { cursor, lists, extra: rest }
+  { cursor, lists, extra: rest, }
 }
 
 ///|
@@ -134,5 +134,5 @@ pub fn GraphGetListsOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetListsOutput {
-  { lists, cursor, extra }
+  { lists, cursor, extra, }
 }

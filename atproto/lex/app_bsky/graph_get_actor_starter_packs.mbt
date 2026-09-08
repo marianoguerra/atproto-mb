@@ -25,7 +25,7 @@ pub fn GraphGetActorStarterPacksParams::from_lex(
   })
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { actor, limit, cursor, extra: rest }
+  { actor, limit, cursor, extra: rest, }
 }
 
 ///|
@@ -45,7 +45,7 @@ pub fn GraphGetActorStarterPacksParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetActorStarterPacksParams {
-  { actor, limit, cursor, extra }
+  { actor, limit, cursor, extra, }
 }
 
 ///|
@@ -71,7 +71,7 @@ pub fn GraphGetActorStarterPacksOutput::from_lex(
   let starter_packs = @data.require_object(rest, "starterPacks", path~, (v, p) => {
     @data.expect_array(v, p, GraphStarterPackViewBasic::from_lex)
   })
-  { cursor, starter_packs, extra: rest }
+  { cursor, starter_packs, extra: rest, }
 }
 
 ///|
@@ -91,5 +91,5 @@ pub fn GraphGetActorStarterPacksOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetActorStarterPacksOutput {
-  { starter_packs, cursor, extra }
+  { starter_packs, cursor, extra, }
 }

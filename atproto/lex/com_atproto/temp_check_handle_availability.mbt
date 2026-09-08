@@ -80,7 +80,7 @@ pub fn TempCheckHandleAvailabilityParams::from_lex(
   let birth_date = @data.take_object(rest, "birthDate", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Datetime::parse)
   })
-  { handle, email, birth_date, extra: rest }
+  { handle, email, birth_date, extra: rest, }
 }
 
 ///|
@@ -102,7 +102,7 @@ pub fn TempCheckHandleAvailabilityParams::new(
   birth_date? : @syntax.Datetime,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> TempCheckHandleAvailabilityParams {
-  { handle, email, birth_date, extra }
+  { handle, email, birth_date, extra, }
 }
 
 ///|
@@ -133,7 +133,7 @@ pub fn TempCheckHandleAvailabilityOutput::from_lex(
     path~,
     TempCheckHandleAvailabilityOutputResultUnion::from_lex,
   )
-  { handle, result, extra: rest }
+  { handle, result, extra: rest, }
 }
 
 ///|
@@ -151,7 +151,7 @@ pub fn TempCheckHandleAvailabilityOutput::new(
   result~ : TempCheckHandleAvailabilityOutputResultUnion,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> TempCheckHandleAvailabilityOutput {
-  { handle, result, extra }
+  { handle, result, extra, }
 }
 
 ///|
@@ -176,7 +176,7 @@ pub fn TempCheckHandleAvailabilityResultAvailable::from_lex(
 ) -> TempCheckHandleAvailabilityResultAvailable raise @data.DecodeError {
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
-  { extra: rest }
+  { extra: rest, }
 }
 
 ///|
@@ -217,7 +217,7 @@ pub fn TempCheckHandleAvailabilityResultUnavailable::from_lex(
   let suggestions = @data.require_object(rest, "suggestions", path~, (v, p) => {
     @data.expect_array(v, p, TempCheckHandleAvailabilitySuggestion::from_lex)
   })
-  { suggestions, extra: rest }
+  { suggestions, extra: rest, }
 }
 
 ///|
@@ -237,7 +237,7 @@ pub fn TempCheckHandleAvailabilityResultUnavailable::new(
   suggestions~ : Array[TempCheckHandleAvailabilitySuggestion],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> TempCheckHandleAvailabilityResultUnavailable {
-  { suggestions, extra }
+  { suggestions, extra, }
 }
 
 ///|
@@ -264,7 +264,7 @@ pub fn TempCheckHandleAvailabilitySuggestion::from_lex(
     @data.expect_format(v, p, @syntax.Handle::parse)
   })
   let method_ = @data.require_string(rest, "method", path~)
-  { handle, method_, extra: rest }
+  { handle, method_, extra: rest, }
 }
 
 ///|
@@ -284,5 +284,5 @@ pub fn TempCheckHandleAvailabilitySuggestion::new(
   method_~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> TempCheckHandleAvailabilitySuggestion {
-  { handle, method_, extra }
+  { handle, method_, extra, }
 }

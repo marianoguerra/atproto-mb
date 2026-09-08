@@ -27,7 +27,7 @@ pub fn SyncGetBlobParams::from_lex(
   let cid = @data.require_object(rest, "cid", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Cid::parse)
   })
-  { did, cid, extra: rest }
+  { did, cid, extra: rest, }
 }
 
 ///|
@@ -45,7 +45,7 @@ pub fn SyncGetBlobParams::new(
   cid~ : @syntax.Cid,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> SyncGetBlobParams {
-  { did, cid, extra }
+  { did, cid, extra, }
 }
 
 ///|

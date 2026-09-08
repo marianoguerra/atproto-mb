@@ -24,7 +24,7 @@ pub fn AdminEnableAccountInvitesInput::from_lex(
     @data.expect_format(v, p, @syntax.Did::parse)
   })
   let note = @data.take_string(rest, "note")
-  { account, note, extra: rest }
+  { account, note, extra: rest, }
 }
 
 ///|
@@ -42,5 +42,5 @@ pub fn AdminEnableAccountInvitesInput::new(
   note? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AdminEnableAccountInvitesInput {
-  { account, note, extra }
+  { account, note, extra, }
 }

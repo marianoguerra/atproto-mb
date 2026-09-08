@@ -255,7 +255,7 @@ fn Registry::param_spec(
   } else {
     "params.\{put}(\"\{key}\", \{name})"
   }
-  { name, type_: spelled, put_required: required, put_optional: optional }
+  { name, type_: spelled, put_required: required, put_optional: optional, }
 }
 
 ///|

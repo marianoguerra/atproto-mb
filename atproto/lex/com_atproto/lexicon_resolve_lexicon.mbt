@@ -22,7 +22,7 @@ pub fn LexiconResolveLexiconParams::from_lex(
   let nsid = @data.require_object(rest, "nsid", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Nsid::parse)
   })
-  { nsid, extra: rest }
+  { nsid, extra: rest, }
 }
 
 ///|
@@ -38,7 +38,7 @@ pub fn LexiconResolveLexiconParams::new(
   nsid~ : @syntax.Nsid,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> LexiconResolveLexiconParams {
-  { nsid, extra }
+  { nsid, extra, }
 }
 
 ///|
@@ -74,7 +74,7 @@ pub fn LexiconResolveLexiconOutput::from_lex(
   let uri = @data.require_object(rest, "uri", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.AtUri::parse)
   })
-  { cid, schema, uri, extra: rest }
+  { cid, schema, uri, extra: rest, }
 }
 
 ///|
@@ -94,7 +94,7 @@ pub fn LexiconResolveLexiconOutput::new(
   uri~ : @syntax.AtUri,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> LexiconResolveLexiconOutput {
-  { cid, schema, uri, extra }
+  { cid, schema, uri, extra, }
 }
 
 ///|

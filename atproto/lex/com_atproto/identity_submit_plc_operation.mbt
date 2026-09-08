@@ -19,7 +19,7 @@ pub fn IdentitySubmitPlcOperationInput::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let operation = @data.require_lex(rest, "operation", path~)
-  { operation, extra: rest }
+  { operation, extra: rest, }
 }
 
 ///|
@@ -35,5 +35,5 @@ pub fn IdentitySubmitPlcOperationInput::new(
   operation~ : @data.LexValue,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> IdentitySubmitPlcOperationInput {
-  { operation, extra }
+  { operation, extra, }
 }

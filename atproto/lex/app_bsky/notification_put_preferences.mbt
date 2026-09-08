@@ -19,7 +19,7 @@ pub fn NotificationPutPreferencesInput::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let priority = @data.require_bool(rest, "priority", path~)
-  { priority, extra: rest }
+  { priority, extra: rest, }
 }
 
 ///|
@@ -35,5 +35,5 @@ pub fn NotificationPutPreferencesInput::new(
   priority~ : Bool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationPutPreferencesInput {
-  { priority, extra }
+  { priority, extra, }
 }

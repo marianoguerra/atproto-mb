@@ -31,7 +31,7 @@ pub fn ContactMatchAndContactIndex::from_lex(
     ActorProfileView::from_lex,
   )
   let contact_index = @data.require_int(rest, "contactIndex", path~)
-  { match_, contact_index, extra: rest }
+  { match_, contact_index, extra: rest, }
 }
 
 ///|
@@ -49,7 +49,7 @@ pub fn ContactMatchAndContactIndex::new(
   contact_index~ : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ContactMatchAndContactIndex {
-  { match_, contact_index, extra }
+  { match_, contact_index, extra, }
 }
 
 ///|
@@ -80,7 +80,7 @@ pub fn ContactSyncStatus::from_lex(
     @data.expect_format(v, p, @syntax.Datetime::parse)
   })
   let matches_count = @data.require_int(rest, "matchesCount", path~)
-  { synced_at, matches_count, extra: rest }
+  { synced_at, matches_count, extra: rest, }
 }
 
 ///|
@@ -98,7 +98,7 @@ pub fn ContactSyncStatus::new(
   matches_count~ : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ContactSyncStatus {
-  { synced_at, matches_count, extra }
+  { synced_at, matches_count, extra, }
 }
 
 ///|
@@ -128,7 +128,7 @@ pub fn ContactNotification::from_lex(
   let to = @data.require_object(rest, "to", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Did::parse)
   })
-  { from, to, extra: rest }
+  { from, to, extra: rest, }
 }
 
 ///|
@@ -146,5 +146,5 @@ pub fn ContactNotification::new(
   to~ : @syntax.Did,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ContactNotification {
-  { from, to, extra }
+  { from, to, extra, }
 }

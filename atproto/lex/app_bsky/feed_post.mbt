@@ -243,7 +243,7 @@ pub fn FeedPostReplyRef::from_lex(
     path~,
     @com_atproto.RepoStrongRef::from_lex,
   )
-  { root, parent, extra: rest }
+  { root, parent, extra: rest, }
 }
 
 ///|
@@ -261,7 +261,7 @@ pub fn FeedPostReplyRef::new(
   parent~ : @com_atproto.RepoStrongRef,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedPostReplyRef {
-  { root, parent, extra }
+  { root, parent, extra, }
 }
 
 ///|
@@ -293,7 +293,7 @@ pub fn FeedPostEntity::from_lex(
   )
   let type_ = @data.require_string(rest, "type", path~)
   let value = @data.require_string(rest, "value", path~)
-  { index, type_, value, extra: rest }
+  { index, type_, value, extra: rest, }
 }
 
 ///|
@@ -313,7 +313,7 @@ pub fn FeedPostEntity::new(
   value~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedPostEntity {
-  { index, type_, value, extra }
+  { index, type_, value, extra, }
 }
 
 ///|
@@ -337,7 +337,7 @@ pub fn FeedPostTextSlice::from_lex(
   rest.remove("$type") |> ignore
   let start = @data.require_int(rest, "start", path~)
   let end = @data.require_int(rest, "end", path~)
-  { start, end, extra: rest }
+  { start, end, extra: rest, }
 }
 
 ///|
@@ -355,5 +355,5 @@ pub fn FeedPostTextSlice::new(
   end~ : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedPostTextSlice {
-  { start, end, extra }
+  { start, end, extra, }
 }

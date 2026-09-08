@@ -21,7 +21,7 @@ pub fn GraphGetSuggestedFollowsByActorParams::from_lex(
   let actor = @data.require_object(rest, "actor", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.AtIdentifier::parse)
   })
-  { actor, extra: rest }
+  { actor, extra: rest, }
 }
 
 ///|
@@ -39,7 +39,7 @@ pub fn GraphGetSuggestedFollowsByActorParams::new(
   actor~ : @syntax.AtIdentifier,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetSuggestedFollowsByActorParams {
-  { actor, extra }
+  { actor, extra, }
 }
 
 ///|
@@ -76,7 +76,7 @@ pub fn GraphGetSuggestedFollowsByActorOutput::from_lex(
   let rec_id_str = @data.take_string(rest, "recIdStr")
   let is_fallback = @data.take_bool(rest, "isFallback")
   let rec_id = @data.take_int(rest, "recId")
-  { suggestions, rec_id_str, is_fallback, rec_id, extra: rest }
+  { suggestions, rec_id_str, is_fallback, rec_id, extra: rest, }
 }
 
 ///|
@@ -104,5 +104,5 @@ pub fn GraphGetSuggestedFollowsByActorOutput::new(
   rec_id? : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetSuggestedFollowsByActorOutput {
-  { suggestions, rec_id_str, is_fallback, rec_id, extra }
+  { suggestions, rec_id_str, is_fallback, rec_id, extra, }
 }

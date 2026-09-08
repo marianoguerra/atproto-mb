@@ -81,7 +81,7 @@ pub fn RepoCreateRecordInput::from_lex(
   let swap_commit = @data.take_object(rest, "swapCommit", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Cid::parse)
   })
-  { repo, collection, rkey, validate, record, swap_commit, extra: rest }
+  { repo, collection, rkey, validate, record, swap_commit, extra: rest, }
 }
 
 ///|
@@ -111,7 +111,7 @@ pub fn RepoCreateRecordInput::new(
   swap_commit? : @syntax.Cid,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RepoCreateRecordInput {
-  { repo, collection, record, rkey, validate, swap_commit, extra }
+  { repo, collection, record, rkey, validate, swap_commit, extra, }
 }
 
 ///|
@@ -153,7 +153,7 @@ pub fn RepoCreateRecordOutput::from_lex(
     path~,
     RepoCreateRecordOutputValidationStatus::from_lex,
   )
-  { uri, cid, commit, validation_status, extra: rest }
+  { uri, cid, commit, validation_status, extra: rest, }
 }
 
 ///|
@@ -177,7 +177,7 @@ pub fn RepoCreateRecordOutput::new(
   validation_status? : RepoCreateRecordOutputValidationStatus,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RepoCreateRecordOutput {
-  { uri, cid, commit, validation_status, extra }
+  { uri, cid, commit, validation_status, extra, }
 }
 
 ///|

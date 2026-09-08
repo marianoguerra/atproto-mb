@@ -21,7 +21,7 @@ pub fn AdminGetAccountInfoParams::from_lex(
   let did = @data.require_object(rest, "did", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Did::parse)
   })
-  { did, extra: rest }
+  { did, extra: rest, }
 }
 
 ///|
@@ -37,5 +37,5 @@ pub fn AdminGetAccountInfoParams::new(
   did~ : @syntax.Did,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AdminGetAccountInfoParams {
-  { did, extra }
+  { did, extra, }
 }

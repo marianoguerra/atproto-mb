@@ -21,7 +21,7 @@ pub fn GraphUnmuteActorInput::from_lex(
   let actor = @data.require_object(rest, "actor", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.AtIdentifier::parse)
   })
-  { actor, extra: rest }
+  { actor, extra: rest, }
 }
 
 ///|
@@ -37,5 +37,5 @@ pub fn GraphUnmuteActorInput::new(
   actor~ : @syntax.AtIdentifier,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphUnmuteActorInput {
-  { actor, extra }
+  { actor, extra, }
 }

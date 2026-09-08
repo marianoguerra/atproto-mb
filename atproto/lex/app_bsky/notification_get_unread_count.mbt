@@ -24,7 +24,7 @@ pub fn NotificationGetUnreadCountParams::from_lex(
   let seen_at = @data.take_object(rest, "seenAt", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Datetime::parse)
   })
-  { priority, seen_at, extra: rest }
+  { priority, seen_at, extra: rest, }
 }
 
 ///|
@@ -44,7 +44,7 @@ pub fn NotificationGetUnreadCountParams::new(
   seen_at? : @syntax.Datetime,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationGetUnreadCountParams {
-  { priority, seen_at, extra }
+  { priority, seen_at, extra, }
 }
 
 ///|
@@ -65,7 +65,7 @@ pub fn NotificationGetUnreadCountOutput::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let count = @data.require_int(rest, "count", path~)
-  { count, extra: rest }
+  { count, extra: rest, }
 }
 
 ///|
@@ -81,5 +81,5 @@ pub fn NotificationGetUnreadCountOutput::new(
   count~ : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationGetUnreadCountOutput {
-  { count, extra }
+  { count, extra, }
 }

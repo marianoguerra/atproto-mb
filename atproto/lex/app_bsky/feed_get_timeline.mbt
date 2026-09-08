@@ -25,7 +25,7 @@ pub fn FeedGetTimelineParams::from_lex(
   let algorithm = @data.take_string(rest, "algorithm")
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { algorithm, limit, cursor, extra: rest }
+  { algorithm, limit, cursor, extra: rest, }
 }
 
 ///|
@@ -45,7 +45,7 @@ pub fn FeedGetTimelineParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetTimelineParams {
-  { algorithm, limit, cursor, extra }
+  { algorithm, limit, cursor, extra, }
 }
 
 ///|
@@ -70,7 +70,7 @@ pub fn FeedGetTimelineOutput::from_lex(
   let feed = @data.require_object(rest, "feed", path~, (v, p) => {
     @data.expect_array(v, p, FeedFeedViewPost::from_lex)
   })
-  { cursor, feed, extra: rest }
+  { cursor, feed, extra: rest, }
 }
 
 ///|
@@ -88,5 +88,5 @@ pub fn FeedGetTimelineOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetTimelineOutput {
-  { feed, cursor, extra }
+  { feed, cursor, extra, }
 }

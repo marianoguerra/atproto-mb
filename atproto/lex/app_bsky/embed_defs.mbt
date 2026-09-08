@@ -22,7 +22,7 @@ pub fn EmbedAspectRatio::from_lex(
   rest.remove("$type") |> ignore
   let width = @data.require_int(rest, "width", path~)
   let height = @data.require_int(rest, "height", path~)
-  { width, height, extra: rest }
+  { width, height, extra: rest, }
 }
 
 ///|
@@ -40,5 +40,5 @@ pub fn EmbedAspectRatio::new(
   height~ : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedAspectRatio {
-  { width, height, extra }
+  { width, height, extra, }
 }

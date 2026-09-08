@@ -26,7 +26,7 @@ pub fn UnspeccedGetTrendingTopicsParams::from_lex(
     @data.expect_format(v, p, @syntax.Did::parse)
   })
   let limit = @data.take_int(rest, "limit")
-  { viewer, limit, extra: rest }
+  { viewer, limit, extra: rest, }
 }
 
 ///|
@@ -46,7 +46,7 @@ pub fn UnspeccedGetTrendingTopicsParams::new(
   limit? : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetTrendingTopicsParams {
-  { viewer, limit, extra }
+  { viewer, limit, extra, }
 }
 
 ///|
@@ -73,7 +73,7 @@ pub fn UnspeccedGetTrendingTopicsOutput::from_lex(
   let suggested = @data.require_object(rest, "suggested", path~, (v, p) => {
     @data.expect_array(v, p, UnspeccedTrendingTopic::from_lex)
   })
-  { topics, suggested, extra: rest }
+  { topics, suggested, extra: rest, }
 }
 
 ///|
@@ -91,5 +91,5 @@ pub fn UnspeccedGetTrendingTopicsOutput::new(
   suggested~ : Array[UnspeccedTrendingTopic],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetTrendingTopicsOutput {
-  { topics, suggested, extra }
+  { topics, suggested, extra, }
 }

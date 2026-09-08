@@ -56,7 +56,7 @@ pub fn UnspeccedGetTaggedSuggestionsParams::from_lex(
 ) -> UnspeccedGetTaggedSuggestionsParams raise @data.DecodeError {
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
-  { extra: rest }
+  { extra: rest, }
 }
 
 ///|
@@ -95,7 +95,7 @@ pub fn UnspeccedGetTaggedSuggestionsOutput::from_lex(
   let suggestions = @data.require_object(rest, "suggestions", path~, (v, p) => {
     @data.expect_array(v, p, UnspeccedGetTaggedSuggestionsSuggestion::from_lex)
   })
-  { suggestions, extra: rest }
+  { suggestions, extra: rest, }
 }
 
 ///|
@@ -115,7 +115,7 @@ pub fn UnspeccedGetTaggedSuggestionsOutput::new(
   suggestions~ : Array[UnspeccedGetTaggedSuggestionsSuggestion],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetTaggedSuggestionsOutput {
-  { suggestions, extra }
+  { suggestions, extra, }
 }
 
 ///|
@@ -147,7 +147,7 @@ pub fn UnspeccedGetTaggedSuggestionsSuggestion::from_lex(
   let subject = @data.require_object(rest, "subject", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Uri::parse)
   })
-  { tag, subject_type, subject, extra: rest }
+  { tag, subject_type, subject, extra: rest, }
 }
 
 ///|
@@ -169,5 +169,5 @@ pub fn UnspeccedGetTaggedSuggestionsSuggestion::new(
   subject~ : @syntax.Uri,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetTaggedSuggestionsSuggestion {
-  { tag, subject_type, subject, extra }
+  { tag, subject_type, subject, extra, }
 }

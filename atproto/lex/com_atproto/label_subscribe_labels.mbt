@@ -54,7 +54,7 @@ pub fn LabelSubscribeLabelsLabels::from_lex(
   let labels = @data.require_object(rest, "labels", path~, (v, p) => {
     @data.expect_array(v, p, LabelLabel::from_lex)
   })
-  { seq, labels, extra: rest }
+  { seq, labels, extra: rest, }
 }
 
 ///|
@@ -72,7 +72,7 @@ pub fn LabelSubscribeLabelsLabels::new(
   labels~ : Array[LabelLabel],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> LabelSubscribeLabelsLabels {
-  { seq, labels, extra }
+  { seq, labels, extra, }
 }
 
 ///|
@@ -99,7 +99,7 @@ pub fn LabelSubscribeLabelsInfo::from_lex(
     LabelSubscribeLabelsInfoName::from_lex,
   )
   let message = @data.take_string(rest, "message")
-  { name, message, extra: rest }
+  { name, message, extra: rest, }
 }
 
 ///|
@@ -117,5 +117,5 @@ pub fn LabelSubscribeLabelsInfo::new(
   message? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> LabelSubscribeLabelsInfo {
-  { name, message, extra }
+  { name, message, extra, }
 }

@@ -129,7 +129,7 @@ pub fn RepoPutRecordInput::new(
   swap_commit? : @syntax.Cid,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RepoPutRecordInput {
-  { repo, collection, rkey, record, validate, swap_record, swap_commit, extra }
+  { repo, collection, rkey, record, validate, swap_record, swap_commit, extra, }
 }
 
 ///|
@@ -171,7 +171,7 @@ pub fn RepoPutRecordOutput::from_lex(
     path~,
     RepoPutRecordOutputValidationStatus::from_lex,
   )
-  { uri, cid, commit, validation_status, extra: rest }
+  { uri, cid, commit, validation_status, extra: rest, }
 }
 
 ///|
@@ -195,7 +195,7 @@ pub fn RepoPutRecordOutput::new(
   validation_status? : RepoPutRecordOutputValidationStatus,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> RepoPutRecordOutput {
-  { uri, cid, commit, validation_status, extra }
+  { uri, cid, commit, validation_status, extra, }
 }
 
 ///|

@@ -104,7 +104,7 @@ pub fn ActorStatus::from_lex(
   let created_at = @data.require_object(rest, "createdAt", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Datetime::parse)
   })
-  { status, embed, duration_minutes, created_at, extra: rest }
+  { status, embed, duration_minutes, created_at, extra: rest, }
 }
 
 ///|
@@ -129,7 +129,7 @@ pub fn ActorStatus::new(
   duration_minutes? : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ActorStatus {
-  { status, created_at, embed, duration_minutes, extra }
+  { status, created_at, embed, duration_minutes, extra, }
 }
 
 ///|

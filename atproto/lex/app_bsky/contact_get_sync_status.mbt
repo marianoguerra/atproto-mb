@@ -17,7 +17,7 @@ pub fn ContactGetSyncStatusParams::from_lex(
 ) -> ContactGetSyncStatusParams raise @data.DecodeError {
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
-  { extra: rest }
+  { extra: rest, }
 }
 
 ///|
@@ -58,7 +58,7 @@ pub fn ContactGetSyncStatusOutput::from_lex(
     path~,
     ContactSyncStatus::from_lex,
   )
-  { sync_status, extra: rest }
+  { sync_status, extra: rest, }
 }
 
 ///|
@@ -74,7 +74,7 @@ pub fn ContactGetSyncStatusOutput::new(
   sync_status? : ContactSyncStatus,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ContactGetSyncStatusOutput {
-  { sync_status, extra }
+  { sync_status, extra, }
 }
 
 ///|

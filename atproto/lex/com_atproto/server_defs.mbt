@@ -111,7 +111,7 @@ pub fn ServerInviteCodeUse::from_lex(
   let used_at = @data.require_object(rest, "usedAt", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Datetime::parse)
   })
-  { used_by, used_at, extra: rest }
+  { used_by, used_at, extra: rest, }
 }
 
 ///|
@@ -129,5 +129,5 @@ pub fn ServerInviteCodeUse::new(
   used_at~ : @syntax.Datetime,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ServerInviteCodeUse {
-  { used_by, used_at, extra }
+  { used_by, used_at, extra, }
 }

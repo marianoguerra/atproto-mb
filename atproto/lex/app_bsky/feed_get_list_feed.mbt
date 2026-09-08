@@ -26,7 +26,7 @@ pub fn FeedGetListFeedParams::from_lex(
   })
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { list, limit, cursor, extra: rest }
+  { list, limit, cursor, extra: rest, }
 }
 
 ///|
@@ -46,7 +46,7 @@ pub fn FeedGetListFeedParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetListFeedParams {
-  { list, limit, cursor, extra }
+  { list, limit, cursor, extra, }
 }
 
 ///|
@@ -71,7 +71,7 @@ pub fn FeedGetListFeedOutput::from_lex(
   let feed = @data.require_object(rest, "feed", path~, (v, p) => {
     @data.expect_array(v, p, FeedFeedViewPost::from_lex)
   })
-  { cursor, feed, extra: rest }
+  { cursor, feed, extra: rest, }
 }
 
 ///|
@@ -89,7 +89,7 @@ pub fn FeedGetListFeedOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetListFeedOutput {
-  { feed, cursor, extra }
+  { feed, cursor, extra, }
 }
 
 ///|

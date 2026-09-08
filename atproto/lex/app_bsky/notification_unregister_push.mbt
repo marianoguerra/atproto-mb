@@ -76,7 +76,7 @@ pub fn NotificationUnregisterPushInput::from_lex(
     NotificationUnregisterPushInputPlatform::from_lex,
   )
   let app_id = @data.require_string(rest, "appId", path~)
-  { service_did, token, platform, app_id, extra: rest }
+  { service_did, token, platform, app_id, extra: rest, }
 }
 
 ///|
@@ -98,5 +98,5 @@ pub fn NotificationUnregisterPushInput::new(
   app_id~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationUnregisterPushInput {
-  { service_did, token, platform, app_id, extra }
+  { service_did, token, platform, app_id, extra, }
 }

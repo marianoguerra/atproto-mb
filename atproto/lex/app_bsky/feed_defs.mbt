@@ -598,7 +598,7 @@ pub fn FeedThreadContext::from_lex(
   let root_author_like = @data.take_object(rest, "rootAuthorLike", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.AtUri::parse)
   })
-  { root_author_like, extra: rest }
+  { root_author_like, extra: rest, }
 }
 
 ///|
@@ -616,7 +616,7 @@ pub fn FeedThreadContext::new(
   root_author_like? : @syntax.AtUri,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedThreadContext {
-  { root_author_like, extra }
+  { root_author_like, extra, }
 }
 
 ///|
@@ -655,7 +655,7 @@ pub fn FeedFeedViewPost::from_lex(
   )
   let feed_context = @data.take_string(rest, "feedContext")
   let req_id = @data.take_string(rest, "reqId")
-  { post, reply, reason, feed_context, req_id, extra: rest }
+  { post, reply, reason, feed_context, req_id, extra: rest, }
 }
 
 ///|
@@ -681,7 +681,7 @@ pub fn FeedFeedViewPost::new(
   req_id? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedFeedViewPost {
-  { post, reply, reason, feed_context, req_id, extra }
+  { post, reply, reason, feed_context, req_id, extra, }
 }
 
 ///|
@@ -721,7 +721,7 @@ pub fn FeedReplyRef::from_lex(
     path~,
     ActorProfileViewBasic::from_lex,
   )
-  { root, parent, grandparent_author, extra: rest }
+  { root, parent, grandparent_author, extra: rest, }
 }
 
 ///|
@@ -743,7 +743,7 @@ pub fn FeedReplyRef::new(
   grandparent_author? : ActorProfileViewBasic,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedReplyRef {
-  { root, parent, grandparent_author, extra }
+  { root, parent, grandparent_author, extra, }
 }
 
 ///|
@@ -781,7 +781,7 @@ pub fn FeedReasonRepost::from_lex(
   let indexed_at = @data.require_object(rest, "indexedAt", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Datetime::parse)
   })
-  { by, uri, cid, indexed_at, extra: rest }
+  { by, uri, cid, indexed_at, extra: rest, }
 }
 
 ///|
@@ -803,7 +803,7 @@ pub fn FeedReasonRepost::new(
   cid? : @syntax.Cid,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedReasonRepost {
-  { by, indexed_at, uri, cid, extra }
+  { by, indexed_at, uri, cid, extra, }
 }
 
 ///|
@@ -821,7 +821,7 @@ pub fn FeedReasonPin::from_lex(
 ) -> FeedReasonPin raise @data.DecodeError {
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
-  { extra: rest }
+  { extra: rest, }
 }
 
 ///|
@@ -874,7 +874,7 @@ pub fn FeedThreadViewPost::from_lex(
     path~,
     FeedThreadContext::from_lex,
   )
-  { post, parent, replies, thread_context, extra: rest }
+  { post, parent, replies, thread_context, extra: rest, }
 }
 
 ///|
@@ -898,7 +898,7 @@ pub fn FeedThreadViewPost::new(
   thread_context? : FeedThreadContext,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedThreadViewPost {
-  { post, parent, replies, thread_context, extra }
+  { post, parent, replies, thread_context, extra, }
 }
 
 ///|
@@ -923,7 +923,7 @@ pub fn FeedNotFoundPost::from_lex(
     @data.expect_format(v, p, @syntax.AtUri::parse)
   })
   let not_found = @data.require_bool(rest, "notFound", path~)
-  { uri, not_found, extra: rest }
+  { uri, not_found, extra: rest, }
 }
 
 ///|
@@ -941,7 +941,7 @@ pub fn FeedNotFoundPost::new(
   not_found~ : Bool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedNotFoundPost {
-  { uri, not_found, extra }
+  { uri, not_found, extra, }
 }
 
 ///|
@@ -972,7 +972,7 @@ pub fn FeedBlockedPost::from_lex(
     path~,
     FeedBlockedAuthor::from_lex,
   )
-  { uri, blocked, author, extra: rest }
+  { uri, blocked, author, extra: rest, }
 }
 
 ///|
@@ -992,7 +992,7 @@ pub fn FeedBlockedPost::new(
   author~ : FeedBlockedAuthor,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedBlockedPost {
-  { uri, blocked, author, extra }
+  { uri, blocked, author, extra, }
 }
 
 ///|
@@ -1021,7 +1021,7 @@ pub fn FeedBlockedAuthor::from_lex(
     path~,
     ActorViewerState::from_lex,
   )
-  { did, viewer, extra: rest }
+  { did, viewer, extra: rest, }
 }
 
 ///|
@@ -1039,7 +1039,7 @@ pub fn FeedBlockedAuthor::new(
   viewer? : ActorViewerState,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedBlockedAuthor {
-  { did, viewer, extra }
+  { did, viewer, extra, }
 }
 
 ///|
@@ -1229,7 +1229,7 @@ pub fn FeedGeneratorViewerState::from_lex(
   let like = @data.take_object(rest, "like", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.AtUri::parse)
   })
-  { like, extra: rest }
+  { like, extra: rest, }
 }
 
 ///|
@@ -1247,7 +1247,7 @@ pub fn FeedGeneratorViewerState::new(
   like? : @syntax.AtUri,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGeneratorViewerState {
-  { like, extra }
+  { like, extra, }
 }
 
 ///|
@@ -1281,7 +1281,7 @@ pub fn FeedSkeletonFeedPost::from_lex(
     FeedSkeletonFeedPostReasonUnion::from_lex,
   )
   let feed_context = @data.take_string(rest, "feedContext")
-  { post, reason, feed_context, extra: rest }
+  { post, reason, feed_context, extra: rest, }
 }
 
 ///|
@@ -1303,7 +1303,7 @@ pub fn FeedSkeletonFeedPost::new(
   feed_context? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedSkeletonFeedPost {
-  { post, reason, feed_context, extra }
+  { post, reason, feed_context, extra, }
 }
 
 ///|
@@ -1325,7 +1325,7 @@ pub fn FeedSkeletonReasonRepost::from_lex(
   let repost = @data.require_object(rest, "repost", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.AtUri::parse)
   })
-  { repost, extra: rest }
+  { repost, extra: rest, }
 }
 
 ///|
@@ -1341,7 +1341,7 @@ pub fn FeedSkeletonReasonRepost::new(
   repost~ : @syntax.AtUri,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedSkeletonReasonRepost {
-  { repost, extra }
+  { repost, extra, }
 }
 
 ///|
@@ -1359,7 +1359,7 @@ pub fn FeedSkeletonReasonPin::from_lex(
 ) -> FeedSkeletonReasonPin raise @data.DecodeError {
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
-  { extra: rest }
+  { extra: rest, }
 }
 
 ///|
@@ -1405,7 +1405,7 @@ pub fn FeedThreadgateView::from_lex(
   let lists = @data.take_object(rest, "lists", path~, (v, p) => {
     @data.expect_array(v, p, GraphListViewBasic::from_lex)
   })
-  { uri, cid, record, lists, extra: rest }
+  { uri, cid, record, lists, extra: rest, }
 }
 
 ///|
@@ -1429,7 +1429,7 @@ pub fn FeedThreadgateView::new(
   lists? : Array[GraphListViewBasic],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedThreadgateView {
-  { uri, cid, record, lists, extra }
+  { uri, cid, record, lists, extra, }
 }
 
 ///|
@@ -1468,7 +1468,7 @@ pub fn FeedInteraction::from_lex(
   )
   let feed_context = @data.take_string(rest, "feedContext")
   let req_id = @data.take_string(rest, "reqId")
-  { item, event, feed_context, req_id, extra: rest }
+  { item, event, feed_context, req_id, extra: rest, }
 }
 
 ///|
@@ -1494,7 +1494,7 @@ pub fn FeedInteraction::new(
   req_id? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedInteraction {
-  { item, event, feed_context, req_id, extra }
+  { item, event, feed_context, req_id, extra, }
 }
 
 ///|

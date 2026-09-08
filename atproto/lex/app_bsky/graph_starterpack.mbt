@@ -83,7 +83,7 @@ pub fn GraphStarterpack::new(
   feeds? : Array[GraphStarterpackFeedItem],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphStarterpack {
-  { name, list, created_at, description, description_facets, feeds, extra }
+  { name, list, created_at, description, description_facets, feeds, extra, }
 }
 
 ///|
@@ -105,7 +105,7 @@ pub fn GraphStarterpackFeedItem::from_lex(
   let uri = @data.require_object(rest, "uri", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.AtUri::parse)
   })
-  { uri, extra: rest }
+  { uri, extra: rest, }
 }
 
 ///|
@@ -121,5 +121,5 @@ pub fn GraphStarterpackFeedItem::new(
   uri~ : @syntax.AtUri,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphStarterpackFeedItem {
-  { uri, extra }
+  { uri, extra, }
 }

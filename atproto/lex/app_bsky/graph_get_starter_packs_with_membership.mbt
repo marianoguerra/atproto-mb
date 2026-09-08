@@ -26,7 +26,7 @@ pub fn GraphGetStarterPacksWithMembershipParams::from_lex(
   })
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { actor, limit, cursor, extra: rest }
+  { actor, limit, cursor, extra: rest, }
 }
 
 ///|
@@ -48,7 +48,7 @@ pub fn GraphGetStarterPacksWithMembershipParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetStarterPacksWithMembershipParams {
-  { actor, limit, cursor, extra }
+  { actor, limit, cursor, extra, }
 }
 
 ///|
@@ -85,7 +85,7 @@ pub fn GraphGetStarterPacksWithMembershipOutput::from_lex(
       )
     },
   )
-  { cursor, starter_packs_with_membership, extra: rest }
+  { cursor, starter_packs_with_membership, extra: rest, }
 }
 
 ///|
@@ -109,7 +109,7 @@ pub fn GraphGetStarterPacksWithMembershipOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetStarterPacksWithMembershipOutput {
-  { starter_packs_with_membership, cursor, extra }
+  { starter_packs_with_membership, cursor, extra, }
 }
 
 ///|
@@ -145,7 +145,7 @@ pub fn GraphGetStarterPacksWithMembershipStarterPackWithMembership::from_lex(
     path~,
     GraphListItemView::from_lex,
   )
-  { starter_pack, list_item, extra: rest }
+  { starter_pack, list_item, extra: rest, }
 }
 
 ///|
@@ -165,5 +165,5 @@ pub fn GraphGetStarterPacksWithMembershipStarterPackWithMembership::new(
   list_item? : GraphListItemView,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetStarterPacksWithMembershipStarterPackWithMembership {
-  { starter_pack, list_item, extra }
+  { starter_pack, list_item, extra, }
 }

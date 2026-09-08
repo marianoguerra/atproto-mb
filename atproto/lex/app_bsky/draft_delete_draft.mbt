@@ -21,7 +21,7 @@ pub fn DraftDeleteDraftInput::from_lex(
   let id = @data.require_object(rest, "id", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Tid::parse)
   })
-  { id, extra: rest }
+  { id, extra: rest, }
 }
 
 ///|
@@ -37,5 +37,5 @@ pub fn DraftDeleteDraftInput::new(
   id~ : @syntax.Tid,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> DraftDeleteDraftInput {
-  { id, extra }
+  { id, extra, }
 }

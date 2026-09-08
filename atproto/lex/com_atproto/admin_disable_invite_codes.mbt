@@ -25,7 +25,7 @@ pub fn AdminDisableInviteCodesInput::from_lex(
   let accounts = @data.take_object(rest, "accounts", path~, (v, p) => {
     @data.expect_array(v, p, @data.expect_string)
   })
-  { codes, accounts, extra: rest }
+  { codes, accounts, extra: rest, }
 }
 
 ///|
@@ -47,5 +47,5 @@ pub fn AdminDisableInviteCodesInput::new(
   accounts? : Array[String],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AdminDisableInviteCodesInput {
-  { codes, accounts, extra }
+  { codes, accounts, extra, }
 }

@@ -35,7 +35,7 @@ pub fn AdminSendEmailInput::from_lex(
     @data.expect_format(v, p, @syntax.Did::parse)
   })
   let comment = @data.take_string(rest, "comment")
-  { recipient_did, content, subject, sender_did, comment, extra: rest }
+  { recipient_did, content, subject, sender_did, comment, extra: rest, }
 }
 
 ///|
@@ -59,7 +59,7 @@ pub fn AdminSendEmailInput::new(
   comment? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AdminSendEmailInput {
-  { recipient_did, content, sender_did, subject, comment, extra }
+  { recipient_did, content, sender_did, subject, comment, extra, }
 }
 
 ///|
@@ -80,7 +80,7 @@ pub fn AdminSendEmailOutput::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let sent = @data.require_bool(rest, "sent", path~)
-  { sent, extra: rest }
+  { sent, extra: rest, }
 }
 
 ///|
@@ -96,5 +96,5 @@ pub fn AdminSendEmailOutput::new(
   sent~ : Bool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AdminSendEmailOutput {
-  { sent, extra }
+  { sent, extra, }
 }

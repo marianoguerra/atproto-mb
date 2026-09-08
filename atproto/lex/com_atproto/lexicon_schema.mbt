@@ -25,7 +25,7 @@ pub fn LexiconSchema::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let lexicon = @data.require_int(rest, "lexicon", path~)
-  { lexicon, extra: rest }
+  { lexicon, extra: rest, }
 }
 
 ///|
@@ -42,5 +42,5 @@ pub fn LexiconSchema::new(
   lexicon~ : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> LexiconSchema {
-  { lexicon, extra }
+  { lexicon, extra, }
 }

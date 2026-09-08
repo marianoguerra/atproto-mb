@@ -69,7 +69,7 @@ pub fn SyncGetRepoStatusParams::from_lex(
   let did = @data.require_object(rest, "did", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Did::parse)
   })
-  { did, extra: rest }
+  { did, extra: rest, }
 }
 
 ///|
@@ -85,7 +85,7 @@ pub fn SyncGetRepoStatusParams::new(
   did~ : @syntax.Did,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> SyncGetRepoStatusParams {
-  { did, extra }
+  { did, extra, }
 }
 
 ///|
@@ -125,7 +125,7 @@ pub fn SyncGetRepoStatusOutput::from_lex(
   let rev = @data.take_object(rest, "rev", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Tid::parse)
   })
-  { did, active, status, rev, extra: rest }
+  { did, active, status, rev, extra: rest, }
 }
 
 ///|
@@ -147,7 +147,7 @@ pub fn SyncGetRepoStatusOutput::new(
   rev? : @syntax.Tid,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> SyncGetRepoStatusOutput {
-  { did, active, status, rev, extra }
+  { did, active, status, rev, extra, }
 }
 
 ///|

@@ -101,7 +101,7 @@ pub fn Cid::hash_code(self : Self) -> Int {
 /// DAG-CBOR CID, which is what atproto writes -- so do not read them off a
 /// value you built this way.
 pub fn Cid::unchecked(text : String) -> Cid {
-  { text, version: 1, codec: DagCbor, hash_code: 0x12, hash_length: 32 }
+  { text, version: 1, codec: DagCbor, hash_code: 0x12, hash_length: 32, }
 }
 
 ///|
@@ -127,7 +127,7 @@ pub fn Cid::parse(text : String) -> Cid raise SyntaxError {
     guard all_chars(text, is_base58btc_char) else {
       raise bad("Disallowed characters in CIDv0 (base58btc)")
     }
-    return { text, version: 0, codec: DagPb, hash_code: 0x12, hash_length: 32 }
+    return { text, version: 0, codec: DagPb, hash_code: 0x12, hash_length: 32, }
   }
   guard text.has_prefix("b") else {
     raise bad("CID must be base32 (\"b\" prefix) or a CIDv0 (\"Qm\" prefix)")
@@ -135,7 +135,7 @@ pub fn Cid::parse(text : String) -> Cid raise SyntaxError {
   guard decode_base32(text[1:].to_owned()) is Some(bytes) else {
     raise bad("Disallowed characters in CID (base32)")
   }
-  let cursor = { bytes, index: 0 }
+  let cursor = { bytes, index: 0, }
   guard read_varint(cursor) is Some(version) else {
     raise bad("CID is truncated")
   }
@@ -157,7 +157,7 @@ pub fn Cid::parse(text : String) -> Cid raise SyntaxError {
   guard cursor.bytes.length() - cursor.index == hash_length else {
     raise bad("CID digest length does not match its multihash header")
   }
-  { text, version, codec: CidCodec::of_code(codec), hash_code, hash_length }
+  { text, version, codec: CidCodec::of_code(codec), hash_code, hash_length, }
 }
 
 ///|

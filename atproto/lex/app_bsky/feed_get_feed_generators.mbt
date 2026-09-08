@@ -23,7 +23,7 @@ pub fn FeedGetFeedGeneratorsParams::from_lex(
       @data.expect_format(v, p, @syntax.AtUri::parse)
     })
   })
-  { feeds, extra: rest }
+  { feeds, extra: rest, }
 }
 
 ///|
@@ -41,7 +41,7 @@ pub fn FeedGetFeedGeneratorsParams::new(
   feeds~ : Array[@syntax.AtUri],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetFeedGeneratorsParams {
-  { feeds, extra }
+  { feeds, extra, }
 }
 
 ///|
@@ -64,7 +64,7 @@ pub fn FeedGetFeedGeneratorsOutput::from_lex(
   let feeds = @data.require_object(rest, "feeds", path~, (v, p) => {
     @data.expect_array(v, p, FeedGeneratorView::from_lex)
   })
-  { feeds, extra: rest }
+  { feeds, extra: rest, }
 }
 
 ///|
@@ -80,5 +80,5 @@ pub fn FeedGetFeedGeneratorsOutput::new(
   feeds~ : Array[FeedGeneratorView],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetFeedGeneratorsOutput {
-  { feeds, extra }
+  { feeds, extra, }
 }

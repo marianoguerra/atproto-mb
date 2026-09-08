@@ -32,7 +32,7 @@ pub fn FeedGetRepostedByParams::from_lex(
   })
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { uri, cid, limit, cursor, extra: rest }
+  { uri, cid, limit, cursor, extra: rest, }
 }
 
 ///|
@@ -54,7 +54,7 @@ pub fn FeedGetRepostedByParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetRepostedByParams {
-  { uri, cid, limit, cursor, extra }
+  { uri, cid, limit, cursor, extra, }
 }
 
 ///|
@@ -88,7 +88,7 @@ pub fn FeedGetRepostedByOutput::from_lex(
   let reposted_by = @data.require_object(rest, "repostedBy", path~, (v, p) => {
     @data.expect_array(v, p, ActorProfileView::from_lex)
   })
-  { uri, cid, cursor, reposted_by, extra: rest }
+  { uri, cid, cursor, reposted_by, extra: rest, }
 }
 
 ///|
@@ -110,5 +110,5 @@ pub fn FeedGetRepostedByOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetRepostedByOutput {
-  { uri, reposted_by, cid, cursor, extra }
+  { uri, reposted_by, cid, cursor, extra, }
 }

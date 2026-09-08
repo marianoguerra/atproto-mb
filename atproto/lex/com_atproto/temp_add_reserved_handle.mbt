@@ -19,7 +19,7 @@ pub fn TempAddReservedHandleInput::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let handle = @data.require_string(rest, "handle", path~)
-  { handle, extra: rest }
+  { handle, extra: rest, }
 }
 
 ///|
@@ -35,7 +35,7 @@ pub fn TempAddReservedHandleInput::new(
   handle~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> TempAddReservedHandleInput {
-  { handle, extra }
+  { handle, extra, }
 }
 
 ///|
@@ -54,7 +54,7 @@ pub fn TempAddReservedHandleOutput::from_lex(
 ) -> TempAddReservedHandleOutput raise @data.DecodeError {
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
-  { extra: rest }
+  { extra: rest, }
 }
 
 ///|

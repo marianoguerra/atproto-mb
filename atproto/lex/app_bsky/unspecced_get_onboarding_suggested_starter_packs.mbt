@@ -20,7 +20,7 @@ pub fn UnspeccedGetOnboardingSuggestedStarterPacksParams::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let limit = @data.take_int(rest, "limit")
-  { limit, extra: rest }
+  { limit, extra: rest, }
 }
 
 ///|
@@ -38,7 +38,7 @@ pub fn UnspeccedGetOnboardingSuggestedStarterPacksParams::new(
   limit? : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetOnboardingSuggestedStarterPacksParams {
-  { limit, extra }
+  { limit, extra, }
 }
 
 ///|
@@ -62,7 +62,7 @@ pub fn UnspeccedGetOnboardingSuggestedStarterPacksOutput::from_lex(
   let starter_packs = @data.require_object(rest, "starterPacks", path~, (v, p) => {
     @data.expect_array(v, p, GraphStarterPackView::from_lex)
   })
-  { starter_packs, extra: rest }
+  { starter_packs, extra: rest, }
 }
 
 ///|
@@ -82,5 +82,5 @@ pub fn UnspeccedGetOnboardingSuggestedStarterPacksOutput::new(
   starter_packs~ : Array[GraphStarterPackView],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetOnboardingSuggestedStarterPacksOutput {
-  { starter_packs, extra }
+  { starter_packs, extra, }
 }

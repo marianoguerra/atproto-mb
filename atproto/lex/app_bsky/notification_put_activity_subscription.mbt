@@ -29,7 +29,7 @@ pub fn NotificationPutActivitySubscriptionInput::from_lex(
     path~,
     NotificationActivitySubscription::from_lex,
   )
-  { subject, activity_subscription, extra: rest }
+  { subject, activity_subscription, extra: rest, }
 }
 
 ///|
@@ -49,7 +49,7 @@ pub fn NotificationPutActivitySubscriptionInput::new(
   activity_subscription~ : NotificationActivitySubscription,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationPutActivitySubscriptionInput {
-  { subject, activity_subscription, extra }
+  { subject, activity_subscription, extra, }
 }
 
 ///|
@@ -80,7 +80,7 @@ pub fn NotificationPutActivitySubscriptionOutput::from_lex(
     path~,
     NotificationActivitySubscription::from_lex,
   )
-  { subject, activity_subscription, extra: rest }
+  { subject, activity_subscription, extra: rest, }
 }
 
 ///|
@@ -102,5 +102,5 @@ pub fn NotificationPutActivitySubscriptionOutput::new(
   activity_subscription? : NotificationActivitySubscription,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationPutActivitySubscriptionOutput {
-  { subject, activity_subscription, extra }
+  { subject, activity_subscription, extra, }
 }

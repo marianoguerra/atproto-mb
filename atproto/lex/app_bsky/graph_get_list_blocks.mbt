@@ -21,7 +21,7 @@ pub fn GraphGetListBlocksParams::from_lex(
   rest.remove("$type") |> ignore
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { limit, cursor, extra: rest }
+  { limit, cursor, extra: rest, }
 }
 
 ///|
@@ -39,7 +39,7 @@ pub fn GraphGetListBlocksParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetListBlocksParams {
-  { limit, cursor, extra }
+  { limit, cursor, extra, }
 }
 
 ///|
@@ -64,7 +64,7 @@ pub fn GraphGetListBlocksOutput::from_lex(
   let lists = @data.require_object(rest, "lists", path~, (v, p) => {
     @data.expect_array(v, p, GraphListView::from_lex)
   })
-  { cursor, lists, extra: rest }
+  { cursor, lists, extra: rest, }
 }
 
 ///|
@@ -82,5 +82,5 @@ pub fn GraphGetListBlocksOutput::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetListBlocksOutput {
-  { lists, cursor, extra }
+  { lists, cursor, extra, }
 }

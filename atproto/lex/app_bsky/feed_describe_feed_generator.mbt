@@ -32,7 +32,7 @@ pub fn FeedDescribeFeedGeneratorOutput::from_lex(
     path~,
     FeedDescribeFeedGeneratorLinks::from_lex,
   )
-  { did, feeds, links, extra: rest }
+  { did, feeds, links, extra: rest, }
 }
 
 ///|
@@ -52,7 +52,7 @@ pub fn FeedDescribeFeedGeneratorOutput::new(
   links? : FeedDescribeFeedGeneratorLinks,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedDescribeFeedGeneratorOutput {
-  { did, feeds, links, extra }
+  { did, feeds, links, extra, }
 }
 
 ///|
@@ -74,7 +74,7 @@ pub fn FeedDescribeFeedGeneratorFeed::from_lex(
   let uri = @data.require_object(rest, "uri", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.AtUri::parse)
   })
-  { uri, extra: rest }
+  { uri, extra: rest, }
 }
 
 ///|
@@ -90,7 +90,7 @@ pub fn FeedDescribeFeedGeneratorFeed::new(
   uri~ : @syntax.AtUri,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedDescribeFeedGeneratorFeed {
-  { uri, extra }
+  { uri, extra, }
 }
 
 ///|
@@ -114,7 +114,7 @@ pub fn FeedDescribeFeedGeneratorLinks::from_lex(
   rest.remove("$type") |> ignore
   let privacy_policy = @data.take_string(rest, "privacyPolicy")
   let terms_of_service = @data.take_string(rest, "termsOfService")
-  { privacy_policy, terms_of_service, extra: rest }
+  { privacy_policy, terms_of_service, extra: rest, }
 }
 
 ///|
@@ -136,5 +136,5 @@ pub fn FeedDescribeFeedGeneratorLinks::new(
   terms_of_service? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedDescribeFeedGeneratorLinks {
-  { privacy_policy, terms_of_service, extra }
+  { privacy_policy, terms_of_service, extra, }
 }

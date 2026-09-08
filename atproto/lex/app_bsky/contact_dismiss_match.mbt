@@ -22,7 +22,7 @@ pub fn ContactDismissMatchInput::from_lex(
   let subject = @data.require_object(rest, "subject", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Did::parse)
   })
-  { subject, extra: rest }
+  { subject, extra: rest, }
 }
 
 ///|
@@ -38,7 +38,7 @@ pub fn ContactDismissMatchInput::new(
   subject~ : @syntax.Did,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ContactDismissMatchInput {
-  { subject, extra }
+  { subject, extra, }
 }
 
 ///|
@@ -57,7 +57,7 @@ pub fn ContactDismissMatchOutput::from_lex(
 ) -> ContactDismissMatchOutput raise @data.DecodeError {
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
-  { extra: rest }
+  { extra: rest, }
 }
 
 ///|

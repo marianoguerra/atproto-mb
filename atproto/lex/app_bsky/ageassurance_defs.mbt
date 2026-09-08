@@ -384,7 +384,7 @@ pub fn AgeassuranceState::from_lex(
     path~,
     AgeassuranceAccess::from_lex,
   )
-  { last_initiated_at, status, access, extra: rest }
+  { last_initiated_at, status, access, extra: rest, }
 }
 
 ///|
@@ -406,7 +406,7 @@ pub fn AgeassuranceState::new(
   last_initiated_at? : @syntax.Datetime,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AgeassuranceState {
-  { status, access, last_initiated_at, extra }
+  { status, access, last_initiated_at, extra, }
 }
 
 ///|
@@ -432,7 +432,7 @@ pub fn AgeassuranceStateMetadata::from_lex(
     v,
     p,
   ) => @data.expect_format(v, p, @syntax.Datetime::parse))
-  { account_created_at, extra: rest }
+  { account_created_at, extra: rest, }
 }
 
 ///|
@@ -450,7 +450,7 @@ pub fn AgeassuranceStateMetadata::new(
   account_created_at? : @syntax.Datetime,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AgeassuranceStateMetadata {
-  { account_created_at, extra }
+  { account_created_at, extra, }
 }
 
 ///|
@@ -473,7 +473,7 @@ pub fn AgeassuranceConfig::from_lex(
   let regions = @data.require_object(rest, "regions", path~, (v, p) => {
     @data.expect_array(v, p, AgeassuranceConfigRegion::from_lex)
   })
-  { regions, extra: rest }
+  { regions, extra: rest, }
 }
 
 ///|
@@ -489,7 +489,7 @@ pub fn AgeassuranceConfig::new(
   regions~ : Array[AgeassuranceConfigRegion],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AgeassuranceConfig {
-  { regions, extra }
+  { regions, extra, }
 }
 
 ///|
@@ -635,7 +635,7 @@ pub fn AgeassuranceConfigRegionRuleDefault::from_lex(
     path~,
     AgeassuranceAccess::from_lex,
   )
-  { access, extra: rest }
+  { access, extra: rest, }
 }
 
 ///|
@@ -653,7 +653,7 @@ pub fn AgeassuranceConfigRegionRuleDefault::new(
   access~ : AgeassuranceAccess,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AgeassuranceConfigRegionRuleDefault {
-  { access, extra }
+  { access, extra, }
 }
 
 ///|
@@ -683,7 +683,7 @@ pub fn AgeassuranceConfigRegionRuleIfDeclaredOverAge::from_lex(
     path~,
     AgeassuranceAccess::from_lex,
   )
-  { age, access, extra: rest }
+  { age, access, extra: rest, }
 }
 
 ///|
@@ -703,7 +703,7 @@ pub fn AgeassuranceConfigRegionRuleIfDeclaredOverAge::new(
   access~ : AgeassuranceAccess,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AgeassuranceConfigRegionRuleIfDeclaredOverAge {
-  { age, access, extra }
+  { age, access, extra, }
 }
 
 ///|
@@ -733,7 +733,7 @@ pub fn AgeassuranceConfigRegionRuleIfDeclaredUnderAge::from_lex(
     path~,
     AgeassuranceAccess::from_lex,
   )
-  { age, access, extra: rest }
+  { age, access, extra: rest, }
 }
 
 ///|
@@ -753,7 +753,7 @@ pub fn AgeassuranceConfigRegionRuleIfDeclaredUnderAge::new(
   access~ : AgeassuranceAccess,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AgeassuranceConfigRegionRuleIfDeclaredUnderAge {
-  { age, access, extra }
+  { age, access, extra, }
 }
 
 ///|
@@ -783,7 +783,7 @@ pub fn AgeassuranceConfigRegionRuleIfAssuredOverAge::from_lex(
     path~,
     AgeassuranceAccess::from_lex,
   )
-  { age, access, extra: rest }
+  { age, access, extra: rest, }
 }
 
 ///|
@@ -803,7 +803,7 @@ pub fn AgeassuranceConfigRegionRuleIfAssuredOverAge::new(
   access~ : AgeassuranceAccess,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AgeassuranceConfigRegionRuleIfAssuredOverAge {
-  { age, access, extra }
+  { age, access, extra, }
 }
 
 ///|
@@ -833,7 +833,7 @@ pub fn AgeassuranceConfigRegionRuleIfAssuredUnderAge::from_lex(
     path~,
     AgeassuranceAccess::from_lex,
   )
-  { age, access, extra: rest }
+  { age, access, extra: rest, }
 }
 
 ///|
@@ -853,7 +853,7 @@ pub fn AgeassuranceConfigRegionRuleIfAssuredUnderAge::new(
   access~ : AgeassuranceAccess,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AgeassuranceConfigRegionRuleIfAssuredUnderAge {
-  { age, access, extra }
+  { age, access, extra, }
 }
 
 ///|
@@ -885,7 +885,7 @@ pub fn AgeassuranceConfigRegionRuleIfAccountNewerThan::from_lex(
     path~,
     AgeassuranceAccess::from_lex,
   )
-  { date, access, extra: rest }
+  { date, access, extra: rest, }
 }
 
 ///|
@@ -905,7 +905,7 @@ pub fn AgeassuranceConfigRegionRuleIfAccountNewerThan::new(
   access~ : AgeassuranceAccess,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AgeassuranceConfigRegionRuleIfAccountNewerThan {
-  { date, access, extra }
+  { date, access, extra, }
 }
 
 ///|
@@ -937,7 +937,7 @@ pub fn AgeassuranceConfigRegionRuleIfAccountOlderThan::from_lex(
     path~,
     AgeassuranceAccess::from_lex,
   )
-  { date, access, extra: rest }
+  { date, access, extra: rest, }
 }
 
 ///|
@@ -957,7 +957,7 @@ pub fn AgeassuranceConfigRegionRuleIfAccountOlderThan::new(
   access~ : AgeassuranceAccess,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AgeassuranceConfigRegionRuleIfAccountOlderThan {
-  { date, access, extra }
+  { date, access, extra, }
 }
 
 ///|

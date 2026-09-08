@@ -212,7 +212,7 @@ pub fn NotificationPutPreferencesV2Output::from_lex(
     path~,
     NotificationPreferences::from_lex,
   )
-  { preferences, extra: rest }
+  { preferences, extra: rest, }
 }
 
 ///|
@@ -230,5 +230,5 @@ pub fn NotificationPutPreferencesV2Output::new(
   preferences~ : NotificationPreferences,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationPutPreferencesV2Output {
-  { preferences, extra }
+  { preferences, extra, }
 }

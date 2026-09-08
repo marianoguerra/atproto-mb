@@ -38,7 +38,7 @@ pub fn UnspeccedSearchActorsSkeletonParams::from_lex(
   let typeahead = @data.take_bool(rest, "typeahead")
   let limit = @data.take_int(rest, "limit")
   let cursor = @data.take_string(rest, "cursor")
-  { q, viewer, typeahead, limit, cursor, extra: rest }
+  { q, viewer, typeahead, limit, cursor, extra: rest, }
 }
 
 ///|
@@ -68,7 +68,7 @@ pub fn UnspeccedSearchActorsSkeletonParams::new(
   cursor? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedSearchActorsSkeletonParams {
-  { q, viewer, typeahead, limit, cursor, extra }
+  { q, viewer, typeahead, limit, cursor, extra, }
 }
 
 ///|
@@ -98,7 +98,7 @@ pub fn UnspeccedSearchActorsSkeletonOutput::from_lex(
   let actors = @data.require_object(rest, "actors", path~, (v, p) => {
     @data.expect_array(v, p, UnspeccedSkeletonSearchActor::from_lex)
   })
-  { cursor, hits_total, actors, extra: rest }
+  { cursor, hits_total, actors, extra: rest, }
 }
 
 ///|
@@ -122,7 +122,7 @@ pub fn UnspeccedSearchActorsSkeletonOutput::new(
   hits_total? : Int64,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedSearchActorsSkeletonOutput {
-  { actors, cursor, hits_total, extra }
+  { actors, cursor, hits_total, extra, }
 }
 
 ///|

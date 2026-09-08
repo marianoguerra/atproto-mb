@@ -31,8 +31,8 @@ pub(all) struct Namespace {
 pub let namespaces : Array[Namespace] = [
   // com.atproto first: it references nothing in app.bsky, so it can be
   // generated and checked on its own.
-  { prefix: "com.atproto", package_name: "com_atproto" },
-  { prefix: "app.bsky", package_name: "app_bsky" },
+  { prefix: "com.atproto", package_name: "com_atproto", },
+  { prefix: "app.bsky", package_name: "app_bsky", },
 ]
 
 ///|

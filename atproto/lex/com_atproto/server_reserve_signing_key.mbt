@@ -22,7 +22,7 @@ pub fn ServerReserveSigningKeyInput::from_lex(
   let did = @data.take_object(rest, "did", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Did::parse)
   })
-  { did, extra: rest }
+  { did, extra: rest, }
 }
 
 ///|
@@ -38,7 +38,7 @@ pub fn ServerReserveSigningKeyInput::new(
   did? : @syntax.Did,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ServerReserveSigningKeyInput {
-  { did, extra }
+  { did, extra, }
 }
 
 ///|
@@ -61,7 +61,7 @@ pub fn ServerReserveSigningKeyOutput::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let signing_key = @data.require_string(rest, "signingKey", path~)
-  { signing_key, extra: rest }
+  { signing_key, extra: rest, }
 }
 
 ///|
@@ -77,5 +77,5 @@ pub fn ServerReserveSigningKeyOutput::new(
   signing_key~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ServerReserveSigningKeyOutput {
-  { signing_key, extra }
+  { signing_key, extra, }
 }

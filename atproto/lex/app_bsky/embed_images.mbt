@@ -20,7 +20,7 @@ pub fn EmbedImages::from_lex(
   let images = @data.require_object(rest, "images", path~, (v, p) => {
     @data.expect_array(v, p, EmbedImagesImage::from_lex)
   })
-  { images, extra: rest }
+  { images, extra: rest, }
 }
 
 ///|
@@ -36,7 +36,7 @@ pub fn EmbedImages::new(
   images~ : Array[EmbedImagesImage],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedImages {
-  { images, extra }
+  { images, extra, }
 }
 
 ///|
@@ -70,7 +70,7 @@ pub fn EmbedImagesImage::from_lex(
     path~,
     EmbedAspectRatio::from_lex,
   )
-  { image, alt, aspect_ratio, extra: rest }
+  { image, alt, aspect_ratio, extra: rest, }
 }
 
 ///|
@@ -90,7 +90,7 @@ pub fn EmbedImagesImage::new(
   aspect_ratio? : EmbedAspectRatio,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedImagesImage {
-  { image, alt, aspect_ratio, extra }
+  { image, alt, aspect_ratio, extra, }
 }
 
 ///|
@@ -112,7 +112,7 @@ pub fn EmbedImagesView::from_lex(
   let images = @data.require_object(rest, "images", path~, (v, p) => {
     @data.expect_array(v, p, EmbedImagesViewImage::from_lex)
   })
-  { images, extra: rest }
+  { images, extra: rest, }
 }
 
 ///|
@@ -128,7 +128,7 @@ pub fn EmbedImagesView::new(
   images~ : Array[EmbedImagesViewImage],
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedImagesView {
-  { images, extra }
+  { images, extra, }
 }
 
 ///|
@@ -170,7 +170,7 @@ pub fn EmbedImagesViewImage::from_lex(
     path~,
     EmbedAspectRatio::from_lex,
   )
-  { thumb, fullsize, alt, aspect_ratio, extra: rest }
+  { thumb, fullsize, alt, aspect_ratio, extra: rest, }
 }
 
 ///|
@@ -192,5 +192,5 @@ pub fn EmbedImagesViewImage::new(
   aspect_ratio? : EmbedAspectRatio,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedImagesViewImage {
-  { thumb, fullsize, alt, aspect_ratio, extra }
+  { thumb, fullsize, alt, aspect_ratio, extra, }
 }

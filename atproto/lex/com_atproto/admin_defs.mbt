@@ -21,7 +21,7 @@ pub fn AdminStatusAttr::from_lex(
   rest.remove("$type") |> ignore
   let applied = @data.require_bool(rest, "applied", path~)
   let ref_ = @data.take_string(rest, "ref")
-  { applied, ref_, extra: rest }
+  { applied, ref_, extra: rest, }
 }
 
 ///|
@@ -39,7 +39,7 @@ pub fn AdminStatusAttr::new(
   ref_? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AdminStatusAttr {
-  { applied, ref_, extra }
+  { applied, ref_, extra, }
 }
 
 ///|
@@ -214,7 +214,7 @@ pub fn AdminRepoRef::from_lex(
   let did = @data.require_object(rest, "did", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Did::parse)
   })
-  { did, extra: rest }
+  { did, extra: rest, }
 }
 
 ///|
@@ -230,7 +230,7 @@ pub fn AdminRepoRef::new(
   did~ : @syntax.Did,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AdminRepoRef {
-  { did, extra }
+  { did, extra, }
 }
 
 ///|
@@ -261,7 +261,7 @@ pub fn AdminRepoBlobRef::from_lex(
   let record_uri = @data.take_object(rest, "recordUri", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.AtUri::parse)
   })
-  { did, cid, record_uri, extra: rest }
+  { did, cid, record_uri, extra: rest, }
 }
 
 ///|
@@ -283,7 +283,7 @@ pub fn AdminRepoBlobRef::new(
   record_uri? : @syntax.AtUri,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AdminRepoBlobRef {
-  { did, cid, record_uri, extra }
+  { did, cid, record_uri, extra, }
 }
 
 ///|
@@ -305,7 +305,7 @@ pub fn AdminThreatSignature::from_lex(
   rest.remove("$type") |> ignore
   let property = @data.require_string(rest, "property", path~)
   let value = @data.require_string(rest, "value", path~)
-  { property, value, extra: rest }
+  { property, value, extra: rest, }
 }
 
 ///|
@@ -323,5 +323,5 @@ pub fn AdminThreatSignature::new(
   value~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> AdminThreatSignature {
-  { property, value, extra }
+  { property, value, extra, }
 }

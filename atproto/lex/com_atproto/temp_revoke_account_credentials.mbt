@@ -21,7 +21,7 @@ pub fn TempRevokeAccountCredentialsInput::from_lex(
   let account = @data.require_object(rest, "account", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.AtIdentifier::parse)
   })
-  { account, extra: rest }
+  { account, extra: rest, }
 }
 
 ///|
@@ -37,5 +37,5 @@ pub fn TempRevokeAccountCredentialsInput::new(
   account~ : @syntax.AtIdentifier,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> TempRevokeAccountCredentialsInput {
-  { account, extra }
+  { account, extra, }
 }

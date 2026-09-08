@@ -25,7 +25,7 @@ pub fn FeedSendInteractionsInput::from_lex(
   let interactions = @data.require_object(rest, "interactions", path~, (v, p) => {
     @data.expect_array(v, p, FeedInteraction::from_lex)
   })
-  { feed, interactions, extra: rest }
+  { feed, interactions, extra: rest, }
 }
 
 ///|
@@ -47,7 +47,7 @@ pub fn FeedSendInteractionsInput::new(
   feed? : @syntax.AtUri,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> FeedSendInteractionsInput {
-  { interactions, feed, extra }
+  { interactions, feed, extra, }
 }
 
 ///|
@@ -66,7 +66,7 @@ pub fn FeedSendInteractionsOutput::from_lex(
 ) -> FeedSendInteractionsOutput raise @data.DecodeError {
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
-  { extra: rest }
+  { extra: rest, }
 }
 
 ///|

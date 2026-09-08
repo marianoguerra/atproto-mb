@@ -79,7 +79,7 @@ pub fn ModerationCreateReportInput::from_lex(
     path~,
     ModerationCreateReportModTool::from_lex,
   )
-  { reason_type, reason, subject, mod_tool, extra: rest }
+  { reason_type, reason, subject, mod_tool, extra: rest, }
 }
 
 ///|
@@ -101,7 +101,7 @@ pub fn ModerationCreateReportInput::new(
   mod_tool? : ModerationCreateReportModTool,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ModerationCreateReportInput {
-  { reason_type, subject, reason, mod_tool, extra }
+  { reason_type, subject, reason, mod_tool, extra, }
 }
 
 ///|
@@ -149,7 +149,7 @@ pub fn ModerationCreateReportOutput::from_lex(
   let created_at = @data.require_object(rest, "createdAt", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Datetime::parse)
   })
-  { id, reason_type, reason, subject, reported_by, created_at, extra: rest }
+  { id, reason_type, reason, subject, reported_by, created_at, extra: rest, }
 }
 
 ///|
@@ -175,7 +175,7 @@ pub fn ModerationCreateReportOutput::new(
   reason? : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ModerationCreateReportOutput {
-  { id, reason_type, subject, reported_by, created_at, reason, extra }
+  { id, reason_type, subject, reported_by, created_at, reason, extra, }
 }
 
 ///|
@@ -200,7 +200,7 @@ pub fn ModerationCreateReportModTool::from_lex(
   rest.remove("$type") |> ignore
   let name = @data.require_string(rest, "name", path~)
   let meta = @data.take_lex(rest, "meta")
-  { name, meta, extra: rest }
+  { name, meta, extra: rest, }
 }
 
 ///|
@@ -218,5 +218,5 @@ pub fn ModerationCreateReportModTool::new(
   meta? : @data.LexValue,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ModerationCreateReportModTool {
-  { name, meta, extra }
+  { name, meta, extra, }
 }

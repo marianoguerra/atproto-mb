@@ -21,7 +21,7 @@ pub fn GraphUnmuteThreadInput::from_lex(
   let root = @data.require_object(rest, "root", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.AtUri::parse)
   })
-  { root, extra: rest }
+  { root, extra: rest, }
 }
 
 ///|
@@ -37,5 +37,5 @@ pub fn GraphUnmuteThreadInput::new(
   root~ : @syntax.AtUri,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> GraphUnmuteThreadInput {
-  { root, extra }
+  { root, extra, }
 }

@@ -19,7 +19,7 @@ pub fn ServerRequestPasswordResetInput::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let email = @data.require_string(rest, "email", path~)
-  { email, extra: rest }
+  { email, extra: rest, }
 }
 
 ///|
@@ -35,5 +35,5 @@ pub fn ServerRequestPasswordResetInput::new(
   email~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ServerRequestPasswordResetInput {
-  { email, extra }
+  { email, extra, }
 }

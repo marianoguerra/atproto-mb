@@ -105,7 +105,7 @@ pub fn NotificationListNotificationsParams::from_lex(
   let seen_at = @data.take_object(rest, "seenAt", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Datetime::parse)
   })
-  { reasons, limit, priority, cursor, seen_at, extra: rest }
+  { reasons, limit, priority, cursor, seen_at, extra: rest, }
 }
 
 ///|
@@ -135,7 +135,7 @@ pub fn NotificationListNotificationsParams::new(
   seen_at? : @syntax.Datetime,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationListNotificationsParams {
-  { reasons, limit, priority, cursor, seen_at, extra }
+  { reasons, limit, priority, cursor, seen_at, extra, }
 }
 
 ///|
@@ -171,7 +171,7 @@ pub fn NotificationListNotificationsOutput::from_lex(
   let seen_at = @data.take_object(rest, "seenAt", path~, (v, p) => {
     @data.expect_format(v, p, @syntax.Datetime::parse)
   })
-  { cursor, notifications, priority, seen_at, extra: rest }
+  { cursor, notifications, priority, seen_at, extra: rest, }
 }
 
 ///|
@@ -199,7 +199,7 @@ pub fn NotificationListNotificationsOutput::new(
   seen_at? : @syntax.Datetime,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationListNotificationsOutput {
-  { notifications, cursor, priority, seen_at, extra }
+  { notifications, cursor, priority, seen_at, extra, }
 }
 
 ///|

@@ -19,7 +19,7 @@ pub fn ServerRevokeAppPasswordInput::from_lex(
   let rest = @data.object_fields(value, path~)
   rest.remove("$type") |> ignore
   let name = @data.require_string(rest, "name", path~)
-  { name, extra: rest }
+  { name, extra: rest, }
 }
 
 ///|
@@ -35,5 +35,5 @@ pub fn ServerRevokeAppPasswordInput::new(
   name~ : String,
   extra? : Map[String, @data.LexValue] = Map([]),
 ) -> ServerRevokeAppPasswordInput {
-  { name, extra }
+  { name, extra, }
 }
