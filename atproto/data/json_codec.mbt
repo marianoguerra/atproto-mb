@@ -21,7 +21,7 @@ fn of_json(json : Json, path : String) -> LexValue raise DecodeError {
     String(s) => Str(s)
     Number(value, repr~) => Int(integer_of(value, repr, path))
     Array(items) => {
-      let out = Array::new(capacity=items.length())
+      let out = Array(capacity=items.length())
       for i, item in items {
         out.push(of_json(item, index_path(path, i)))
       }

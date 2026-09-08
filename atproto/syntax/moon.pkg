@@ -12,7 +12,3 @@
 // their input and one who is told "does not match" cannot.
 import {
 }
-
-import {
-  "moonbitlang/core/test",
-} for "test"

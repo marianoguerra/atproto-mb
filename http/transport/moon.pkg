@@ -8,7 +8,6 @@ import {
   "marianoguerra/atproto/xrpc",
   "moonbitlang/async/http",
   "moonbitlang/async/tls",
-  "moonbitlang/core/encoding/utf8",
 }
 
 supported_targets = "+native"

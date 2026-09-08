@@ -16,10 +16,6 @@ import {
   "marianoguerra/atproto/xrpc",
 }
 
-import {
-  "moonbitlang/core/test",
-} for "test"
-
 // -92 is `fragile_catch_all`, and it fires on ONE handler here:
 // `refresh_session` inspects the failure before re-raising it, because an
 // XRPC refusal means this session is dead and a network failure does not.

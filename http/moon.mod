@@ -29,5 +29,5 @@ description = "Native HTTP transport for marianoguerra/atproto, over moonbitlang
 
 import {
   "marianoguerra/atproto@0.1.1",
-  "moonbitlang/async@0.21.0",
+  "moonbitlang/async@0.21.3",
 }

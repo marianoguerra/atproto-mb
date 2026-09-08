@@ -84,7 +84,7 @@ pub fn[T] expect_array(
   guard value.as_array() is Some(items) else {
     raise DecodeError(path~, reason="expected array, got \{value.kind()}")
   }
-  let out = Array::new(capacity=items.length())
+  let out = Array(capacity=items.length())
   for i, item in items {
     out.push(parse(item, index_path(path, i)))
   }

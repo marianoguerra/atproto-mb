@@ -13,7 +13,3 @@ import {
   "marianoguerra/atproto/data",
   "marianoguerra/atproto/syntax",
 }
-
-import {
-  "moonbitlang/core/test",
-} for "test"
