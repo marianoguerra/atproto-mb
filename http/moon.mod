@@ -13,7 +13,7 @@
 
 name = "marianoguerra/atproto-http"
 
-version = "0.1.1"
+version = "0.1.2"
 
 readme = "README.md"
 
@@ -28,6 +28,6 @@ preferred_target = "native"
 description = "Native HTTP transport for marianoguerra/atproto, over moonbitlang/async. Implements @xrpc.Transport; native target only."
 
 import {
-  "marianoguerra/atproto@0.1.1",
+  "marianoguerra/atproto@0.1.2",
   "moonbitlang/async@0.21.3",
 }

@@ -1,6 +1,44 @@
 # Changelog
 
-## 0.1.0 — unreleased
+## 0.1.2
+
+`marianoguerra/atproto` and `marianoguerra/atproto-http`, versioned and released
+together, as always.
+
+### Changed
+
+`moonbitlang/async` 0.21.0 → 0.21.3 and `moonbitlang/x` 0.4.49 → 0.5.1. Both are
+source-compatible; nothing changed to take them. Neither reaches a consumer of
+`marianoguerra/atproto`, which still depends on nothing outside
+`moonbitlang/core` and still builds on wasm, wasm-gc, js and native.
+
+The tree is formatted by the current `moon fmt`, which writes a trailing comma
+into single-line record literals. Mechanical, and confined to whitespace.
+
+### Fixed
+
+The warnings the current toolchain raises: `Array::new(capacity=)` →
+`Array(capacity=)` at three sites in `@data`, seven unused
+`moonbitlang/core/test` imports, and an unused `utf8` import in
+`@atproto-http/transport`. `just check` is clean under `--deny-warn` again.
+
+No public API moved — every `.mbti` is unchanged. 177 tests pass.
+
+## 0.1.1
+
+### Changed
+
+Came forward to `moonbitlang/async` 0.21.0. `@http` keys headers by
+`CaseInsensitiveString` now, and since `@xrpc`'s request and response types are
+transport-neutral and cannot name that type, `@atproto-http/transport` is where
+the two spellings meet: requests are built in the wire's, responses come back
+down to the lowercased plain map the error taxonomy reads `retry-after` and
+`content-type` through.
+
+`StringBuilder::new()` → `StringBuilder()` throughout, following the toolchain's
+deprecation.
+
+## 0.1.0
 
 First release. `marianoguerra/atproto` and `marianoguerra/atproto-http`, versioned
 and released together.
