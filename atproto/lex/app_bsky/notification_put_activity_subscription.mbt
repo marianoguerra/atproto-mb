@@ -14,6 +14,16 @@ pub(all) struct NotificationPutActivitySubscriptionInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationPutActivitySubscriptionInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationPutActivitySubscriptionInput with Debug::{to_repr}
+
+///|
 pub fn NotificationPutActivitySubscriptionInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -47,7 +57,7 @@ pub fn NotificationPutActivitySubscriptionInput::to_lex(
 pub fn NotificationPutActivitySubscriptionInput::new(
   subject~ : @syntax.Did,
   activity_subscription~ : NotificationActivitySubscription,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationPutActivitySubscriptionInput {
   { subject, activity_subscription, extra, }
 }
@@ -63,6 +73,16 @@ pub(all) struct NotificationPutActivitySubscriptionOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationPutActivitySubscriptionOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationPutActivitySubscriptionOutput with Debug::{to_repr}
 
 ///|
 pub fn NotificationPutActivitySubscriptionOutput::from_lex(
@@ -100,7 +120,7 @@ pub fn NotificationPutActivitySubscriptionOutput::to_lex(
 pub fn NotificationPutActivitySubscriptionOutput::new(
   subject~ : @syntax.Did,
   activity_subscription? : NotificationActivitySubscription,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationPutActivitySubscriptionOutput {
   { subject, activity_subscription, extra, }
 }

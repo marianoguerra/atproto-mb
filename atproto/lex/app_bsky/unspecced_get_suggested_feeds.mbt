@@ -12,6 +12,16 @@ pub(all) struct UnspeccedGetSuggestedFeedsParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetSuggestedFeedsParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetSuggestedFeedsParams with Debug::{to_repr}
+
+///|
 pub fn UnspeccedGetSuggestedFeedsParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -33,7 +43,7 @@ pub fn UnspeccedGetSuggestedFeedsParams::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `UnspeccedGetSuggestedFeedsParams`.
 pub fn UnspeccedGetSuggestedFeedsParams::new(
   limit? : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestedFeedsParams {
   { limit, extra, }
 }
@@ -47,6 +57,16 @@ pub(all) struct UnspeccedGetSuggestedFeedsOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetSuggestedFeedsOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetSuggestedFeedsOutput with Debug::{to_repr}
 
 ///|
 pub fn UnspeccedGetSuggestedFeedsOutput::from_lex(
@@ -72,7 +92,7 @@ pub fn UnspeccedGetSuggestedFeedsOutput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `UnspeccedGetSuggestedFeedsOutput`.
 pub fn UnspeccedGetSuggestedFeedsOutput::new(
   feeds~ : Array[FeedGeneratorView],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestedFeedsOutput {
   { feeds, extra, }
 }

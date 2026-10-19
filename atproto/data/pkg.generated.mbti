@@ -29,7 +29,7 @@ pub fn field_path(String, String) -> String
 
 pub fn fields_of(Map[String, LexValue]) -> Map[String, LexValue]
 
-pub fn index_path(String, Int) -> String
+pub fn index_path(String, Int32) -> String
 
 pub fn merge_extra(Map[String, LexValue], Map[String, LexValue]) -> LexValue
 
@@ -100,6 +100,7 @@ pub(all) suberror DecodeError {
 pub fn DecodeError::describe_error(Self) -> String
 pub fn DecodeError::path(Self) -> String
 pub fn DecodeError::reason(Self) -> String
+pub fn DecodeError::to_string(Self) -> String
 pub impl Show for DecodeError
 
 // Types and methods

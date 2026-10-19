@@ -16,6 +16,16 @@ pub(all) struct SyncGetRecordParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncGetRecordParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncGetRecordParams with Debug::{to_repr}
+
+///|
 pub fn SyncGetRecordParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -49,7 +59,7 @@ pub fn SyncGetRecordParams::new(
   did~ : @syntax.Did,
   collection~ : @syntax.Nsid,
   rkey~ : @syntax.RecordKey,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncGetRecordParams {
   { did, collection, rkey, extra, }
 }

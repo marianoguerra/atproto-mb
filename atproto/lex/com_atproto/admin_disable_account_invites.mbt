@@ -14,6 +14,16 @@ pub(all) struct AdminDisableAccountInvitesInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminDisableAccountInvitesInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminDisableAccountInvitesInput with Debug::{to_repr}
+
+///|
 pub fn AdminDisableAccountInvitesInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -40,7 +50,7 @@ pub fn AdminDisableAccountInvitesInput::to_lex(self : Self) -> @data.LexValue {
 pub fn AdminDisableAccountInvitesInput::new(
   account~ : @syntax.Did,
   note? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AdminDisableAccountInvitesInput {
   { account, note, extra, }
 }

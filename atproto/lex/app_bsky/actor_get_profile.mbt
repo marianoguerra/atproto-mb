@@ -13,6 +13,16 @@ pub(all) struct ActorGetProfileParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorGetProfileParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorGetProfileParams with Debug::{to_repr}
+
+///|
 pub fn ActorGetProfileParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -36,7 +46,7 @@ pub fn ActorGetProfileParams::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ActorGetProfileParams`.
 pub fn ActorGetProfileParams::new(
   actor~ : @syntax.AtIdentifier,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorGetProfileParams {
   { actor, extra, }
 }

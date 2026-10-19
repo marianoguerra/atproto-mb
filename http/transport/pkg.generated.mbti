@@ -17,7 +17,9 @@ pub struct HttpTransport {
   trust : @tls.TrustedRoot?
   proxy : @http.Client?
 }
+pub fn HttpTransport::describe(Self) -> String
 pub fn HttpTransport::new(description? : String, trust? : @tls.TrustedRoot, proxy? : @http.Client) -> Self
+pub async fn HttpTransport::send(Self, @xrpc.HttpRequest) -> @xrpc.HttpResponse
 pub impl @xrpc.Transport for HttpTransport
 
 // Type aliases

@@ -13,6 +13,16 @@ pub(all) struct FeedGetSuggestedFeedsParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetSuggestedFeedsParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetSuggestedFeedsParams with Debug::{to_repr}
+
+///|
 pub fn FeedGetSuggestedFeedsParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -37,7 +47,7 @@ pub fn FeedGetSuggestedFeedsParams::to_lex(self : Self) -> @data.LexValue {
 pub fn FeedGetSuggestedFeedsParams::new(
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetSuggestedFeedsParams {
   { limit, cursor, extra, }
 }
@@ -52,6 +62,16 @@ pub(all) struct FeedGetSuggestedFeedsOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetSuggestedFeedsOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetSuggestedFeedsOutput with Debug::{to_repr}
 
 ///|
 pub fn FeedGetSuggestedFeedsOutput::from_lex(
@@ -80,7 +100,7 @@ pub fn FeedGetSuggestedFeedsOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn FeedGetSuggestedFeedsOutput::new(
   feeds~ : Array[FeedGeneratorView],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetSuggestedFeedsOutput {
   { feeds, cursor, extra, }
 }

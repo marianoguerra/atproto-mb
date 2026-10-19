@@ -12,6 +12,16 @@ pub(all) struct GraphGetStarterPacksParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetStarterPacksParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetStarterPacksParams with Debug::{to_repr}
+
+///|
 pub fn GraphGetStarterPacksParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -39,7 +49,7 @@ pub fn GraphGetStarterPacksParams::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `GraphGetStarterPacksParams`.
 pub fn GraphGetStarterPacksParams::new(
   uris~ : Array[@syntax.AtUri],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetStarterPacksParams {
   { uris, extra, }
 }
@@ -54,6 +64,16 @@ pub(all) struct GraphGetStarterPacksOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetStarterPacksOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetStarterPacksOutput with Debug::{to_repr}
 
 ///|
 pub fn GraphGetStarterPacksOutput::from_lex(
@@ -81,7 +101,7 @@ pub fn GraphGetStarterPacksOutput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `GraphGetStarterPacksOutput`.
 pub fn GraphGetStarterPacksOutput::new(
   starter_packs~ : Array[GraphStarterPackViewBasic],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetStarterPacksOutput {
   { starter_packs, extra, }
 }

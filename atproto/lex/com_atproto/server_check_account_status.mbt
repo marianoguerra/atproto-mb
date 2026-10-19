@@ -28,6 +28,16 @@ pub(all) struct ServerCheckAccountStatusOutput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerCheckAccountStatusOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerCheckAccountStatusOutput with Debug::{to_repr}
+
+///|
 pub fn ServerCheckAccountStatusOutput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -90,7 +100,7 @@ pub fn ServerCheckAccountStatusOutput::new(
   private_state_values~ : Int64,
   expected_blobs~ : Int64,
   imported_blobs~ : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerCheckAccountStatusOutput {
   {
     activated,

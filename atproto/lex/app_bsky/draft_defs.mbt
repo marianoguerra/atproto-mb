@@ -12,6 +12,16 @@ pub(all) enum DraftDraftEmbedGalleryItemsUnion {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftDraftEmbedGalleryItemsUnion with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftDraftEmbedGalleryItemsUnion with Debug::{to_repr}
+
+///|
 pub fn DraftDraftEmbedGalleryItemsUnion::from_lex(
   value : @data.LexValue,
   path : String,
@@ -46,6 +56,16 @@ pub(all) struct DraftDraftWithId {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftDraftWithId with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftDraftWithId with Debug::{to_repr}
+
+///|
 pub fn DraftDraftWithId::from_lex(
   value : @data.LexValue,
   path : String,
@@ -72,7 +92,7 @@ pub fn DraftDraftWithId::to_lex(self : Self) -> @data.LexValue {
 pub fn DraftDraftWithId::new(
   id~ : @syntax.Tid,
   draft~ : DraftDraft,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> DraftDraftWithId {
   { id, draft, extra, }
 }
@@ -106,6 +126,16 @@ pub(all) struct DraftDraft {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftDraft with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftDraft with Debug::{to_repr}
 
 ///|
 pub fn DraftDraft::from_lex(
@@ -193,7 +223,7 @@ pub fn DraftDraft::new(
   threadgate_allow? : Array[
     ActorPostInteractionSettingsPrefThreadgateAllowRulesUnion,
   ],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> DraftDraft {
   {
     posts,
@@ -228,6 +258,16 @@ pub(all) struct DraftDraftPost {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftDraftPost with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftDraftPost with Debug::{to_repr}
 
 ///|
 pub fn DraftDraftPost::from_lex(
@@ -304,7 +344,7 @@ pub fn DraftDraftPost::new(
   embed_videos? : Array[DraftDraftEmbedVideo],
   embed_externals? : Array[DraftDraftEmbedExternal],
   embed_records? : Array[DraftDraftEmbedRecord],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> DraftDraftPost {
   {
     text,
@@ -335,6 +375,16 @@ pub(all) struct DraftDraftView {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftDraftView with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftDraftView with Debug::{to_repr}
 
 ///|
 pub fn DraftDraftView::from_lex(
@@ -373,7 +423,7 @@ pub fn DraftDraftView::new(
   draft~ : DraftDraft,
   created_at~ : @syntax.Datetime,
   updated_at~ : @syntax.Datetime,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> DraftDraftView {
   { id, draft, created_at, updated_at, extra, }
 }
@@ -388,6 +438,16 @@ pub(all) struct DraftDraftEmbedLocalRef {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftDraftEmbedLocalRef with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftDraftEmbedLocalRef with Debug::{to_repr}
 
 ///|
 pub fn DraftDraftEmbedLocalRef::from_lex(
@@ -411,7 +471,7 @@ pub fn DraftDraftEmbedLocalRef::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `DraftDraftEmbedLocalRef`.
 pub fn DraftDraftEmbedLocalRef::new(
   path~ : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> DraftDraftEmbedLocalRef {
   { path, extra, }
 }
@@ -425,6 +485,16 @@ pub(all) struct DraftDraftEmbedCaption {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftDraftEmbedCaption with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftDraftEmbedCaption with Debug::{to_repr}
 
 ///|
 pub fn DraftDraftEmbedCaption::from_lex(
@@ -453,7 +523,7 @@ pub fn DraftDraftEmbedCaption::to_lex(self : Self) -> @data.LexValue {
 pub fn DraftDraftEmbedCaption::new(
   lang~ : @syntax.Language,
   content~ : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> DraftDraftEmbedCaption {
   { lang, content, extra, }
 }
@@ -466,6 +536,16 @@ pub(all) struct DraftDraftEmbedGallery {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftDraftEmbedGallery with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftDraftEmbedGallery with Debug::{to_repr}
 
 ///|
 pub fn DraftDraftEmbedGallery::from_lex(
@@ -494,7 +574,7 @@ pub fn DraftDraftEmbedGallery::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `DraftDraftEmbedGallery`.
 pub fn DraftDraftEmbedGallery::new(
   items~ : DraftDraftEmbedGalleryItems,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> DraftDraftEmbedGallery {
   { items, extra, }
 }
@@ -532,6 +612,16 @@ pub(all) struct DraftDraftEmbedImage {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftDraftEmbedImage with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftDraftEmbedImage with Debug::{to_repr}
+
+///|
 pub fn DraftDraftEmbedImage::from_lex(
   value : @data.LexValue,
   path : String,
@@ -561,7 +651,7 @@ pub fn DraftDraftEmbedImage::to_lex(self : Self) -> @data.LexValue {
 pub fn DraftDraftEmbedImage::new(
   local_ref~ : DraftDraftEmbedLocalRef,
   alt? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> DraftDraftEmbedImage {
   { local_ref, alt, extra, }
 }
@@ -577,6 +667,16 @@ pub(all) struct DraftDraftEmbedVideo {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftDraftEmbedVideo with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftDraftEmbedVideo with Debug::{to_repr}
 
 ///|
 pub fn DraftDraftEmbedVideo::from_lex(
@@ -615,7 +715,7 @@ pub fn DraftDraftEmbedVideo::new(
   local_ref~ : DraftDraftEmbedLocalRef,
   alt? : String,
   captions? : Array[DraftDraftEmbedCaption],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> DraftDraftEmbedVideo {
   { local_ref, alt, captions, extra, }
 }
@@ -628,6 +728,16 @@ pub(all) struct DraftDraftEmbedExternal {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftDraftEmbedExternal with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftDraftEmbedExternal with Debug::{to_repr}
 
 ///|
 pub fn DraftDraftEmbedExternal::from_lex(
@@ -653,7 +763,7 @@ pub fn DraftDraftEmbedExternal::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `DraftDraftEmbedExternal`.
 pub fn DraftDraftEmbedExternal::new(
   uri~ : @syntax.Uri,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> DraftDraftEmbedExternal {
   { uri, extra, }
 }
@@ -666,6 +776,16 @@ pub(all) struct DraftDraftEmbedRecord {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftDraftEmbedRecord with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftDraftEmbedRecord with Debug::{to_repr}
 
 ///|
 pub fn DraftDraftEmbedRecord::from_lex(
@@ -694,7 +814,7 @@ pub fn DraftDraftEmbedRecord::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `DraftDraftEmbedRecord`.
 pub fn DraftDraftEmbedRecord::new(
   record~ : @com_atproto.RepoStrongRef,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> DraftDraftEmbedRecord {
   { record, extra, }
 }

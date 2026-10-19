@@ -13,6 +13,16 @@ pub(all) struct VideoUploadVideoOutput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend VideoUploadVideoOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend VideoUploadVideoOutput with Debug::{to_repr}
+
+///|
 pub fn VideoUploadVideoOutput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -39,7 +49,7 @@ pub fn VideoUploadVideoOutput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `VideoUploadVideoOutput`.
 pub fn VideoUploadVideoOutput::new(
   job_status~ : VideoJobStatus,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> VideoUploadVideoOutput {
   { job_status, extra, }
 }

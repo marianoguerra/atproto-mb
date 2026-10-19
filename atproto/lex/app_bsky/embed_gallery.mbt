@@ -12,6 +12,16 @@ pub(all) enum EmbedGalleryItemsUnion {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedGalleryItemsUnion with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedGalleryItemsUnion with Debug::{to_repr}
+
+///|
 pub fn EmbedGalleryItemsUnion::from_lex(
   value : @data.LexValue,
   path : String,
@@ -40,6 +50,16 @@ pub(all) enum EmbedGalleryViewItemsUnion {
   ViewImage(EmbedGalleryViewImage)
   Unknown(type_~ : String, value~ : @data.LexValue)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedGalleryViewItemsUnion with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedGalleryViewItemsUnion with Debug::{to_repr}
 
 ///|
 pub fn EmbedGalleryViewItemsUnion::from_lex(
@@ -73,6 +93,16 @@ pub(all) struct EmbedGallery {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedGallery with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedGallery with Debug::{to_repr}
+
+///|
 pub fn EmbedGallery::from_lex(
   value : @data.LexValue,
   path : String,
@@ -96,7 +126,7 @@ pub fn EmbedGallery::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `EmbedGallery`.
 pub fn EmbedGallery::new(
   items~ : Array[EmbedGalleryItemsUnion],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedGallery {
   { items, extra, }
 }
@@ -113,6 +143,16 @@ pub(all) struct EmbedGalleryImage {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedGalleryImage with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedGalleryImage with Debug::{to_repr}
 
 ///|
 pub fn EmbedGalleryImage::from_lex(
@@ -149,7 +189,7 @@ pub fn EmbedGalleryImage::new(
   image~ : @data.BlobRef,
   alt~ : String,
   aspect_ratio~ : EmbedAspectRatio,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedGalleryImage {
   { image, alt, aspect_ratio, extra, }
 }
@@ -162,6 +202,16 @@ pub(all) struct EmbedGalleryView {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedGalleryView with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedGalleryView with Debug::{to_repr}
 
 ///|
 pub fn EmbedGalleryView::from_lex(
@@ -187,7 +237,7 @@ pub fn EmbedGalleryView::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `EmbedGalleryView`.
 pub fn EmbedGalleryView::new(
   items~ : Array[EmbedGalleryViewItemsUnion],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedGalleryView {
   { items, extra, }
 }
@@ -210,6 +260,16 @@ pub(all) struct EmbedGalleryViewImage {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedGalleryViewImage with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedGalleryViewImage with Debug::{to_repr}
 
 ///|
 pub fn EmbedGalleryViewImage::from_lex(
@@ -251,7 +311,7 @@ pub fn EmbedGalleryViewImage::new(
   fullsize~ : @syntax.Uri,
   alt~ : String,
   aspect_ratio~ : EmbedAspectRatio,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedGalleryViewImage {
   { thumbnail, fullsize, alt, aspect_ratio, extra, }
 }

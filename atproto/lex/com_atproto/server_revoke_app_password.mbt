@@ -12,6 +12,16 @@ pub(all) struct ServerRevokeAppPasswordInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerRevokeAppPasswordInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerRevokeAppPasswordInput with Debug::{to_repr}
+
+///|
 pub fn ServerRevokeAppPasswordInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -33,7 +43,7 @@ pub fn ServerRevokeAppPasswordInput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ServerRevokeAppPasswordInput`.
 pub fn ServerRevokeAppPasswordInput::new(
   name~ : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerRevokeAppPasswordInput {
   { name, extra, }
 }

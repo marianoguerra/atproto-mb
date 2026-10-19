@@ -17,6 +17,16 @@ pub(all) struct ServerCreateInviteCodesInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerCreateInviteCodesInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerCreateInviteCodesInput with Debug::{to_repr}
+
+///|
 pub fn ServerCreateInviteCodesInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -50,7 +60,7 @@ pub fn ServerCreateInviteCodesInput::new(
   code_count~ : Int64,
   use_count~ : Int64,
   for_accounts? : Array[@syntax.Did],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerCreateInviteCodesInput {
   { code_count, use_count, for_accounts, extra, }
 }
@@ -64,6 +74,16 @@ pub(all) struct ServerCreateInviteCodesOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerCreateInviteCodesOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerCreateInviteCodesOutput with Debug::{to_repr}
 
 ///|
 pub fn ServerCreateInviteCodesOutput::from_lex(
@@ -89,7 +109,7 @@ pub fn ServerCreateInviteCodesOutput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ServerCreateInviteCodesOutput`.
 pub fn ServerCreateInviteCodesOutput::new(
   codes~ : Array[ServerCreateInviteCodesAccountCodes],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerCreateInviteCodesOutput {
   { codes, extra, }
 }
@@ -103,6 +123,16 @@ pub(all) struct ServerCreateInviteCodesAccountCodes {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerCreateInviteCodesAccountCodes with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerCreateInviteCodesAccountCodes with Debug::{to_repr}
 
 ///|
 pub fn ServerCreateInviteCodesAccountCodes::from_lex(
@@ -135,7 +165,7 @@ pub fn ServerCreateInviteCodesAccountCodes::to_lex(
 pub fn ServerCreateInviteCodesAccountCodes::new(
   account~ : String,
   codes~ : Array[String],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerCreateInviteCodesAccountCodes {
   { account, codes, extra, }
 }

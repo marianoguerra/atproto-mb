@@ -16,6 +16,16 @@ pub(all) struct GraphSearchStarterPacksV2Params {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphSearchStarterPacksV2Params with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphSearchStarterPacksV2Params with Debug::{to_repr}
+
+///|
 pub fn GraphSearchStarterPacksV2Params::from_lex(
   value : @data.LexValue,
   path : String,
@@ -43,7 +53,7 @@ pub fn GraphSearchStarterPacksV2Params::new(
   q~ : String,
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphSearchStarterPacksV2Params {
   { q, limit, cursor, extra, }
 }
@@ -62,6 +72,16 @@ pub(all) struct GraphSearchStarterPacksV2Output {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphSearchStarterPacksV2Output with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphSearchStarterPacksV2Output with Debug::{to_repr}
 
 ///|
 pub fn GraphSearchStarterPacksV2Output::from_lex(
@@ -97,7 +117,7 @@ pub fn GraphSearchStarterPacksV2Output::new(
   starter_packs~ : Array[GraphStarterPackView],
   cursor? : String,
   hits_total? : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphSearchStarterPacksV2Output {
   { starter_packs, cursor, hits_total, extra, }
 }

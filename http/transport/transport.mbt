@@ -29,7 +29,7 @@ pub struct HttpTransport {
 /// development PDS, and for tests against a local server. `proxy` routes
 /// through an HTTP proxy.
 pub fn HttpTransport::new(
-  description? : String = "atproto",
+  description~ : String = "atproto",
   trust? : @tls.TrustedRoot,
   proxy? : @http.Client,
 ) -> HttpTransport {
@@ -40,6 +40,9 @@ pub fn HttpTransport::new(
 pub impl @xrpc.Transport for HttpTransport with fn describe(self) {
   self.description
 }
+
+///|
+pub extend HttpTransport with @xrpc.Transport::{describe, send}
 
 ///|
 pub impl @xrpc.Transport for HttpTransport with fn send(self, request) {

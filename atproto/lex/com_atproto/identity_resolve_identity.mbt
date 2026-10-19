@@ -13,6 +13,16 @@ pub(all) struct IdentityResolveIdentityParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend IdentityResolveIdentityParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend IdentityResolveIdentityParams with Debug::{to_repr}
+
+///|
 pub fn IdentityResolveIdentityParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -36,7 +46,7 @@ pub fn IdentityResolveIdentityParams::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `IdentityResolveIdentityParams`.
 pub fn IdentityResolveIdentityParams::new(
   identifier~ : @syntax.AtIdentifier,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> IdentityResolveIdentityParams {
   { identifier, extra, }
 }

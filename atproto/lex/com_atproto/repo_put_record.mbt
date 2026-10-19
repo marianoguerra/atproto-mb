@@ -11,6 +11,16 @@ pub(all) enum RepoPutRecordOutputValidationStatus {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoPutRecordOutputValidationStatus with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoPutRecordOutputValidationStatus with Debug::{to_repr}
+
+///|
 pub fn RepoPutRecordOutputValidationStatus::to_string(self : Self) -> String {
   match self {
     Valid => "valid"
@@ -63,6 +73,16 @@ pub(all) struct RepoPutRecordInput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoPutRecordInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoPutRecordInput with Debug::{to_repr}
 
 ///|
 pub fn RepoPutRecordInput::from_lex(
@@ -125,9 +145,9 @@ pub fn RepoPutRecordInput::new(
   rkey~ : @syntax.RecordKey,
   record~ : @data.LexValue,
   validate? : Bool,
-  swap_record? : @data.Nullable[@syntax.Cid] = Absent,
+  swap_record~ : @data.Nullable[@syntax.Cid] = Absent,
   swap_commit? : @syntax.Cid,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RepoPutRecordInput {
   { repo, collection, rkey, record, validate, swap_record, swap_commit, extra, }
 }
@@ -145,6 +165,16 @@ pub(all) struct RepoPutRecordOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoPutRecordOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoPutRecordOutput with Debug::{to_repr}
 
 ///|
 pub fn RepoPutRecordOutput::from_lex(
@@ -193,7 +223,7 @@ pub fn RepoPutRecordOutput::new(
   cid~ : @syntax.Cid,
   commit? : RepoCommitMeta,
   validation_status? : RepoPutRecordOutputValidationStatus,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RepoPutRecordOutput {
   { uri, cid, commit, validation_status, extra, }
 }

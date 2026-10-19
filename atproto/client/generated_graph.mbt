@@ -36,7 +36,7 @@ pub async fn Client::graph_get_list_all(
   self : Self,
   list~ : @syntax.AtUri,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.GraphListItemView] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -91,7 +91,7 @@ pub async fn Client::graph_get_lists_all(
   actor~ : @syntax.AtIdentifier,
   limit? : Int64,
   purposes? : Array[@app_bsky.GraphGetListsParamsPurposes],
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.GraphListView] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -143,7 +143,7 @@ pub async fn Client::graph_get_mutes(
 pub async fn Client::graph_get_mutes_all(
   self : Self,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.ActorProfileView] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -193,7 +193,7 @@ pub async fn Client::graph_get_blocks(
 pub async fn Client::graph_get_blocks_all(
   self : Self,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.ActorProfileView] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -269,7 +269,7 @@ pub async fn Client::graph_get_follows_all(
   actor~ : @syntax.AtIdentifier,
   limit? : Int64,
   sort? : @app_bsky.GraphGetFollowsParamsSort,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.ActorProfileView] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -361,7 +361,7 @@ pub async fn Client::graph_get_followers_all(
   actor~ : @syntax.AtIdentifier,
   limit? : Int64,
   sort? : @app_bsky.GraphGetFollowersParamsSort,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.ActorProfileView] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -411,7 +411,7 @@ pub async fn Client::graph_get_list_mutes(
 pub async fn Client::graph_get_list_mutes_all(
   self : Self,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.GraphListView] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -479,7 +479,7 @@ pub async fn Client::graph_get_list_blocks(
 pub async fn Client::graph_get_list_blocks_all(
   self : Self,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.GraphListView] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -631,7 +631,7 @@ pub async fn Client::graph_get_known_followers_all(
   self : Self,
   actor~ : @syntax.AtIdentifier,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.ActorProfileView] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -683,7 +683,7 @@ pub async fn Client::graph_search_starter_packs_all(
   self : Self,
   q~ : String,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.GraphStarterPackViewBasic] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -735,7 +735,7 @@ pub async fn Client::graph_get_actor_starter_packs_all(
   self : Self,
   actor~ : @syntax.AtIdentifier,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.GraphStarterPackViewBasic] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -787,7 +787,7 @@ pub async fn Client::graph_search_starter_packs_v2_all(
   self : Self,
   q~ : String,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.GraphStarterPackView] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -845,7 +845,7 @@ pub async fn Client::graph_get_lists_with_membership_all(
   actor~ : @syntax.AtIdentifier,
   limit? : Int64,
   purposes? : Array[@app_bsky.GraphGetListsWithMembershipParamsPurposes],
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.GraphGetListsWithMembershipListWithMembership] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -930,7 +930,7 @@ pub async fn Client::graph_get_starter_packs_with_membership_all(
   self : Self,
   actor~ : @syntax.AtIdentifier,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[
   @app_bsky.GraphGetStarterPacksWithMembershipStarterPackWithMembership,
 ] raise @xrpc.XrpcError {

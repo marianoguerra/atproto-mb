@@ -13,6 +13,16 @@ pub(all) struct SyncGetHeadParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncGetHeadParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncGetHeadParams with Debug::{to_repr}
+
+///|
 pub fn SyncGetHeadParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -36,7 +46,7 @@ pub fn SyncGetHeadParams::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `SyncGetHeadParams`.
 pub fn SyncGetHeadParams::new(
   did~ : @syntax.Did,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncGetHeadParams {
   { did, extra, }
 }
@@ -50,6 +60,16 @@ pub(all) struct SyncGetHeadOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncGetHeadOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncGetHeadOutput with Debug::{to_repr}
 
 ///|
 pub fn SyncGetHeadOutput::from_lex(
@@ -75,7 +95,7 @@ pub fn SyncGetHeadOutput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `SyncGetHeadOutput`.
 pub fn SyncGetHeadOutput::new(
   root~ : @syntax.Cid,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncGetHeadOutput {
   { root, extra, }
 }

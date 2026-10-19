@@ -17,6 +17,16 @@ pub(all) struct ServerGetAccountInviteCodesParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerGetAccountInviteCodesParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerGetAccountInviteCodesParams with Debug::{to_repr}
+
+///|
 pub fn ServerGetAccountInviteCodesParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -45,7 +55,7 @@ pub fn ServerGetAccountInviteCodesParams::to_lex(self : Self) -> @data.LexValue 
 pub fn ServerGetAccountInviteCodesParams::new(
   include_used? : Bool,
   create_available? : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerGetAccountInviteCodesParams {
   { include_used, create_available, extra, }
 }
@@ -59,6 +69,16 @@ pub(all) struct ServerGetAccountInviteCodesOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerGetAccountInviteCodesOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerGetAccountInviteCodesOutput with Debug::{to_repr}
 
 ///|
 pub fn ServerGetAccountInviteCodesOutput::from_lex(
@@ -84,7 +104,7 @@ pub fn ServerGetAccountInviteCodesOutput::to_lex(self : Self) -> @data.LexValue 
 /// Builds a `ServerGetAccountInviteCodesOutput`.
 pub fn ServerGetAccountInviteCodesOutput::new(
   codes~ : Array[ServerInviteCode],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerGetAccountInviteCodesOutput {
   { codes, extra, }
 }

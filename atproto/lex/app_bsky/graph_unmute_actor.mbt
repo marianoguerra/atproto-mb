@@ -12,6 +12,16 @@ pub(all) struct GraphUnmuteActorInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphUnmuteActorInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphUnmuteActorInput with Debug::{to_repr}
+
+///|
 pub fn GraphUnmuteActorInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -35,7 +45,7 @@ pub fn GraphUnmuteActorInput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `GraphUnmuteActorInput`.
 pub fn GraphUnmuteActorInput::new(
   actor~ : @syntax.AtIdentifier,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphUnmuteActorInput {
   { actor, extra, }
 }

@@ -15,6 +15,16 @@ pub(all) struct FeedLike {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedLike with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedLike with Debug::{to_repr}
+
+///|
 pub fn FeedLike::from_lex(
   value : @data.LexValue,
   path : String,
@@ -55,7 +65,7 @@ pub fn FeedLike::new(
   subject~ : @com_atproto.RepoStrongRef,
   created_at~ : @syntax.Datetime,
   via? : @com_atproto.RepoStrongRef,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedLike {
   { subject, created_at, via, extra, }
 }

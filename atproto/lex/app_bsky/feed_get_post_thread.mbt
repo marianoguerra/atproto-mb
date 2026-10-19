@@ -18,6 +18,16 @@ pub(all) struct FeedGetPostThreadParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetPostThreadParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetPostThreadParams with Debug::{to_repr}
+
+///|
 pub fn FeedGetPostThreadParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -49,7 +59,7 @@ pub fn FeedGetPostThreadParams::new(
   uri~ : @syntax.AtUri,
   depth? : Int64,
   parent_height? : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetPostThreadParams {
   { uri, depth, parent_height, extra, }
 }
@@ -64,6 +74,16 @@ pub(all) struct FeedGetPostThreadOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetPostThreadOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetPostThreadOutput with Debug::{to_repr}
 
 ///|
 pub fn FeedGetPostThreadOutput::from_lex(
@@ -100,7 +120,7 @@ pub fn FeedGetPostThreadOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn FeedGetPostThreadOutput::new(
   thread~ : FeedThreadViewPostParentUnion,
   threadgate? : FeedThreadgateView,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetPostThreadOutput {
   { thread, threadgate, extra, }
 }

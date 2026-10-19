@@ -15,7 +15,7 @@ let b64_digits : Array[Char] = B64_ALPHABET.iter().collect()
 ///|
 /// The digit value of a base64 character, accepting both alphabets: `-` and `_`
 /// are the URL-safe spellings of `+` and `/`.
-fn b64_digit(unit : UInt16) -> Int? {
+fn b64_digit(unit : UInt16) -> Int32? {
   let i = unit.to_int()
   if i >= 'A'.to_int() && i <= 'Z'.to_int() {
     Some(i - 'A'.to_int())

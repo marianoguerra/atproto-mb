@@ -13,6 +13,16 @@ pub(all) struct GraphGetBlocksParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetBlocksParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetBlocksParams with Debug::{to_repr}
+
+///|
 pub fn GraphGetBlocksParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -37,7 +47,7 @@ pub fn GraphGetBlocksParams::to_lex(self : Self) -> @data.LexValue {
 pub fn GraphGetBlocksParams::new(
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetBlocksParams {
   { limit, cursor, extra, }
 }
@@ -52,6 +62,16 @@ pub(all) struct GraphGetBlocksOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetBlocksOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetBlocksOutput with Debug::{to_repr}
 
 ///|
 pub fn GraphGetBlocksOutput::from_lex(
@@ -80,7 +100,7 @@ pub fn GraphGetBlocksOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn GraphGetBlocksOutput::new(
   blocks~ : Array[ActorProfileView],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetBlocksOutput {
   { blocks, cursor, extra, }
 }

@@ -5,23 +5,23 @@
 
 ///|
 fn round_trip(text : String) -> String raise Error {
-  LexValue::parse(text).stringify()
+  @data.LexValue::parse(text).stringify()
 }
 
 ///|
 test "the eight kinds decode to what they are" {
-  assert_true(LexValue::parse("null") is Null)
-  assert_true(LexValue::parse("true") is Bool(true))
-  assert_eq(LexValue::parse("42").as_int(), Some(42L))
-  assert_eq(LexValue::parse("\"hi\"").as_string(), Some("hi"))
-  assert_true(LexValue::parse("[]") is Arr(_))
-  assert_true(LexValue::parse("{}") is Obj(_))
+  assert_true(@data.LexValue::parse("null") is Null)
+  assert_true(@data.LexValue::parse("true") is Bool(true))
+  assert_eq(@data.LexValue::parse("42").as_int(), Some(42L))
+  assert_eq(@data.LexValue::parse("\"hi\"").as_string(), Some("hi"))
+  assert_true(@data.LexValue::parse("[]") is Arr(_))
+  assert_true(@data.LexValue::parse("{}") is Obj(_))
   assert_eq(
-    LexValue::parse("{\"$bytes\":\"AQID\"}").as_bytes(),
+    @data.LexValue::parse("{\"$bytes\":\"AQID\"}").as_bytes(),
     Some(b"\x01\x02\x03"),
   )
   assert_eq(
-    LexValue::parse(
+    @data.LexValue::parse(
       "{\"$link\":\"bafkreihdwdcefgh4dqkjv67uzcmw7ojee6xedzdetojuzjevtenxquvyku\"}",
     )
     .as_link()
@@ -37,7 +37,7 @@ test "the eight kinds decode to what they are" {
 /// here could not be written back out.
 test "there are no floats" {
   for text in ["1.5", "0.1", "-2.75", "1.0000000000000002"] {
-    try LexValue::parse(text) |> ignore catch {
+    try @data.LexValue::parse(text) |> ignore catch {
       e => assert_true(e.reason().has_prefix("not an integer"), msg=text)
     } noraise {
       _ => fail("expected \{text} to be refused")
@@ -57,8 +57,8 @@ test "there are no floats" {
 /// because no server emits either form; JSON serializers write canonical
 /// integers.
 test "an integer written oddly decodes, and re-encodes canonically" {
-  assert_eq(LexValue::parse("1.0").as_int(), Some(1L))
-  assert_eq(LexValue::parse("1e10").as_int(), Some(10000000000L))
+  assert_eq(@data.LexValue::parse("1.0").as_int(), Some(1L))
+  assert_eq(@data.LexValue::parse("1e10").as_int(), Some(10000000000L))
   assert_eq(round_trip("1.0"), "1")
   assert_eq(round_trip("1e10"), "10000000000")
 }
@@ -72,12 +72,12 @@ test "large integers survive" {
   // 2^53 - 1, the largest integer a Double represents exactly, and the
   // protocol's own ceiling.
   let max_safe = "9007199254740991"
-  assert_eq(LexValue::parse(max_safe).as_int(), Some(9007199254740991L))
+  assert_eq(@data.LexValue::parse(max_safe).as_int(), Some(9007199254740991L))
   assert_eq(round_trip(max_safe), max_safe)
   // Beyond it, where a Double would round. Unusual for a server to send, but
   // not malformed -- and it must not silently change value.
   let beyond = "9007199254740993"
-  assert_eq(LexValue::parse(beyond).as_int(), Some(9007199254740993L))
+  assert_eq(@data.LexValue::parse(beyond).as_int(), Some(9007199254740993L))
   assert_eq(round_trip(beyond), beyond)
   assert_eq(round_trip("-9007199254740993"), "-9007199254740993")
   assert_eq(round_trip("0"), "0")
@@ -89,17 +89,17 @@ test "large integers survive" {
 /// mistaken for a CID.
 test "a tagged object needs exactly one key" {
   let link = "{\"$link\":\"bafkreihdwdcefgh4dqkjv67uzcmw7ojee6xedzdetojuzjevtenxquvyku\"}"
-  assert_true(LexValue::parse(link) is Link(_))
+  assert_true(@data.LexValue::parse(link) is Link(_))
 
   // Same key, one more field: an ordinary object, and it round-trips as one.
   let two_keys = "{\"$link\":\"bafkrei\",\"other\":1}"
-  let decoded = LexValue::parse(two_keys)
+  let decoded = @data.LexValue::parse(two_keys)
   assert_true(decoded is Obj(_))
   assert_eq(decoded.get("$link").unwrap().as_string(), Some("bafkrei"))
 
   // `$link` with a non-string value is likewise just an object.
-  assert_true(LexValue::parse("{\"$link\":42}") is Obj(_))
-  assert_true(LexValue::parse("{\"$bytes\":42}") is Obj(_))
+  assert_true(@data.LexValue::parse("{\"$link\":42}") is Obj(_))
+  assert_true(@data.LexValue::parse("{\"$bytes\":42}") is Obj(_))
 }
 
 ///|
@@ -107,12 +107,12 @@ test "a tagged object needs exactly one key" {
 /// unambiguous, so a `$link` that is not a CID is a server bug worth reporting
 /// rather than a map to pass through.
 test "a malformed tagged value is refused" {
-  try LexValue::parse("{\"$link\":\"not-a-cid\"}") |> ignore catch {
+  try @data.LexValue::parse("{\"$link\":\"not-a-cid\"}") |> ignore catch {
     e => assert_true(e.reason().has_prefix("invalid $link"))
   } noraise {
     _ => fail("expected a raise")
   }
-  try LexValue::parse("{\"$bytes\":\"!!!!\"}") |> ignore catch {
+  try @data.LexValue::parse("{\"$bytes\":\"!!!!\"}") |> ignore catch {
     e => assert_eq(e.reason(), "invalid $bytes: not base64")
   } noraise {
     _ => fail("expected a raise")
@@ -124,21 +124,21 @@ test "a malformed tagged value is refused" {
 /// reference implementation emits -- so a value that arrives padded must
 /// decode, and must go back out unpadded.
 test "base64 is standard, unpadded on the way out" {
-  assert_eq(base64_encode(b"\x01\x02\x03"), "AQID")
-  assert_eq(base64_encode(b""), "")
-  assert_eq(base64_encode(b"\x01"), "AQ")
-  assert_eq(base64_encode(b"\x01\x02"), "AQI")
+  assert_eq(@data.base64_encode(b"\x01\x02\x03"), "AQID")
+  assert_eq(@data.base64_encode(b""), "")
+  assert_eq(@data.base64_encode(b"\x01"), "AQ")
+  assert_eq(@data.base64_encode(b"\x01\x02"), "AQI")
   // The two alphabets differ only in the last two digits; both decode.
-  assert_eq(base64_decode("+/8="), base64_decode("-_8"))
-  assert_eq(base64_decode("AQID"), Some(b"\x01\x02\x03"))
-  assert_eq(base64_decode("AQI="), Some(b"\x01\x02"))
-  assert_eq(base64_decode("AQI"), Some(b"\x01\x02"))
-  assert_true(base64_decode("!!!") is None)
+  assert_eq(@data.base64_decode("+/8="), @data.base64_decode("-_8"))
+  assert_eq(@data.base64_decode("AQID"), Some(b"\x01\x02\x03"))
+  assert_eq(@data.base64_decode("AQI="), Some(b"\x01\x02"))
+  assert_eq(@data.base64_decode("AQI"), Some(b"\x01\x02"))
+  assert_true(@data.base64_decode("!!!") is None)
   // A lone trailing character cannot be produced by any encoding.
-  assert_true(base64_decode("A") is None)
+  assert_true(@data.base64_decode("A") is None)
   for bytes in [b"", b"\x00", b"\xff\xfe", b"\x01\x02\x03\x04\x05"] {
     assert_eq(
-      base64_decode(base64_encode(bytes)),
+      @data.base64_decode(@data.base64_encode(bytes)),
       Some(bytes),
       msg="round trip",
     )
@@ -164,14 +164,14 @@ test "values round-trip byte for byte" {
 /// union decoders will use, and the reason they will not repeat rsky's
 /// structural-matching mistake.
 test "the type tag is readable" {
-  let post = LexValue::parse(
+  let post = @data.LexValue::parse(
     "{\"$type\":\"app.bsky.feed.post\",\"text\":\"hi\"}",
   )
   assert_eq(post.type_tag(), Some("app.bsky.feed.post"))
-  assert_true(LexValue::parse("{\"text\":\"hi\"}").type_tag() is None)
+  assert_true(@data.LexValue::parse("{\"text\":\"hi\"}").type_tag() is None)
   // A non-string `$type` is not a tag.
-  assert_true(LexValue::parse("{\"$type\":42}").type_tag() is None)
-  assert_true(LexValue::parse("[]").type_tag() is None)
+  assert_true(@data.LexValue::parse("{\"$type\":42}").type_tag() is None)
+  assert_true(@data.LexValue::parse("[]").type_tag() is None)
 }
 
 ///|
@@ -179,20 +179,20 @@ test "the type tag is readable" {
 /// is NOT upgraded on the way out -- rewriting it would change the record's
 /// bytes, and so its CID.
 test "both blob forms are read, and neither is rewritten" {
-  let typed = LexValue::parse(
+  let typed = @data.LexValue::parse(
     "{\"$type\":\"blob\",\"ref\":{\"$link\":\"bafkreihdwdcefgh4dqkjv67uzcmw7ojee6xedzdetojuzjevtenxquvyku\"},\"mimeType\":\"image/jpeg\",\"size\":12345}",
   )
-  let blob = BlobRef::from_lex(typed)
+  let blob = @data.BlobRef::from_lex(typed)
   assert_false(blob.is_legacy())
   assert_eq(blob.mime_type(), "image/jpeg")
   assert_eq(blob.size(), Some(12345L))
   assert_true(blob.cid().codec() is Raw)
   assert_eq(blob.to_lex().stringify(), typed.stringify())
 
-  let legacy = LexValue::parse(
+  let legacy = @data.LexValue::parse(
     "{\"cid\":\"bafkreihdwdcefgh4dqkjv67uzcmw7ojee6xedzdetojuzjevtenxquvyku\",\"mimeType\":\"image/png\"}",
   )
-  let old = BlobRef::from_lex(legacy)
+  let old = @data.BlobRef::from_lex(legacy)
   assert_true(old.is_legacy())
   assert_eq(old.mime_type(), "image/png")
   assert_true(old.size() is None)
@@ -205,8 +205,8 @@ test "a blob that is neither form is refused" {
     text in [
       "{}", "42", "{\"mimeType\":\"image/png\"}", "{\"$type\":\"blob\",\"mimeType\":\"image/png\"}",
     ] {
-    let value = LexValue::parse(text)
-    try BlobRef::from_lex(value) |> ignore catch {
+    let value = @data.LexValue::parse(text)
+    try @data.BlobRef::from_lex(value) |> ignore catch {
       _ => ()
     } noraise {
       _ => fail("expected \{text} to be refused")
@@ -219,12 +219,12 @@ test "a blob that is neither form is refused" {
 /// `extra` that makes unknown fields survive. This is the mechanism the whole
 /// generated layer will be built on, so it is worth pinning directly.
 test "take-and-remove leaves the unmodelled fields behind" {
-  let value = LexValue::parse(
+  let value = @data.LexValue::parse(
     "{\"text\":\"hi\",\"createdAt\":\"2024-01-01T00:00:00.000Z\",\"futureField\":[1,2]}",
   )
-  let rest = object_fields(value)
-  assert_eq(take_string(rest, "text"), Some("hi"))
-  let created = take_format(rest, "createdAt", @syntax.Datetime::parse)
+  let rest = @data.object_fields(value)
+  assert_eq(@data.take_string(rest, "text"), Some("hi"))
+  let created = @data.take_format(rest, "createdAt", @syntax.Datetime::parse)
   assert_eq(created.unwrap().to_string(), "2024-01-01T00:00:00.000Z")
   // Only the unmodelled field is left, and it is intact.
   assert_eq(rest.length(), 1)
@@ -232,10 +232,10 @@ test "take-and-remove leaves the unmodelled fields behind" {
 
   // Re-encoding puts it back, so the value survives a decode/encode cycle even
   // though nothing in the library knows what it is.
-  let out : Map[String, LexValue] = Map([])
-  put_string(out, "text", Some("hi"))
+  let out : Map[String, @data.LexValue] = Map([])
+  @data.put_string(out, "text", Some("hi"))
   assert_eq(
-    merge_extra(out, rest).stringify(),
+    @data.merge_extra(out, rest).stringify(),
     "{\"text\":\"hi\",\"futureField\":[1,2]}",
   )
 }
@@ -245,10 +245,10 @@ test "take-and-remove leaves the unmodelled fields behind" {
 /// and round-trips rather than being dropped. That is the difference between
 /// take-and-remove and a decoder that lists its known keys.
 test "a wrongly-typed field is left in extra, not dropped" {
-  let rest = object_fields(LexValue::parse("{\"text\":42}"))
-  assert_true(take_string(rest, "text") is None)
+  let rest = @data.object_fields(@data.LexValue::parse("{\"text\":42}"))
+  assert_true(@data.take_string(rest, "text") is None)
   assert_eq(rest.length(), 1)
-  assert_eq(merge_extra(Map([]), rest).stringify(), "{\"text\":42}")
+  assert_eq(@data.merge_extra(Map([]), rest).stringify(), "{\"text\":42}")
 }
 
 ///|
@@ -256,9 +256,9 @@ test "a wrongly-typed field is left in extra, not dropped" {
 /// malformed DID is a real problem, and turning it into an absent field would
 /// hide it.
 test "a malformed format field raises with its path" {
-  let rest = object_fields(LexValue::parse("{\"did\":\"nope\"}"))
+  let rest = @data.object_fields(@data.LexValue::parse("{\"did\":\"nope\"}"))
   try
-    take_format(rest, "did", path="author", @syntax.Did::parse) |> ignore
+    @data.take_format(rest, "did", path="author", @syntax.Did::parse) |> ignore
   catch {
     e => {
       assert_eq(e.path(), "author.did")
@@ -272,16 +272,16 @@ test "a malformed format field raises with its path" {
 ///|
 /// The path is what makes a failure deep inside a response actionable.
 test "the path names where it went wrong" {
-  fn decode_feed(value : LexValue) -> Unit raise DecodeError {
-    let rest = object_fields(value)
-    require_array(rest, "feed", (item, path) => {
-      let item_rest = object_fields(item, path~)
-      require_string(item_rest, "uri", path~) |> ignore
+  fn decode_feed(value : @data.LexValue) -> Unit raise @data.DecodeError {
+    let rest = @data.object_fields(value)
+    @data.require_array(rest, "feed", (item, path) => {
+      let item_rest = @data.object_fields(item, path~)
+      @data.require_string(item_rest, "uri", path~) |> ignore
     })
     |> ignore
   }
 
-  let value = LexValue::parse("{\"feed\":[{\"uri\":\"a\"},{\"uri\":42}]}")
+  let value = @data.LexValue::parse("{\"feed\":[{\"uri\":\"a\"},{\"uri\":42}]}")
   try decode_feed(value) catch {
     e => {
       assert_eq(e.path(), "feed[1].uri")
@@ -298,9 +298,9 @@ test "the path names where it went wrong" {
 /// only possible because `take_*` leaves what it would not accept.
 test "missing and mistyped are told apart" {
   fn reason_for(text : String) -> String raise Error {
-    let rest = object_fields(LexValue::parse(text))
+    let rest = @data.object_fields(@data.LexValue::parse(text))
     try {
-      require_string(rest, "uri") |> ignore
+      @data.require_string(rest, "uri") |> ignore
       "no error"
     } catch {
       e => e.reason()
@@ -318,13 +318,13 @@ test "missing and mistyped are told apart" {
 /// the record's CID. rsky's `Post.entities` is missing the equivalent attribute
 /// and emits `"entities": null`.
 test "absent is not null" {
-  let out : Map[String, LexValue] = Map([])
-  put_string(out, "text", Some("hi"))
-  put_string(out, "absent", None)
-  put_int(out, "count", None)
-  put_bool(out, "flag", None)
-  put_string_array(out, "langs", None)
-  assert_eq(merge_extra(out, Map([])).stringify(), "{\"text\":\"hi\"}")
+  let out : Map[String, @data.LexValue] = Map([])
+  @data.put_string(out, "text", Some("hi"))
+  @data.put_string(out, "absent", None)
+  @data.put_int(out, "count", None)
+  @data.put_bool(out, "flag", None)
+  @data.put_string_array(out, "langs", None)
+  assert_eq(@data.merge_extra(out, Map([])).stringify(), "{\"text\":\"hi\"}")
 }
 
 ///|
@@ -340,7 +340,7 @@ test "object key order survives" {
     #|{"zebra":1,"apple":2,"middle":3,"$type":"x","aardvark":4}
   assert_eq(round_trip(text), text)
   let keys = []
-  for key, _ in LexValue::parse(text).as_object().unwrap() {
+  for key, _ in @data.LexValue::parse(text).as_object().unwrap() {
     keys.push(key)
   }
   assert_eq(keys, ["zebra", "apple", "middle", "$type", "aardvark"])

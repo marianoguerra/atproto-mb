@@ -39,7 +39,7 @@ pub async fn Client::feed_get_feed_all(
   self : Self,
   feed~ : @syntax.AtUri,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.FeedFeedViewPost] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -94,7 +94,7 @@ pub async fn Client::feed_get_likes_all(
   uri~ : @syntax.AtUri,
   cid? : @syntax.Cid,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.FeedGetLikesLike] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -169,7 +169,7 @@ pub async fn Client::feed_get_quotes_all(
   uri~ : @syntax.AtUri,
   cid? : @syntax.Cid,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.FeedPostView] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -224,7 +224,7 @@ pub async fn Client::feed_get_list_feed_all(
   self : Self,
   list~ : @syntax.AtUri,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.FeedFeedViewPost] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -277,7 +277,7 @@ pub async fn Client::feed_get_timeline_all(
   self : Self,
   algorithm? : String,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.FeedFeedViewPost] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -360,7 +360,7 @@ pub async fn Client::feed_search_posts_all(
   url? : @syntax.Uri,
   tag? : Array[String],
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.FeedPostView] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -426,7 +426,7 @@ pub async fn Client::feed_get_actor_feeds_all(
   self : Self,
   actor~ : @syntax.AtIdentifier,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.FeedGeneratorView] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -481,7 +481,7 @@ pub async fn Client::feed_get_actor_likes_all(
   self : Self,
   actor~ : @syntax.AtIdentifier,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.FeedFeedViewPost] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -542,7 +542,7 @@ pub async fn Client::feed_get_author_feed_all(
   limit? : Int64,
   filter? : @app_bsky.FeedGetAuthorFeedParamsFilter,
   include_pins? : Bool,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.FeedFeedViewPost] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -629,7 +629,7 @@ pub async fn Client::feed_get_reposted_by_all(
   uri~ : @syntax.AtUri,
   cid? : @syntax.Cid,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.ActorProfileView] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -784,7 +784,7 @@ pub async fn Client::feed_get_feed_skeleton_all(
   self : Self,
   feed~ : @syntax.AtUri,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.FeedSkeletonFeedPost] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -891,7 +891,7 @@ pub async fn Client::feed_get_suggested_feeds(
 pub async fn Client::feed_get_suggested_feeds_all(
   self : Self,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.FeedGeneratorView] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None

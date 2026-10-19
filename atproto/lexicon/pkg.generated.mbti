@@ -19,14 +19,15 @@ pub(all) suberror LexiconError {
 pub fn LexiconError::describe_error(Self) -> String
 pub fn LexiconError::path(Self) -> String
 pub fn LexiconError::reason(Self) -> String
+pub fn LexiconError::to_string(Self) -> String
 pub impl Show for LexiconError
 
 // Types and methods
 pub(all) struct LexArray {
   description : String?
   items : LexType
-  min_length : Int?
-  max_length : Int?
+  min_length : Int32?
+  max_length : Int32?
 } derive(Eq, @debug.Debug)
 
 pub(all) struct LexBlob {
@@ -43,8 +44,8 @@ pub(all) struct LexBoolean {
 
 pub(all) struct LexBytes {
   description : String?
-  min_length : Int?
-  max_length : Int?
+  min_length : Int32?
+  max_length : Int32?
 } derive(Eq, @debug.Debug)
 
 pub(all) struct LexError {
@@ -86,10 +87,10 @@ pub(all) struct LexString {
   format : StringFormat?
   description : String?
   default_ : String?
-  min_length : Int?
-  max_length : Int?
-  min_graphemes : Int?
-  max_graphemes : Int?
+  min_length : Int32?
+  max_length : Int32?
+  min_graphemes : Int32?
+  max_graphemes : Int32?
   enum_ : Array[String]?
   const_ : String?
   known_values : Array[String]?

@@ -19,6 +19,16 @@ pub(all) struct EmbedGetEmbedExternalViewParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedGetEmbedExternalViewParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedGetEmbedExternalViewParams with Debug::{to_repr}
+
+///|
 pub fn EmbedGetEmbedExternalViewParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -51,7 +61,7 @@ pub fn EmbedGetEmbedExternalViewParams::to_lex(self : Self) -> @data.LexValue {
 pub fn EmbedGetEmbedExternalViewParams::new(
   url~ : @syntax.Uri,
   uris~ : Array[@syntax.AtUri],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedGetEmbedExternalViewParams {
   { url, uris, extra, }
 }
@@ -71,6 +81,16 @@ pub(all) struct EmbedGetEmbedExternalViewOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedGetEmbedExternalViewOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedGetEmbedExternalViewOutput with Debug::{to_repr}
 
 ///|
 pub fn EmbedGetEmbedExternalViewOutput::from_lex(
@@ -109,7 +129,7 @@ pub fn EmbedGetEmbedExternalViewOutput::new(
   view? : EmbedExternalView,
   associated_refs? : Array[@com_atproto.RepoStrongRef],
   associated_records? : Array[@data.LexValue],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedGetEmbedExternalViewOutput {
   { view, associated_refs, associated_records, extra, }
 }

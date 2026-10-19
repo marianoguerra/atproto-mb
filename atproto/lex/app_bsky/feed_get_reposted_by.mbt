@@ -18,6 +18,16 @@ pub(all) struct FeedGetRepostedByParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetRepostedByParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetRepostedByParams with Debug::{to_repr}
+
+///|
 pub fn FeedGetRepostedByParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -52,7 +62,7 @@ pub fn FeedGetRepostedByParams::new(
   cid? : @syntax.Cid,
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetRepostedByParams {
   { uri, cid, limit, cursor, extra, }
 }
@@ -70,6 +80,16 @@ pub(all) struct FeedGetRepostedByOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetRepostedByOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetRepostedByOutput with Debug::{to_repr}
 
 ///|
 pub fn FeedGetRepostedByOutput::from_lex(
@@ -108,7 +128,7 @@ pub fn FeedGetRepostedByOutput::new(
   reposted_by~ : Array[ActorProfileView],
   cid? : @syntax.Cid,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetRepostedByOutput {
   { uri, reposted_by, cid, cursor, extra, }
 }

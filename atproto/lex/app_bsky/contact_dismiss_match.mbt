@@ -13,6 +13,16 @@ pub(all) struct ContactDismissMatchInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactDismissMatchInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactDismissMatchInput with Debug::{to_repr}
+
+///|
 pub fn ContactDismissMatchInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -36,7 +46,7 @@ pub fn ContactDismissMatchInput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ContactDismissMatchInput`.
 pub fn ContactDismissMatchInput::new(
   subject~ : @syntax.Did,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ContactDismissMatchInput {
   { subject, extra, }
 }
@@ -49,6 +59,16 @@ pub(all) struct ContactDismissMatchOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactDismissMatchOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactDismissMatchOutput with Debug::{to_repr}
 
 ///|
 pub fn ContactDismissMatchOutput::from_lex(
@@ -69,7 +89,7 @@ pub fn ContactDismissMatchOutput::to_lex(self : Self) -> @data.LexValue {
 ///|
 /// Builds a `ContactDismissMatchOutput`.
 pub fn ContactDismissMatchOutput::new(
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ContactDismissMatchOutput {
   { extra, }
 }

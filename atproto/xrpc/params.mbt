@@ -20,12 +20,32 @@ pub(all) enum ParamValue {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ParamValue with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ParamValue with Debug::{to_repr}
+
+///|
 /// An ordered list rather than a map, because two entries may share a key --
 /// that is how arrays are spelled -- and because a stable order makes a request
 /// comparable in a test.
 pub(all) struct Params {
   entries : Array[(String, ParamValue)]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Params with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Params with Debug::{to_repr}
 
 ///|
 pub fn Params::new() -> Params {
@@ -38,7 +58,7 @@ pub fn Params::of(entries : Array[(String, ParamValue)]) -> Params {
 }
 
 ///|
-pub fn Params::length(self : Self) -> Int {
+pub fn Params::length(self : Self) -> Int32 {
   self.entries.length()
 }
 
@@ -162,7 +182,7 @@ pub fn percent_encode(text : String) -> String {
 ///|
 /// `A-Za-z0-9-._~`, RFC 3986's unreserved set. Note `~` is in it: encoding it
 /// is legal but needless, and leaving it alone matches what servers echo back.
-fn is_unreserved(byte : Int) -> Bool {
+fn is_unreserved(byte : Int32) -> Bool {
   (byte >= 'a'.to_int() && byte <= 'z'.to_int()) ||
   (byte >= 'A'.to_int() && byte <= 'Z'.to_int()) ||
   (byte >= '0'.to_int() && byte <= '9'.to_int()) ||
@@ -174,12 +194,12 @@ fn is_unreserved(byte : Int) -> Bool {
 
 ///|
 /// Safe only for the unreserved bytes, which are all ASCII.
-fn hex_char(byte : Int) -> Char {
+fn hex_char(byte : Int32) -> Char {
   byte.unsafe_to_char()
 }
 
 ///|
-fn hex_digit(value : Int) -> Char {
+fn hex_digit(value : Int32) -> Char {
   if value < 10 {
     ('0'.to_int() + value).unsafe_to_char()
   } else {

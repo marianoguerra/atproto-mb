@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.1.3
+
+`marianoguerra/atproto` and `marianoguerra/atproto-http`, versioned and released
+together, as always.
+
+### Changed
+
+Builds clean under `--deny-warn` on the current toolchain (moon 0.1.20261016,
+moonc v0.10.16). That toolchain hides trait methods behind warning 0079 unless
+a type re-exports them, so every public type now says which ones it keeps
+callable with an explicit `pub extend`: `Show::to_string` on the error types
+(`SyntaxError`, `DecodeError`, `LexiconError`, `XrpcError`), and
+`@xrpc.Transport::{describe, send}` on `HttpTransport`. The `.mbti` files gain
+the matching `to_string` lines; nothing was removed. The generated Lexicon types
+keep `equal`/`not_equal`/`to_repr` callable as methods through hidden,
+deprecated extends, the way `moonbitlang/core` does, until a breaking release
+drops them; use `==` and `debug_inspect` instead.
+
+`moonbitlang/async` 0.21.3 → 0.22.5 and `moonbitlang/x` 0.5.1 → 0.5.5. As
+before, neither reaches a consumer of `marianoguerra/atproto`, which still
+depends on nothing outside `moonbitlang/core`.
+
+The tree is formatted by the current `moon fmt`, which spells `Int` as `Int32`
+in the generated interfaces and defaulted labelled parameters as `x~ : T = d`.
+Same types, same signatures; the generator in `ext/tools/gen_lex` emits the new
+spelling, so `just gen-check` still agrees with `atproto/lex/`. Unused imports
+are gone and test names are qualified.
+
 ## 0.1.2
 
 `marianoguerra/atproto` and `marianoguerra/atproto-http`, versioned and released

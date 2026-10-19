@@ -12,6 +12,16 @@ pub(all) enum LabelLabelValueDefinitionSeverity {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelLabelValueDefinitionSeverity with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelLabelValueDefinitionSeverity with Debug::{to_repr}
+
+///|
 pub fn LabelLabelValueDefinitionSeverity::to_string(self : Self) -> String {
   match self {
     Inform => "inform"
@@ -50,6 +60,16 @@ pub(all) enum LabelLabelValueDefinitionBlurs {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelLabelValueDefinitionBlurs with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelLabelValueDefinitionBlurs with Debug::{to_repr}
+
+///|
 pub fn LabelLabelValueDefinitionBlurs::to_string(self : Self) -> String {
   match self {
     Content => "content"
@@ -86,6 +106,16 @@ pub(all) enum LabelLabelValueDefinitionDefaultSetting {
   Hide
   Other(String)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelLabelValueDefinitionDefaultSetting with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelLabelValueDefinitionDefaultSetting with Debug::{to_repr}
 
 ///|
 pub fn LabelLabelValueDefinitionDefaultSetting::to_string(
@@ -133,6 +163,16 @@ pub(all) enum LabelLabelValue {
   Bot
   Other(String)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelLabelValue with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelLabelValue with Debug::{to_repr}
 
 ///|
 pub fn LabelLabelValue::to_string(self : Self) -> String {
@@ -202,6 +242,16 @@ pub(all) struct LabelLabel {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelLabel with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelLabel with Debug::{to_repr}
+
+///|
 pub fn LabelLabel::from_lex(
   value : @data.LexValue,
   path : String,
@@ -257,7 +307,7 @@ pub fn LabelLabel::new(
   neg? : Bool,
   exp? : @syntax.Datetime,
   sig? : Bytes,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> LabelLabel {
   { src, uri, val, cts, ver, cid, neg, exp, sig, extra, }
 }
@@ -272,6 +322,16 @@ pub(all) struct LabelSelfLabels {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelSelfLabels with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelSelfLabels with Debug::{to_repr}
 
 ///|
 pub fn LabelSelfLabels::from_lex(
@@ -297,7 +357,7 @@ pub fn LabelSelfLabels::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `LabelSelfLabels`.
 pub fn LabelSelfLabels::new(
   values~ : Array[LabelSelfLabel],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> LabelSelfLabels {
   { values, extra, }
 }
@@ -313,6 +373,16 @@ pub(all) struct LabelSelfLabel {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelSelfLabel with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelSelfLabel with Debug::{to_repr}
 
 ///|
 pub fn LabelSelfLabel::from_lex(
@@ -336,7 +406,7 @@ pub fn LabelSelfLabel::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `LabelSelfLabel`.
 pub fn LabelSelfLabel::new(
   val~ : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> LabelSelfLabel {
   { val, extra, }
 }
@@ -367,6 +437,16 @@ pub(all) struct LabelLabelValueDefinition {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelLabelValueDefinition with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelLabelValueDefinition with Debug::{to_repr}
 
 ///|
 pub fn LabelLabelValueDefinition::from_lex(
@@ -432,7 +512,7 @@ pub fn LabelLabelValueDefinition::new(
   locales~ : Array[LabelLabelValueDefinitionStrings],
   default_setting? : LabelLabelValueDefinitionDefaultSetting,
   adult_only? : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> LabelLabelValueDefinition {
   { identifier, severity, blurs, locales, default_setting, adult_only, extra, }
 }
@@ -452,6 +532,16 @@ pub(all) struct LabelLabelValueDefinitionStrings {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelLabelValueDefinitionStrings with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelLabelValueDefinitionStrings with Debug::{to_repr}
 
 ///|
 pub fn LabelLabelValueDefinitionStrings::from_lex(
@@ -483,7 +573,7 @@ pub fn LabelLabelValueDefinitionStrings::new(
   lang~ : @syntax.Language,
   name~ : String,
   description~ : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> LabelLabelValueDefinitionStrings {
   { lang, name, description, extra, }
 }

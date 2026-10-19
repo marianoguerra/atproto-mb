@@ -35,7 +35,7 @@ fn read_lines(corpus : String) -> Array[String] {
 fn check_corpus(
   valid : String,
   invalid : String,
-  parse : (String) -> Unit raise SyntaxError,
+  parse : (String) -> Unit raise @syntax.SyntaxError,
 ) -> Unit raise Error {
   for line in read_lines(valid) {
     parse(line) catch {

@@ -12,6 +12,16 @@ pub(all) enum GraphListPurpose {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphListPurpose with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphListPurpose with Debug::{to_repr}
+
+///|
 pub fn GraphListPurpose::to_string(self : Self) -> String {
   match self {
     AppBskyGraphDefsModlist => "app.bsky.graph.defs#modlist"
@@ -57,6 +67,16 @@ pub(all) struct GraphListViewBasic {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphListViewBasic with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphListViewBasic with Debug::{to_repr}
 
 ///|
 pub fn GraphListViewBasic::from_lex(
@@ -143,7 +163,7 @@ pub fn GraphListViewBasic::new(
   labels? : Array[@com_atproto.LabelLabel],
   viewer? : GraphListViewerState,
   indexed_at? : @syntax.Datetime,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphListViewBasic {
   {
     uri,
@@ -181,6 +201,16 @@ pub(all) struct GraphListView {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphListView with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphListView with Debug::{to_repr}
 
 ///|
 pub fn GraphListView::from_lex(
@@ -289,7 +319,7 @@ pub fn GraphListView::new(
   list_item_count? : Int64,
   labels? : Array[@com_atproto.LabelLabel],
   viewer? : GraphListViewerState,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphListView {
   {
     uri,
@@ -317,6 +347,16 @@ pub(all) struct GraphListItemView {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphListItemView with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphListItemView with Debug::{to_repr}
 
 ///|
 pub fn GraphListItemView::from_lex(
@@ -350,7 +390,7 @@ pub fn GraphListItemView::to_lex(self : Self) -> @data.LexValue {
 pub fn GraphListItemView::new(
   uri~ : @syntax.AtUri,
   subject~ : ActorProfileView,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphListItemView {
   { uri, subject, extra, }
 }
@@ -377,6 +417,16 @@ pub(all) struct GraphStarterPackView {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphStarterPackView with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphStarterPackView with Debug::{to_repr}
 
 ///|
 pub fn GraphStarterPackView::from_lex(
@@ -476,7 +526,7 @@ pub fn GraphStarterPackView::new(
   joined_week_count? : Int64,
   joined_all_time_count? : Int64,
   labels? : Array[@com_atproto.LabelLabel],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphStarterPackView {
   {
     uri,
@@ -514,6 +564,16 @@ pub(all) struct GraphStarterPackViewBasic {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphStarterPackViewBasic with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphStarterPackViewBasic with Debug::{to_repr}
 
 ///|
 pub fn GraphStarterPackViewBasic::from_lex(
@@ -593,7 +653,7 @@ pub fn GraphStarterPackViewBasic::new(
   joined_week_count? : Int64,
   joined_all_time_count? : Int64,
   labels? : Array[@com_atproto.LabelLabel],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphStarterPackViewBasic {
   {
     uri,
@@ -640,6 +700,16 @@ pub(all) struct GraphListViewerState {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphListViewerState with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphListViewerState with Debug::{to_repr}
+
+///|
 pub fn GraphListViewerState::from_lex(
   value : @data.LexValue,
   path : String,
@@ -668,7 +738,7 @@ pub fn GraphListViewerState::to_lex(self : Self) -> @data.LexValue {
 pub fn GraphListViewerState::new(
   muted? : Bool,
   blocked? : @syntax.AtUri,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphListViewerState {
   { muted, blocked, extra, }
 }
@@ -684,6 +754,16 @@ pub(all) struct GraphNotFoundActor {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphNotFoundActor with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphNotFoundActor with Debug::{to_repr}
 
 ///|
 pub fn GraphNotFoundActor::from_lex(
@@ -712,7 +792,7 @@ pub fn GraphNotFoundActor::to_lex(self : Self) -> @data.LexValue {
 pub fn GraphNotFoundActor::new(
   actor~ : @syntax.AtIdentifier,
   not_found~ : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphNotFoundActor {
   { actor, not_found, extra, }
 }
@@ -748,6 +828,16 @@ pub(all) struct GraphRelationship {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphRelationship with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphRelationship with Debug::{to_repr}
 
 ///|
 pub fn GraphRelationship::from_lex(
@@ -824,7 +914,7 @@ pub fn GraphRelationship::new(
   blocked_by? : @syntax.AtUri,
   blocking_by_list? : @syntax.AtUri,
   blocked_by_list? : @syntax.AtUri,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphRelationship {
   {
     did,

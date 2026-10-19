@@ -12,6 +12,16 @@ pub(all) struct TempAddReservedHandleInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempAddReservedHandleInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempAddReservedHandleInput with Debug::{to_repr}
+
+///|
 pub fn TempAddReservedHandleInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -33,7 +43,7 @@ pub fn TempAddReservedHandleInput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `TempAddReservedHandleInput`.
 pub fn TempAddReservedHandleInput::new(
   handle~ : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> TempAddReservedHandleInput {
   { handle, extra, }
 }
@@ -46,6 +56,16 @@ pub(all) struct TempAddReservedHandleOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempAddReservedHandleOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempAddReservedHandleOutput with Debug::{to_repr}
 
 ///|
 pub fn TempAddReservedHandleOutput::from_lex(
@@ -66,7 +86,7 @@ pub fn TempAddReservedHandleOutput::to_lex(self : Self) -> @data.LexValue {
 ///|
 /// Builds a `TempAddReservedHandleOutput`.
 pub fn TempAddReservedHandleOutput::new(
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> TempAddReservedHandleOutput {
   { extra, }
 }

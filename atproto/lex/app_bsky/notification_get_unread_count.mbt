@@ -14,6 +14,16 @@ pub(all) struct NotificationGetUnreadCountParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationGetUnreadCountParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationGetUnreadCountParams with Debug::{to_repr}
+
+///|
 pub fn NotificationGetUnreadCountParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -42,7 +52,7 @@ pub fn NotificationGetUnreadCountParams::to_lex(self : Self) -> @data.LexValue {
 pub fn NotificationGetUnreadCountParams::new(
   priority? : Bool,
   seen_at? : @syntax.Datetime,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationGetUnreadCountParams {
   { priority, seen_at, extra, }
 }
@@ -56,6 +66,16 @@ pub(all) struct NotificationGetUnreadCountOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationGetUnreadCountOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationGetUnreadCountOutput with Debug::{to_repr}
 
 ///|
 pub fn NotificationGetUnreadCountOutput::from_lex(
@@ -79,7 +99,7 @@ pub fn NotificationGetUnreadCountOutput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `NotificationGetUnreadCountOutput`.
 pub fn NotificationGetUnreadCountOutput::new(
   count~ : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationGetUnreadCountOutput {
   { count, extra, }
 }

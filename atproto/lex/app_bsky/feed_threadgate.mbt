@@ -24,6 +24,16 @@ pub(all) struct FeedThreadgate {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedThreadgate with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedThreadgate with Debug::{to_repr}
+
+///|
 pub fn FeedThreadgate::from_lex(
   value : @data.LexValue,
   path : String,
@@ -73,7 +83,7 @@ pub fn FeedThreadgate::new(
   created_at~ : @syntax.Datetime,
   allow? : Array[ActorPostInteractionSettingsPrefThreadgateAllowRulesUnion],
   hidden_replies? : Array[@syntax.AtUri],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedThreadgate {
   { post, created_at, allow, hidden_replies, extra, }
 }
@@ -86,6 +96,16 @@ pub(all) struct FeedThreadgateMentionRule {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedThreadgateMentionRule with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedThreadgateMentionRule with Debug::{to_repr}
 
 ///|
 pub fn FeedThreadgateMentionRule::from_lex(
@@ -106,7 +126,7 @@ pub fn FeedThreadgateMentionRule::to_lex(self : Self) -> @data.LexValue {
 ///|
 /// Builds a `FeedThreadgateMentionRule`.
 pub fn FeedThreadgateMentionRule::new(
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedThreadgateMentionRule {
   { extra, }
 }
@@ -119,6 +139,16 @@ pub(all) struct FeedThreadgateFollowerRule {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedThreadgateFollowerRule with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedThreadgateFollowerRule with Debug::{to_repr}
 
 ///|
 pub fn FeedThreadgateFollowerRule::from_lex(
@@ -139,7 +169,7 @@ pub fn FeedThreadgateFollowerRule::to_lex(self : Self) -> @data.LexValue {
 ///|
 /// Builds a `FeedThreadgateFollowerRule`.
 pub fn FeedThreadgateFollowerRule::new(
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedThreadgateFollowerRule {
   { extra, }
 }
@@ -152,6 +182,16 @@ pub(all) struct FeedThreadgateFollowingRule {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedThreadgateFollowingRule with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedThreadgateFollowingRule with Debug::{to_repr}
 
 ///|
 pub fn FeedThreadgateFollowingRule::from_lex(
@@ -172,7 +212,7 @@ pub fn FeedThreadgateFollowingRule::to_lex(self : Self) -> @data.LexValue {
 ///|
 /// Builds a `FeedThreadgateFollowingRule`.
 pub fn FeedThreadgateFollowingRule::new(
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedThreadgateFollowingRule {
   { extra, }
 }
@@ -186,6 +226,16 @@ pub(all) struct FeedThreadgateListRule {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedThreadgateListRule with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedThreadgateListRule with Debug::{to_repr}
 
 ///|
 pub fn FeedThreadgateListRule::from_lex(
@@ -211,7 +261,7 @@ pub fn FeedThreadgateListRule::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `FeedThreadgateListRule`.
 pub fn FeedThreadgateListRule::new(
   list~ : @syntax.AtUri,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedThreadgateListRule {
   { list, extra, }
 }

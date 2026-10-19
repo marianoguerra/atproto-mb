@@ -16,6 +16,16 @@ pub(all) struct GraphListblock {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphListblock with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphListblock with Debug::{to_repr}
+
+///|
 pub fn GraphListblock::from_lex(
   value : @data.LexValue,
   path : String,
@@ -45,7 +55,7 @@ pub fn GraphListblock::to_lex(self : Self) -> @data.LexValue {
 pub fn GraphListblock::new(
   subject~ : @syntax.AtUri,
   created_at~ : @syntax.Datetime,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphListblock {
   { subject, created_at, extra, }
 }

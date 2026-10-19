@@ -34,7 +34,7 @@ pub async fn Client::bookmark_get_bookmarks(
 pub async fn Client::bookmark_get_bookmarks_all(
   self : Self,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.BookmarkBookmarkView] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None

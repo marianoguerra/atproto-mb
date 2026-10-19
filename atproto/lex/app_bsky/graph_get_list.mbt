@@ -15,6 +15,16 @@ pub(all) struct GraphGetListParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetListParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetListParams with Debug::{to_repr}
+
+///|
 pub fn GraphGetListParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -44,7 +54,7 @@ pub fn GraphGetListParams::new(
   list~ : @syntax.AtUri,
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetListParams {
   { list, limit, cursor, extra, }
 }
@@ -60,6 +70,16 @@ pub(all) struct GraphGetListOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetListOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetListOutput with Debug::{to_repr}
 
 ///|
 pub fn GraphGetListOutput::from_lex(
@@ -91,7 +111,7 @@ pub fn GraphGetListOutput::new(
   list~ : GraphListView,
   items~ : Array[GraphListItemView],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetListOutput {
   { list, items, cursor, extra, }
 }

@@ -15,6 +15,16 @@ pub(all) struct AgeassuranceGetStateParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceGetStateParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceGetStateParams with Debug::{to_repr}
+
+///|
 pub fn AgeassuranceGetStateParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -41,7 +51,7 @@ pub fn AgeassuranceGetStateParams::to_lex(self : Self) -> @data.LexValue {
 pub fn AgeassuranceGetStateParams::new(
   country_code~ : String,
   region_code? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AgeassuranceGetStateParams {
   { country_code, region_code, extra, }
 }
@@ -56,6 +66,16 @@ pub(all) struct AgeassuranceGetStateOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceGetStateOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceGetStateOutput with Debug::{to_repr}
 
 ///|
 pub fn AgeassuranceGetStateOutput::from_lex(
@@ -92,7 +112,7 @@ pub fn AgeassuranceGetStateOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn AgeassuranceGetStateOutput::new(
   state~ : AgeassuranceState,
   metadata~ : AgeassuranceStateMetadata,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AgeassuranceGetStateOutput {
   { state, metadata, extra, }
 }

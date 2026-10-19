@@ -13,6 +13,16 @@ pub(all) struct NotificationUpdateSeenInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationUpdateSeenInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationUpdateSeenInput with Debug::{to_repr}
+
+///|
 pub fn NotificationUpdateSeenInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -36,7 +46,7 @@ pub fn NotificationUpdateSeenInput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `NotificationUpdateSeenInput`.
 pub fn NotificationUpdateSeenInput::new(
   seen_at~ : @syntax.Datetime,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationUpdateSeenInput {
   { seen_at, extra, }
 }

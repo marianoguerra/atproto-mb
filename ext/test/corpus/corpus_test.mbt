@@ -33,7 +33,7 @@ fn all_lexicon_paths() -> Array[String] raise Error {
   let out = []
   let stack = [lexicons_root()]
   while stack.pop() is Some(dir) {
-    let names = @fs.read_dir(dir)
+    let names = @fs.read_dir(dir).to_owned()
     names.sort()
     for name in names {
       let path = dir + name

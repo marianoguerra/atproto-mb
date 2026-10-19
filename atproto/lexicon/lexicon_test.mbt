@@ -105,7 +105,7 @@ let put_record_doc : String =
 
 ///|
 test "a record document reads" {
-  let doc = parse_document(post_doc)
+  let doc = @lexicon.parse_document(post_doc)
   assert_eq(doc.id.to_string(), "app.bsky.feed.post")
   assert_eq(doc.defs.length(), 2)
   // Document order is preserved, which is what makes generated output stable.
@@ -127,7 +127,7 @@ test "a record document reads" {
 /// UTF-8 bytes and `maxGraphemes` is what a person calls a character. A post is
 /// capped at 3000 of the former and 300 of the latter.
 test "byte and grapheme limits are distinct" {
-  guard parse_document(post_doc).main() is Some(Record(record~, ..)) else {
+  guard @lexicon.parse_document(post_doc).main() is Some(Record(record~, ..)) else {
     fail("expected a record")
   }
   guard record.properties[0] is (_, Str(text)) else {
@@ -142,7 +142,7 @@ test "byte and grapheme limits are distinct" {
 /// A format string names a type in `@syntax`, which is the whole reason that
 /// package exists.
 test "string formats resolve to the eleven known ones" {
-  guard parse_document(post_doc).main() is Some(Record(record~, ..)) else {
+  guard @lexicon.parse_document(post_doc).main() is Some(Record(record~, ..)) else {
     fail("expected a record")
   }
   guard record.properties[5] is (_, Str(created)) else {
@@ -162,9 +162,13 @@ test "string formats resolve to the eleven known ones" {
       "datetime", "uri", "at-uri", "did", "handle", "at-identifier", "nsid", "cid",
       "language", "tid", "record-key",
     ] {
-    assert_eq(StringFormat::of_name(name).unwrap().name(), name, msg=name)
+    assert_eq(
+      @lexicon.StringFormat::of_name(name).unwrap().name(),
+      name,
+      msg=name,
+    )
   }
-  assert_true(StringFormat::of_name("email") is None)
+  assert_true(@lexicon.StringFormat::of_name("email") is None)
 }
 
 ///|
@@ -172,7 +176,7 @@ test "string formats resolve to the eleven known ones" {
 /// OPEN -- which is what obliges the generator to emit an `Unknown` variant
 /// that round-trips a `$type` this code has never heard of.
 test "a union is open unless it says otherwise" {
-  guard parse_document(post_doc).main() is Some(Record(record~, ..)) else {
+  guard @lexicon.parse_document(post_doc).main() is Some(Record(record~, ..)) else {
     fail("expected a record")
   }
   guard record.properties[3] is (_, Union(refs~, closed~)) else {
@@ -185,7 +189,7 @@ test "a union is open unless it says otherwise" {
 ///|
 /// The three ref spellings, all of which the generator has to resolve.
 test "refs keep their spelling for the resolver" {
-  guard parse_document(post_doc).main() is Some(Record(record~, ..)) else {
+  guard @lexicon.parse_document(post_doc).main() is Some(Record(record~, ..)) else {
     fail("expected a record")
   }
   // `#name` -- a def in this document.
@@ -203,7 +207,7 @@ test "refs keep their spelling for the resolver" {
 
 ///|
 test "a procedure reads, with its payloads and declared errors" {
-  let doc = parse_document(put_record_doc)
+  let doc = @lexicon.parse_document(put_record_doc)
   guard doc.main() is Some(Procedure(proc)) else {
     fail("main should be a procedure")
   }
@@ -229,7 +233,7 @@ test "a procedure reads, with its payloads and declared errors" {
 /// `swapRecord` is the one place in the in-scope corpus where it carries
 /// meaning: null means "must not already exist".
 test "nullable is read, and is not the same as required" {
-  guard parse_document(put_record_doc).main() is Some(Procedure(proc)) else {
+  guard @lexicon.parse_document(put_record_doc).main() is Some(Procedure(proc)) else {
     fail("expected a procedure")
   }
   guard proc.input is Some(input) else { fail("expected an input") }
@@ -243,7 +247,7 @@ test "nullable is read, and is not the same as required" {
 /// generator emits an enum with an `Other(String)` case, and this is where that
 /// distinction is read.
 test "knownValues and enum are different fields" {
-  guard parse_document(put_record_doc).main() is Some(Procedure(proc)) else {
+  guard @lexicon.parse_document(put_record_doc).main() is Some(Procedure(proc)) else {
     fail("expected a procedure")
   }
   guard proc.output is Some(output) else { fail("expected an output") }
@@ -264,7 +268,7 @@ test "knownValues and enum are different fields" {
 test "malformed documents are refused, with the reason" {
   fn reason_for(text : String) -> String {
     try {
-      parse_document(text) |> ignore
+      @lexicon.parse_document(text) |> ignore
       "no error"
     } catch {
       e => e.describe_error()
@@ -318,7 +322,7 @@ test "malformed documents are refused, with the reason" {
 test "a required field must exist" {
   fn reason_for(text : String) -> String {
     try {
-      parse_document(text) |> ignore
+      @lexicon.parse_document(text) |> ignore
       "no error"
     } catch {
       e => e.describe_error()
@@ -339,7 +343,7 @@ test "a required field must exist" {
 test "arrays may not hold arrays or inline objects" {
   fn reason_for(items : String) -> String {
     try {
-      parse_document(
+      @lexicon.parse_document(
         "{\"lexicon\":1,\"id\":\"a.b.c\",\"defs\":{\"main\":{\"type\":\"array\",\"items\":\{items}}}}",
       )
       |> ignore
@@ -364,8 +368,8 @@ test "arrays may not hold arrays or inline objects" {
 /// The four record-key forms, including the `literal:` one that singletons like
 /// `app.bsky.actor.profile` use.
 test "record keys take four forms" {
-  fn key_of(key : String) -> RecordKeyKind raise Error {
-    let doc = parse_document(
+  fn key_of(key : String) -> @lexicon.RecordKeyKind raise Error {
+    let doc = @lexicon.parse_document(
       "{\"lexicon\":1,\"id\":\"a.b.c\",\"defs\":{\"main\":{\"type\":\"record\",\"key\":\"\{key}\",\"record\":{\"type\":\"object\"}}}}",
     )
     guard doc.main() is Some(Record(key~, ..)) else {
@@ -390,7 +394,7 @@ test "record keys take four forms" {
 /// so a document containing one is readable, and the generator skips it --
 /// refusing would make nine in-scope Lexicons unreadable for no gain.
 test "permission sets are kept, not understood" {
-  let doc = parse_document(
+  let doc = @lexicon.parse_document(
     "{\"lexicon\":1,\"id\":\"app.bsky.authFullApp\",\"defs\":{\"main\":{\"type\":\"permission-set\",\"permissions\":[]}}}",
   )
   assert_true(doc.main() is Some(PermissionSet(_)))

@@ -18,6 +18,16 @@ pub(all) struct ContactMatchAndContactIndex {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactMatchAndContactIndex with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactMatchAndContactIndex with Debug::{to_repr}
+
+///|
 pub fn ContactMatchAndContactIndex::from_lex(
   value : @data.LexValue,
   path : String,
@@ -47,7 +57,7 @@ pub fn ContactMatchAndContactIndex::to_lex(self : Self) -> @data.LexValue {
 pub fn ContactMatchAndContactIndex::new(
   match_~ : ActorProfileView,
   contact_index~ : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ContactMatchAndContactIndex {
   { match_, contact_index, extra, }
 }
@@ -68,6 +78,16 @@ pub(all) struct ContactSyncStatus {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactSyncStatus with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactSyncStatus with Debug::{to_repr}
 
 ///|
 pub fn ContactSyncStatus::from_lex(
@@ -96,7 +116,7 @@ pub fn ContactSyncStatus::to_lex(self : Self) -> @data.LexValue {
 pub fn ContactSyncStatus::new(
   synced_at~ : @syntax.Datetime,
   matches_count~ : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ContactSyncStatus {
   { synced_at, matches_count, extra, }
 }
@@ -114,6 +134,16 @@ pub(all) struct ContactNotification {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactNotification with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactNotification with Debug::{to_repr}
 
 ///|
 pub fn ContactNotification::from_lex(
@@ -144,7 +174,7 @@ pub fn ContactNotification::to_lex(self : Self) -> @data.LexValue {
 pub fn ContactNotification::new(
   from~ : @syntax.Did,
   to~ : @syntax.Did,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ContactNotification {
   { from, to, extra, }
 }

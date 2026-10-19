@@ -20,7 +20,7 @@
 /// The upstream cap. The spec's prose says 8 KB, but every implementation --
 /// TypeScript, Rust -- enforces 2048, and interoperating with them beats
 /// interoperating with the prose.
-const DID_MAX_LENGTH : Int = 2048
+const DID_MAX_LENGTH : Int32 = 2048
 
 ///|
 /// A syntactically valid DID.
@@ -30,9 +30,24 @@ const DID_MAX_LENGTH : Int = 2048
 pub struct Did(String) derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Did with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Did with Debug::{to_repr}
+
+///|
 pub impl Show for Did with fn output(self, logger) {
   logger.write_string(self.0)
 }
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Did with Show::{output}
 
 ///|
 pub fn Did::to_string(self : Self) -> String {

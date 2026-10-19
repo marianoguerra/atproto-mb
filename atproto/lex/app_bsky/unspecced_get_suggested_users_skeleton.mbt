@@ -17,6 +17,16 @@ pub(all) struct UnspeccedGetSuggestedUsersSkeletonParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetSuggestedUsersSkeletonParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetSuggestedUsersSkeletonParams with Debug::{to_repr}
+
+///|
 pub fn UnspeccedGetSuggestedUsersSkeletonParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -50,7 +60,7 @@ pub fn UnspeccedGetSuggestedUsersSkeletonParams::new(
   viewer? : @syntax.Did,
   category? : String,
   limit? : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestedUsersSkeletonParams {
   { viewer, category, limit, extra, }
 }
@@ -71,6 +81,16 @@ pub(all) struct UnspeccedGetSuggestedUsersSkeletonOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetSuggestedUsersSkeletonOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetSuggestedUsersSkeletonOutput with Debug::{to_repr}
 
 ///|
 pub fn UnspeccedGetSuggestedUsersSkeletonOutput::from_lex(
@@ -108,7 +128,7 @@ pub fn UnspeccedGetSuggestedUsersSkeletonOutput::new(
   dids~ : Array[@syntax.Did],
   rec_id? : String,
   rec_id_str? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestedUsersSkeletonOutput {
   { dids, rec_id, rec_id_str, extra, }
 }

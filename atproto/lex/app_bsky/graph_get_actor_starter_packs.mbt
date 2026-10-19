@@ -14,6 +14,16 @@ pub(all) struct GraphGetActorStarterPacksParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetActorStarterPacksParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetActorStarterPacksParams with Debug::{to_repr}
+
+///|
 pub fn GraphGetActorStarterPacksParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -43,7 +53,7 @@ pub fn GraphGetActorStarterPacksParams::new(
   actor~ : @syntax.AtIdentifier,
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetActorStarterPacksParams {
   { actor, limit, cursor, extra, }
 }
@@ -59,6 +69,16 @@ pub(all) struct GraphGetActorStarterPacksOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetActorStarterPacksOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetActorStarterPacksOutput with Debug::{to_repr}
 
 ///|
 pub fn GraphGetActorStarterPacksOutput::from_lex(
@@ -89,7 +109,7 @@ pub fn GraphGetActorStarterPacksOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn GraphGetActorStarterPacksOutput::new(
   starter_packs~ : Array[GraphStarterPackViewBasic],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetActorStarterPacksOutput {
   { starter_packs, cursor, extra, }
 }

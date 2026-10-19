@@ -22,6 +22,16 @@ pub(all) struct GraphList {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphList with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphList with Debug::{to_repr}
+
+///|
 pub fn GraphList::from_lex(
   value : @data.LexValue,
   path : String,
@@ -92,7 +102,7 @@ pub fn GraphList::new(
   description_facets? : Array[RichtextFacet],
   avatar? : @data.BlobRef,
   labels? : FeedPostLabelsUnion,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphList {
   {
     purpose,

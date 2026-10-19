@@ -11,6 +11,16 @@ pub(all) enum GraphGetFollowsParamsSort {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetFollowsParamsSort with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetFollowsParamsSort with Debug::{to_repr}
+
+///|
 pub fn GraphGetFollowsParamsSort::to_string(self : Self) -> String {
   match self {
     Latest => "latest"
@@ -50,6 +60,16 @@ pub(all) struct GraphGetFollowsParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetFollowsParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetFollowsParams with Debug::{to_repr}
+
+///|
 pub fn GraphGetFollowsParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -87,7 +107,7 @@ pub fn GraphGetFollowsParams::new(
   limit? : Int64,
   cursor? : String,
   sort? : GraphGetFollowsParamsSort,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetFollowsParams {
   { actor, limit, cursor, sort, extra, }
 }
@@ -103,6 +123,16 @@ pub(all) struct GraphGetFollowsOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetFollowsOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetFollowsOutput with Debug::{to_repr}
 
 ///|
 pub fn GraphGetFollowsOutput::from_lex(
@@ -139,7 +169,7 @@ pub fn GraphGetFollowsOutput::new(
   subject~ : ActorProfileView,
   follows~ : Array[ActorProfileView],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetFollowsOutput {
   { subject, follows, cursor, extra, }
 }

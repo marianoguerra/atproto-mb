@@ -149,7 +149,7 @@ let handle_invalid : String =
   #|www.masełkowski.pl.com
 
 ///|
-fn repeat_str(s : String, n : Int) -> String {
+fn repeat_str(s : String, n : Int32) -> String {
   let b = StringBuilder()
   for _ in 0..<n {
     b.write_string(s)
@@ -159,7 +159,9 @@ fn repeat_str(s : String, n : Int) -> String {
 
 ///|
 test "the interop corpus" {
-  check_corpus(handle_valid, handle_invalid, s => Handle::parse(s) |> ignore)
+  check_corpus(handle_valid, handle_invalid, s => {
+    @syntax.Handle::parse(s) |> ignore
+  })
 }
 
 ///|
@@ -169,20 +171,20 @@ test "the overall cap is 253 characters" {
     repeat_str(".loooooooooooooooooooooooooong", 8) +
     ".test"
   assert_eq(at_cap.length(), 253)
-  assert_true(Handle::is_valid(at_cap))
+  assert_true(@syntax.Handle::is_valid(at_cap))
   let over_cap = "shoooort" +
     repeat_str(".loooooooooooooooooooooooooong", 9) +
     ".test"
   assert_eq(over_cap.length(), 283)
-  assert_false(Handle::is_valid(over_cap))
+  assert_false(@syntax.Handle::is_valid(over_cap))
 }
 
 ///|
 /// Normalization is part of parsing, not a separate step a caller can forget.
 test "parsing lower-cases" {
-  assert_eq(Handle::parse("A.ISI.EDU").to_string(), "a.isi.edu")
-  assert_eq(Handle::parse("John.Test").to_string(), "john.test")
-  assert_eq(Handle::parse("a.co"), Handle::parse("A.CO"))
+  assert_eq(@syntax.Handle::parse("A.ISI.EDU").to_string(), "a.isi.edu")
+  assert_eq(@syntax.Handle::parse("John.Test").to_string(), "john.test")
+  assert_eq(@syntax.Handle::parse("a.co"), @syntax.Handle::parse("A.CO"))
 }
 
 ///|
@@ -190,14 +192,14 @@ test "parsing lower-cases" {
 /// that way, and why it must not be used on input that has not been through
 /// `parse` at some earlier boundary.
 test "unchecked does not normalize" {
-  assert_eq(Handle::unchecked("A.CO").to_string(), "A.CO")
+  assert_eq(@syntax.Handle::unchecked("A.CO").to_string(), "A.CO")
 }
 
 ///|
 test "the reason names the first rule broken" {
   fn reason_for(handle : String) -> String {
     try {
-      Handle::parse(handle) |> ignore
+      @syntax.Handle::parse(handle) |> ignore
       "no error"
     } catch {
       e => e.reason()
@@ -230,16 +232,16 @@ test "the reason names the first rule broken" {
 /// ("allows .local and .arpa handles (proto-level)"); this asserts the second.
 test "TLD policy is separate from syntax" {
   for handle in ["laptop.local", "laptop.arpa", "friend.expyuzz4wqqyqhjn.onion"] {
-    let h = Handle::parse(handle)
+    let h = @syntax.Handle::parse(handle)
     assert_false(h.is_valid_tld(), msg=handle)
   }
-  assert_true(Handle::parse("john.test").is_valid_tld())
-  assert_true(Handle::parse("john.bsky.app").is_valid_tld())
+  assert_true(@syntax.Handle::parse("john.test").is_valid_tld())
+  assert_true(@syntax.Handle::parse("john.bsky.app").is_valid_tld())
 }
 
 ///|
 test "the handle.invalid sentinel is itself a valid handle" {
-  let h = Handle::parse(INVALID_HANDLE)
+  let h = @syntax.Handle::parse(@syntax.INVALID_HANDLE)
   assert_true(h.is_invalid_sentinel())
-  assert_false(Handle::parse("john.test").is_invalid_sentinel())
+  assert_false(@syntax.Handle::parse("john.test").is_invalid_sentinel())
 }

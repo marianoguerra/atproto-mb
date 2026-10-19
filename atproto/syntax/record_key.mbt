@@ -13,16 +13,31 @@
 // different records, so nothing here normalizes.
 
 ///|
-const RECORD_KEY_MAX_LENGTH : Int = 512
+const RECORD_KEY_MAX_LENGTH : Int32 = 512
 
 ///|
 /// A syntactically valid record key.
 pub struct RecordKey(String) derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RecordKey with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RecordKey with Debug::{to_repr}
+
+///|
 pub impl Show for RecordKey with fn output(self, logger) {
   logger.write_string(self.0)
 }
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RecordKey with Show::{output}
 
 ///|
 pub fn RecordKey::to_string(self : Self) -> String {

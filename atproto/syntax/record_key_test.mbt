@@ -39,7 +39,7 @@ let record_key_invalid : String =
 ///|
 test "the interop corpus" {
   check_corpus(record_key_valid, record_key_invalid, s => {
-    RecordKey::parse(s) |> ignore
+    @syntax.RecordKey::parse(s) |> ignore
   })
 }
 
@@ -48,7 +48,7 @@ test "the interop corpus" {
 /// treats a leading `#` as a comment, exactly as the reference harness does, so
 /// the line would be skipped rather than tested.
 test "a leading hash is not a record key" {
-  assert_false(RecordKey::is_valid("#extra"))
+  assert_false(@syntax.RecordKey::is_valid("#extra"))
 }
 
 ///|
@@ -57,7 +57,7 @@ test "a leading hash is not a record key" {
 test "the two reserved path components are refused by name" {
   fn reason_for(rkey : String) -> String {
     try {
-      RecordKey::parse(rkey) |> ignore
+      @syntax.RecordKey::parse(rkey) |> ignore
       "no error"
     } catch {
       e => e.reason()
@@ -66,8 +66,8 @@ test "the two reserved path components are refused by name" {
 
   assert_eq(reason_for("."), "record key can not be \".\" or \"..\"")
   assert_eq(reason_for(".."), "record key can not be \".\" or \"..\"")
-  assert_true(RecordKey::is_valid("..."))
-  assert_true(RecordKey::is_valid("self."))
+  assert_true(@syntax.RecordKey::is_valid("..."))
+  assert_true(@syntax.RecordKey::is_valid("self."))
   assert_eq(reason_for(""), "record key must be 1 to 512 characters")
   assert_eq(reason_for("any space"), "record key syntax not valid (regex)")
 }
@@ -75,23 +75,26 @@ test "the two reserved path components are refused by name" {
 ///|
 /// The corpus states both ends as `'o'.repeat(512)` and `'o'.repeat(513)`.
 test "the cap is 512 characters" {
-  assert_true(RecordKey::is_valid(repeat_str("o", 512)))
-  assert_false(RecordKey::is_valid(repeat_str("o", 513)))
-  assert_true(RecordKey::is_valid("o"))
-  assert_false(RecordKey::is_valid(""))
+  assert_true(@syntax.RecordKey::is_valid(repeat_str("o", 512)))
+  assert_false(@syntax.RecordKey::is_valid(repeat_str("o", 513)))
+  assert_true(@syntax.RecordKey::is_valid("o"))
+  assert_false(@syntax.RecordKey::is_valid(""))
 }
 
 ///|
 /// Unlike handles, record keys are case-sensitive, so nothing normalizes them.
 /// `self` and `Self` are two different records.
 test "record keys are case-sensitive" {
-  assert_not_eq(RecordKey::parse("self"), RecordKey::parse("Self"))
-  assert_eq(RecordKey::parse("Self").to_string(), "Self")
+  assert_not_eq(
+    @syntax.RecordKey::parse("self"),
+    @syntax.RecordKey::parse("Self"),
+  )
+  assert_eq(@syntax.RecordKey::parse("Self").to_string(), "Self")
 }
 
 ///|
 /// Every TID is a valid record key, which is what lets most records use one.
 test "a TID is a record key" {
-  let tid = Tid::from_time(1_700_000_000_000_000L, 42)
-  assert_true(RecordKey::is_valid(tid.to_string()))
+  let tid = @syntax.Tid::from_time(1_700_000_000_000_000L, 42)
+  assert_true(@syntax.RecordKey::is_valid(tid.to_string()))
 }

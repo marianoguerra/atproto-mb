@@ -12,6 +12,16 @@ pub(all) struct ActorGetProfilesParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorGetProfilesParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorGetProfilesParams with Debug::{to_repr}
+
+///|
 pub fn ActorGetProfilesParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -39,7 +49,7 @@ pub fn ActorGetProfilesParams::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ActorGetProfilesParams`.
 pub fn ActorGetProfilesParams::new(
   actors~ : Array[@syntax.AtIdentifier],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorGetProfilesParams {
   { actors, extra, }
 }
@@ -53,6 +63,16 @@ pub(all) struct ActorGetProfilesOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorGetProfilesOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorGetProfilesOutput with Debug::{to_repr}
 
 ///|
 pub fn ActorGetProfilesOutput::from_lex(
@@ -78,7 +98,7 @@ pub fn ActorGetProfilesOutput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ActorGetProfilesOutput`.
 pub fn ActorGetProfilesOutput::new(
   profiles~ : Array[ActorProfileViewDetailed],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorGetProfilesOutput {
   { profiles, extra, }
 }

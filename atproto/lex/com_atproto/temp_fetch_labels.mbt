@@ -13,6 +13,16 @@ pub(all) struct TempFetchLabelsParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempFetchLabelsParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempFetchLabelsParams with Debug::{to_repr}
+
+///|
 pub fn TempFetchLabelsParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -37,7 +47,7 @@ pub fn TempFetchLabelsParams::to_lex(self : Self) -> @data.LexValue {
 pub fn TempFetchLabelsParams::new(
   since? : Int64,
   limit? : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> TempFetchLabelsParams {
   { since, limit, extra, }
 }
@@ -51,6 +61,16 @@ pub(all) struct TempFetchLabelsOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempFetchLabelsOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempFetchLabelsOutput with Debug::{to_repr}
 
 ///|
 pub fn TempFetchLabelsOutput::from_lex(
@@ -76,7 +96,7 @@ pub fn TempFetchLabelsOutput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `TempFetchLabelsOutput`.
 pub fn TempFetchLabelsOutput::new(
   labels~ : Array[LabelLabel],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> TempFetchLabelsOutput {
   { labels, extra, }
 }

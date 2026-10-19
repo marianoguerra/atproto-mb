@@ -12,6 +12,16 @@ pub(all) enum ServerCreateSessionOutputStatus {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerCreateSessionOutputStatus with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerCreateSessionOutputStatus with Debug::{to_repr}
+
+///|
 pub fn ServerCreateSessionOutputStatus::to_string(self : Self) -> String {
   match self {
     Takendown => "takendown"
@@ -59,6 +69,16 @@ pub(all) struct ServerCreateSessionInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerCreateSessionInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerCreateSessionInput with Debug::{to_repr}
+
+///|
 pub fn ServerCreateSessionInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -93,7 +113,7 @@ pub fn ServerCreateSessionInput::new(
   password~ : String,
   auth_factor_token? : String,
   allow_takendown? : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerCreateSessionInput {
   { identifier, password, auth_factor_token, allow_takendown, extra, }
 }
@@ -124,6 +144,16 @@ pub(all) struct ServerCreateSessionOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerCreateSessionOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerCreateSessionOutput with Debug::{to_repr}
 
 ///|
 pub fn ServerCreateSessionOutput::from_lex(
@@ -199,7 +229,7 @@ pub fn ServerCreateSessionOutput::new(
   email_auth_factor? : Bool,
   active? : Bool,
   status? : ServerCreateSessionOutputStatus,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerCreateSessionOutput {
   {
     access_jwt,

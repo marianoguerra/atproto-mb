@@ -18,9 +18,24 @@ pub(all) enum AtIdentifier {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AtIdentifier with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AtIdentifier with Debug::{to_repr}
+
+///|
 pub impl Show for AtIdentifier with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AtIdentifier with Show::{output}
 
 ///|
 pub fn AtIdentifier::to_string(self : Self) -> String {

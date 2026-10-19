@@ -13,6 +13,16 @@ pub(all) enum AgeassuranceAccess {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceAccess with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceAccess with Debug::{to_repr}
+
+///|
 pub fn AgeassuranceAccess::to_string(self : Self) -> String {
   match self {
     Unknown => "unknown"
@@ -52,6 +62,16 @@ pub(all) enum AgeassuranceStatus {
   Blocked
   Other(String)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceStatus with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceStatus with Debug::{to_repr}
 
 ///|
 pub fn AgeassuranceStatus::to_string(self : Self) -> String {
@@ -94,6 +114,16 @@ pub(all) enum AgeassuranceConfigRegionPlatforms {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceConfigRegionPlatforms with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceConfigRegionPlatforms with Debug::{to_repr}
+
+///|
 pub fn AgeassuranceConfigRegionPlatforms::to_string(self : Self) -> String {
   match self {
     Web => "web"
@@ -128,6 +158,21 @@ pub(all) enum AgeassuranceConfigRegionAdditionalVerificationMethods {
   Device
   Other(String)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceConfigRegionAdditionalVerificationMethods with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceConfigRegionAdditionalVerificationMethods with Debug::{
+  to_repr,
+}
 
 ///|
 pub fn AgeassuranceConfigRegionAdditionalVerificationMethods::to_string(
@@ -182,6 +227,16 @@ pub(all) enum AgeassuranceConfigRegionRulesUnion {
   )
   Unknown(type_~ : String, value~ : @data.LexValue)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceConfigRegionRulesUnion with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceConfigRegionRulesUnion with Debug::{to_repr}
 
 ///|
 pub fn AgeassuranceConfigRegionRulesUnion::from_lex(
@@ -277,6 +332,16 @@ pub(all) enum AgeassuranceEventStatus {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceEventStatus with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceEventStatus with Debug::{to_repr}
+
+///|
 pub fn AgeassuranceEventStatus::to_string(self : Self) -> String {
   match self {
     Unknown => "unknown"
@@ -316,6 +381,16 @@ pub(all) enum AgeassuranceEventAccess {
   Full
   Other(String)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceEventAccess with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceEventAccess with Debug::{to_repr}
 
 ///|
 pub fn AgeassuranceEventAccess::to_string(self : Self) -> String {
@@ -362,6 +437,16 @@ pub(all) struct AgeassuranceState {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceState with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceState with Debug::{to_repr}
+
+///|
 pub fn AgeassuranceState::from_lex(
   value : @data.LexValue,
   path : String,
@@ -404,7 +489,7 @@ pub fn AgeassuranceState::new(
   status~ : AgeassuranceStatus,
   access~ : AgeassuranceAccess,
   last_initiated_at? : @syntax.Datetime,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AgeassuranceState {
   { status, access, last_initiated_at, extra, }
 }
@@ -420,6 +505,16 @@ pub(all) struct AgeassuranceStateMetadata {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceStateMetadata with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceStateMetadata with Debug::{to_repr}
 
 ///|
 pub fn AgeassuranceStateMetadata::from_lex(
@@ -448,7 +543,7 @@ pub fn AgeassuranceStateMetadata::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `AgeassuranceStateMetadata`.
 pub fn AgeassuranceStateMetadata::new(
   account_created_at? : @syntax.Datetime,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AgeassuranceStateMetadata {
   { account_created_at, extra, }
 }
@@ -462,6 +557,16 @@ pub(all) struct AgeassuranceConfig {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceConfig with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceConfig with Debug::{to_repr}
 
 ///|
 pub fn AgeassuranceConfig::from_lex(
@@ -487,7 +592,7 @@ pub fn AgeassuranceConfig::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `AgeassuranceConfig`.
 pub fn AgeassuranceConfig::new(
   regions~ : Array[AgeassuranceConfigRegion],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AgeassuranceConfig {
   { regions, extra, }
 }
@@ -527,6 +632,16 @@ pub(all) struct AgeassuranceConfigRegion {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceConfigRegion with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceConfigRegion with Debug::{to_repr}
 
 ///|
 pub fn AgeassuranceConfigRegion::from_lex(
@@ -599,7 +714,7 @@ pub fn AgeassuranceConfigRegion::new(
   additional_verification_methods? : Array[
     AgeassuranceConfigRegionAdditionalVerificationMethods,
   ],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AgeassuranceConfigRegion {
   {
     country_code,
@@ -621,6 +736,16 @@ pub(all) struct AgeassuranceConfigRegionRuleDefault {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceConfigRegionRuleDefault with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceConfigRegionRuleDefault with Debug::{to_repr}
 
 ///|
 pub fn AgeassuranceConfigRegionRuleDefault::from_lex(
@@ -651,7 +776,7 @@ pub fn AgeassuranceConfigRegionRuleDefault::to_lex(
 /// Builds a `AgeassuranceConfigRegionRuleDefault`.
 pub fn AgeassuranceConfigRegionRuleDefault::new(
   access~ : AgeassuranceAccess,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AgeassuranceConfigRegionRuleDefault {
   { access, extra, }
 }
@@ -668,6 +793,19 @@ pub(all) struct AgeassuranceConfigRegionRuleIfDeclaredOverAge {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceConfigRegionRuleIfDeclaredOverAge with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceConfigRegionRuleIfDeclaredOverAge with Debug::{to_repr}
 
 ///|
 pub fn AgeassuranceConfigRegionRuleIfDeclaredOverAge::from_lex(
@@ -701,7 +839,7 @@ pub fn AgeassuranceConfigRegionRuleIfDeclaredOverAge::to_lex(
 pub fn AgeassuranceConfigRegionRuleIfDeclaredOverAge::new(
   age~ : Int64,
   access~ : AgeassuranceAccess,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AgeassuranceConfigRegionRuleIfDeclaredOverAge {
   { age, access, extra, }
 }
@@ -718,6 +856,19 @@ pub(all) struct AgeassuranceConfigRegionRuleIfDeclaredUnderAge {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceConfigRegionRuleIfDeclaredUnderAge with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceConfigRegionRuleIfDeclaredUnderAge with Debug::{to_repr}
 
 ///|
 pub fn AgeassuranceConfigRegionRuleIfDeclaredUnderAge::from_lex(
@@ -751,7 +902,7 @@ pub fn AgeassuranceConfigRegionRuleIfDeclaredUnderAge::to_lex(
 pub fn AgeassuranceConfigRegionRuleIfDeclaredUnderAge::new(
   age~ : Int64,
   access~ : AgeassuranceAccess,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AgeassuranceConfigRegionRuleIfDeclaredUnderAge {
   { age, access, extra, }
 }
@@ -768,6 +919,19 @@ pub(all) struct AgeassuranceConfigRegionRuleIfAssuredOverAge {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceConfigRegionRuleIfAssuredOverAge with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceConfigRegionRuleIfAssuredOverAge with Debug::{to_repr}
 
 ///|
 pub fn AgeassuranceConfigRegionRuleIfAssuredOverAge::from_lex(
@@ -801,7 +965,7 @@ pub fn AgeassuranceConfigRegionRuleIfAssuredOverAge::to_lex(
 pub fn AgeassuranceConfigRegionRuleIfAssuredOverAge::new(
   age~ : Int64,
   access~ : AgeassuranceAccess,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AgeassuranceConfigRegionRuleIfAssuredOverAge {
   { age, access, extra, }
 }
@@ -818,6 +982,19 @@ pub(all) struct AgeassuranceConfigRegionRuleIfAssuredUnderAge {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceConfigRegionRuleIfAssuredUnderAge with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceConfigRegionRuleIfAssuredUnderAge with Debug::{to_repr}
 
 ///|
 pub fn AgeassuranceConfigRegionRuleIfAssuredUnderAge::from_lex(
@@ -851,7 +1028,7 @@ pub fn AgeassuranceConfigRegionRuleIfAssuredUnderAge::to_lex(
 pub fn AgeassuranceConfigRegionRuleIfAssuredUnderAge::new(
   age~ : Int64,
   access~ : AgeassuranceAccess,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AgeassuranceConfigRegionRuleIfAssuredUnderAge {
   { age, access, extra, }
 }
@@ -868,6 +1045,19 @@ pub(all) struct AgeassuranceConfigRegionRuleIfAccountNewerThan {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceConfigRegionRuleIfAccountNewerThan with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceConfigRegionRuleIfAccountNewerThan with Debug::{to_repr}
 
 ///|
 pub fn AgeassuranceConfigRegionRuleIfAccountNewerThan::from_lex(
@@ -903,7 +1093,7 @@ pub fn AgeassuranceConfigRegionRuleIfAccountNewerThan::to_lex(
 pub fn AgeassuranceConfigRegionRuleIfAccountNewerThan::new(
   date~ : @syntax.Datetime,
   access~ : AgeassuranceAccess,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AgeassuranceConfigRegionRuleIfAccountNewerThan {
   { date, access, extra, }
 }
@@ -920,6 +1110,19 @@ pub(all) struct AgeassuranceConfigRegionRuleIfAccountOlderThan {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceConfigRegionRuleIfAccountOlderThan with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceConfigRegionRuleIfAccountOlderThan with Debug::{to_repr}
 
 ///|
 pub fn AgeassuranceConfigRegionRuleIfAccountOlderThan::from_lex(
@@ -955,7 +1158,7 @@ pub fn AgeassuranceConfigRegionRuleIfAccountOlderThan::to_lex(
 pub fn AgeassuranceConfigRegionRuleIfAccountOlderThan::new(
   date~ : @syntax.Datetime,
   access~ : AgeassuranceAccess,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AgeassuranceConfigRegionRuleIfAccountOlderThan {
   { date, access, extra, }
 }
@@ -1000,6 +1203,16 @@ pub(all) struct AgeassuranceEvent {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceEvent with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceEvent with Debug::{to_repr}
 
 ///|
 pub fn AgeassuranceEvent::from_lex(
@@ -1084,7 +1297,7 @@ pub fn AgeassuranceEvent::new(
   init_ua? : String,
   complete_ip? : String,
   complete_ua? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AgeassuranceEvent {
   {
     created_at,

@@ -23,6 +23,16 @@ pub(all) struct AgeassuranceBeginInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceBeginInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AgeassuranceBeginInput with Debug::{to_repr}
+
+///|
 pub fn AgeassuranceBeginInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -55,7 +65,7 @@ pub fn AgeassuranceBeginInput::new(
   language~ : String,
   country_code~ : String,
   region_code? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AgeassuranceBeginInput {
   { email, language, country_code, region_code, extra, }
 }

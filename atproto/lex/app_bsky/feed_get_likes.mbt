@@ -18,6 +18,16 @@ pub(all) struct FeedGetLikesParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetLikesParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetLikesParams with Debug::{to_repr}
+
+///|
 pub fn FeedGetLikesParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -52,7 +62,7 @@ pub fn FeedGetLikesParams::new(
   cid? : @syntax.Cid,
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetLikesParams {
   { uri, cid, limit, cursor, extra, }
 }
@@ -69,6 +79,16 @@ pub(all) struct FeedGetLikesOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetLikesOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetLikesOutput with Debug::{to_repr}
 
 ///|
 pub fn FeedGetLikesOutput::from_lex(
@@ -107,7 +127,7 @@ pub fn FeedGetLikesOutput::new(
   likes~ : Array[FeedGetLikesLike],
   cid? : @syntax.Cid,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetLikesOutput {
   { uri, likes, cid, cursor, extra, }
 }
@@ -124,6 +144,16 @@ pub(all) struct FeedGetLikesLike {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetLikesLike with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetLikesLike with Debug::{to_repr}
 
 ///|
 pub fn FeedGetLikesLike::from_lex(
@@ -162,7 +192,7 @@ pub fn FeedGetLikesLike::new(
   indexed_at~ : @syntax.Datetime,
   created_at~ : @syntax.Datetime,
   actor~ : ActorProfileView,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetLikesLike {
   { indexed_at, created_at, actor, extra, }
 }

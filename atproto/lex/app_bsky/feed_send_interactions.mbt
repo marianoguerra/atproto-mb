@@ -13,6 +13,16 @@ pub(all) struct FeedSendInteractionsInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedSendInteractionsInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedSendInteractionsInput with Debug::{to_repr}
+
+///|
 pub fn FeedSendInteractionsInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -45,7 +55,7 @@ pub fn FeedSendInteractionsInput::to_lex(self : Self) -> @data.LexValue {
 pub fn FeedSendInteractionsInput::new(
   interactions~ : Array[FeedInteraction],
   feed? : @syntax.AtUri,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedSendInteractionsInput {
   { interactions, feed, extra, }
 }
@@ -58,6 +68,16 @@ pub(all) struct FeedSendInteractionsOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedSendInteractionsOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedSendInteractionsOutput with Debug::{to_repr}
 
 ///|
 pub fn FeedSendInteractionsOutput::from_lex(
@@ -78,7 +98,7 @@ pub fn FeedSendInteractionsOutput::to_lex(self : Self) -> @data.LexValue {
 ///|
 /// Builds a `FeedSendInteractionsOutput`.
 pub fn FeedSendInteractionsOutput::new(
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedSendInteractionsOutput {
   { extra, }
 }

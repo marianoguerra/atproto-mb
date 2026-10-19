@@ -29,6 +29,16 @@ pub(all) struct GraphVerification {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphVerification with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphVerification with Debug::{to_repr}
+
+///|
 pub fn GraphVerification::from_lex(
   value : @data.LexValue,
   path : String,
@@ -66,7 +76,7 @@ pub fn GraphVerification::new(
   handle~ : @syntax.Handle,
   display_name~ : String,
   created_at~ : @syntax.Datetime,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphVerification {
   { subject, handle, display_name, created_at, extra, }
 }

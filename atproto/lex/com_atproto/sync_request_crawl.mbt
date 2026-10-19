@@ -14,6 +14,16 @@ pub(all) struct SyncRequestCrawlInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncRequestCrawlInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncRequestCrawlInput with Debug::{to_repr}
+
+///|
 pub fn SyncRequestCrawlInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -35,7 +45,7 @@ pub fn SyncRequestCrawlInput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `SyncRequestCrawlInput`.
 pub fn SyncRequestCrawlInput::new(
   hostname~ : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncRequestCrawlInput {
   { hostname, extra, }
 }

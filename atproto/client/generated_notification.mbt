@@ -175,7 +175,7 @@ pub async fn Client::notification_list_notifications_all(
   limit? : Int64,
   priority? : Bool,
   seen_at? : @syntax.Datetime,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.NotificationListNotificationsNotification] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -256,7 +256,7 @@ pub async fn Client::notification_list_activity_subscriptions(
 pub async fn Client::notification_list_activity_subscriptions_all(
   self : Self,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.ActorProfileView] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None

@@ -14,6 +14,16 @@ pub(all) enum AdminGetSubjectStatusOutputSubjectUnion {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminGetSubjectStatusOutputSubjectUnion with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminGetSubjectStatusOutputSubjectUnion with Debug::{to_repr}
+
+///|
 pub fn AdminGetSubjectStatusOutputSubjectUnion::from_lex(
   value : @data.LexValue,
   path : String,
@@ -55,6 +65,16 @@ pub(all) struct AdminGetSubjectStatusParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminGetSubjectStatusParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminGetSubjectStatusParams with Debug::{to_repr}
+
+///|
 pub fn AdminGetSubjectStatusParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -90,7 +110,7 @@ pub fn AdminGetSubjectStatusParams::new(
   did? : @syntax.Did,
   uri? : @syntax.AtUri,
   blob? : @syntax.Cid,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AdminGetSubjectStatusParams {
   { did, uri, blob, extra, }
 }
@@ -106,6 +126,16 @@ pub(all) struct AdminGetSubjectStatusOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminGetSubjectStatusOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminGetSubjectStatusOutput with Debug::{to_repr}
 
 ///|
 pub fn AdminGetSubjectStatusOutput::from_lex(
@@ -150,7 +180,7 @@ pub fn AdminGetSubjectStatusOutput::new(
   subject~ : AdminGetSubjectStatusOutputSubjectUnion,
   takedown? : AdminStatusAttr,
   deactivated? : AdminStatusAttr,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AdminGetSubjectStatusOutput {
   { subject, takedown, deactivated, extra, }
 }

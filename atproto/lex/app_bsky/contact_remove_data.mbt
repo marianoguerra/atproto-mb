@@ -11,6 +11,16 @@ pub(all) struct ContactRemoveDataInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactRemoveDataInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactRemoveDataInput with Debug::{to_repr}
+
+///|
 pub fn ContactRemoveDataInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -29,7 +39,7 @@ pub fn ContactRemoveDataInput::to_lex(self : Self) -> @data.LexValue {
 ///|
 /// Builds a `ContactRemoveDataInput`.
 pub fn ContactRemoveDataInput::new(
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ContactRemoveDataInput {
   { extra, }
 }
@@ -42,6 +52,16 @@ pub(all) struct ContactRemoveDataOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactRemoveDataOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactRemoveDataOutput with Debug::{to_repr}
 
 ///|
 pub fn ContactRemoveDataOutput::from_lex(
@@ -62,7 +82,7 @@ pub fn ContactRemoveDataOutput::to_lex(self : Self) -> @data.LexValue {
 ///|
 /// Builds a `ContactRemoveDataOutput`.
 pub fn ContactRemoveDataOutput::new(
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ContactRemoveDataOutput {
   { extra, }
 }

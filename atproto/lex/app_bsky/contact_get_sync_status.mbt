@@ -11,6 +11,16 @@ pub(all) struct ContactGetSyncStatusParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactGetSyncStatusParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactGetSyncStatusParams with Debug::{to_repr}
+
+///|
 pub fn ContactGetSyncStatusParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -29,7 +39,7 @@ pub fn ContactGetSyncStatusParams::to_lex(self : Self) -> @data.LexValue {
 ///|
 /// Builds a `ContactGetSyncStatusParams`.
 pub fn ContactGetSyncStatusParams::new(
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ContactGetSyncStatusParams {
   { extra, }
 }
@@ -44,6 +54,16 @@ pub(all) struct ContactGetSyncStatusOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactGetSyncStatusOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactGetSyncStatusOutput with Debug::{to_repr}
 
 ///|
 pub fn ContactGetSyncStatusOutput::from_lex(
@@ -72,7 +92,7 @@ pub fn ContactGetSyncStatusOutput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ContactGetSyncStatusOutput`.
 pub fn ContactGetSyncStatusOutput::new(
   sync_status? : ContactSyncStatus,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ContactGetSyncStatusOutput {
   { sync_status, extra, }
 }

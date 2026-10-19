@@ -21,6 +21,16 @@ pub(all) struct UnspeccedSearchStarterPacksSkeletonParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedSearchStarterPacksSkeletonParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedSearchStarterPacksSkeletonParams with Debug::{to_repr}
+
+///|
 pub fn UnspeccedSearchStarterPacksSkeletonParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -57,7 +67,7 @@ pub fn UnspeccedSearchStarterPacksSkeletonParams::new(
   viewer? : @syntax.Did,
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedSearchStarterPacksSkeletonParams {
   { q, viewer, limit, cursor, extra, }
 }
@@ -77,6 +87,16 @@ pub(all) struct UnspeccedSearchStarterPacksSkeletonOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedSearchStarterPacksSkeletonOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedSearchStarterPacksSkeletonOutput with Debug::{to_repr}
 
 ///|
 pub fn UnspeccedSearchStarterPacksSkeletonOutput::from_lex(
@@ -114,7 +134,7 @@ pub fn UnspeccedSearchStarterPacksSkeletonOutput::new(
   starter_packs~ : Array[UnspeccedSkeletonSearchStarterPack],
   cursor? : String,
   hits_total? : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedSearchStarterPacksSkeletonOutput {
   { starter_packs, cursor, hits_total, extra, }
 }

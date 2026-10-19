@@ -13,6 +13,16 @@ pub(all) struct SyncGetHostStatusParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncGetHostStatusParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncGetHostStatusParams with Debug::{to_repr}
+
+///|
 pub fn SyncGetHostStatusParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -34,7 +44,7 @@ pub fn SyncGetHostStatusParams::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `SyncGetHostStatusParams`.
 pub fn SyncGetHostStatusParams::new(
   hostname~ : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncGetHostStatusParams {
   { hostname, extra, }
 }
@@ -56,6 +66,16 @@ pub(all) struct SyncGetHostStatusOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncGetHostStatusOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncGetHostStatusOutput with Debug::{to_repr}
 
 ///|
 pub fn SyncGetHostStatusOutput::from_lex(
@@ -95,7 +115,7 @@ pub fn SyncGetHostStatusOutput::new(
   seq? : Int64,
   account_count? : Int64,
   status? : SyncHostStatus,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncGetHostStatusOutput {
   { hostname, seq, account_count, status, extra, }
 }

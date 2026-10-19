@@ -14,6 +14,16 @@ pub(all) struct FeedGetActorLikesParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetActorLikesParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetActorLikesParams with Debug::{to_repr}
+
+///|
 pub fn FeedGetActorLikesParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -43,7 +53,7 @@ pub fn FeedGetActorLikesParams::new(
   actor~ : @syntax.AtIdentifier,
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetActorLikesParams {
   { actor, limit, cursor, extra, }
 }
@@ -58,6 +68,16 @@ pub(all) struct FeedGetActorLikesOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetActorLikesOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetActorLikesOutput with Debug::{to_repr}
 
 ///|
 pub fn FeedGetActorLikesOutput::from_lex(
@@ -86,7 +106,7 @@ pub fn FeedGetActorLikesOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn FeedGetActorLikesOutput::new(
   feed~ : Array[FeedFeedViewPost],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetActorLikesOutput {
   { feed, cursor, extra, }
 }

@@ -15,6 +15,16 @@ pub(all) enum EmbedRecordWithMediaMediaUnion {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedRecordWithMediaMediaUnion with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedRecordWithMediaMediaUnion with Debug::{to_repr}
+
+///|
 pub fn EmbedRecordWithMediaMediaUnion::from_lex(
   value : @data.LexValue,
   path : String,
@@ -53,6 +63,16 @@ pub(all) enum EmbedRecordWithMediaViewMediaUnion {
   ExternalView(EmbedExternalView)
   Unknown(type_~ : String, value~ : @data.LexValue)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedRecordWithMediaViewMediaUnion with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedRecordWithMediaViewMediaUnion with Debug::{to_repr}
 
 ///|
 pub fn EmbedRecordWithMediaViewMediaUnion::from_lex(
@@ -96,6 +116,16 @@ pub(all) struct EmbedRecordWithMedia {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedRecordWithMedia with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedRecordWithMedia with Debug::{to_repr}
+
+///|
 pub fn EmbedRecordWithMedia::from_lex(
   value : @data.LexValue,
   path : String,
@@ -130,7 +160,7 @@ pub fn EmbedRecordWithMedia::to_lex(self : Self) -> @data.LexValue {
 pub fn EmbedRecordWithMedia::new(
   record~ : EmbedRecord,
   media~ : EmbedRecordWithMediaMediaUnion,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedRecordWithMedia {
   { record, media, extra, }
 }
@@ -144,6 +174,16 @@ pub(all) struct EmbedRecordWithMediaView {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedRecordWithMediaView with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedRecordWithMediaView with Debug::{to_repr}
 
 ///|
 pub fn EmbedRecordWithMediaView::from_lex(
@@ -180,7 +220,7 @@ pub fn EmbedRecordWithMediaView::to_lex(self : Self) -> @data.LexValue {
 pub fn EmbedRecordWithMediaView::new(
   record~ : EmbedRecordView,
   media~ : EmbedRecordWithMediaViewMediaUnion,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedRecordWithMediaView {
   { record, media, extra, }
 }

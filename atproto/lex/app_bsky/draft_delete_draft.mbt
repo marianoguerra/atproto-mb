@@ -12,6 +12,16 @@ pub(all) struct DraftDeleteDraftInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftDeleteDraftInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftDeleteDraftInput with Debug::{to_repr}
+
+///|
 pub fn DraftDeleteDraftInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -35,7 +45,7 @@ pub fn DraftDeleteDraftInput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `DraftDeleteDraftInput`.
 pub fn DraftDeleteDraftInput::new(
   id~ : @syntax.Tid,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> DraftDeleteDraftInput {
   { id, extra, }
 }

@@ -14,6 +14,16 @@ pub(all) struct AdminUpdateSubjectStatusInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminUpdateSubjectStatusInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminUpdateSubjectStatusInput with Debug::{to_repr}
+
+///|
 pub fn AdminUpdateSubjectStatusInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -56,7 +66,7 @@ pub fn AdminUpdateSubjectStatusInput::new(
   subject~ : AdminGetSubjectStatusOutputSubjectUnion,
   takedown? : AdminStatusAttr,
   deactivated? : AdminStatusAttr,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AdminUpdateSubjectStatusInput {
   { subject, takedown, deactivated, extra, }
 }
@@ -71,6 +81,16 @@ pub(all) struct AdminUpdateSubjectStatusOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminUpdateSubjectStatusOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminUpdateSubjectStatusOutput with Debug::{to_repr}
 
 ///|
 pub fn AdminUpdateSubjectStatusOutput::from_lex(
@@ -107,7 +127,7 @@ pub fn AdminUpdateSubjectStatusOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn AdminUpdateSubjectStatusOutput::new(
   subject~ : AdminGetSubjectStatusOutputSubjectUnion,
   takedown? : AdminStatusAttr,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AdminUpdateSubjectStatusOutput {
   { subject, takedown, extra, }
 }

@@ -13,6 +13,21 @@ pub(all) struct UnspeccedGetOnboardingSuggestedStarterPacksParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetOnboardingSuggestedStarterPacksParams with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetOnboardingSuggestedStarterPacksParams with Debug::{
+  to_repr,
+}
+
+///|
 pub fn UnspeccedGetOnboardingSuggestedStarterPacksParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -36,7 +51,7 @@ pub fn UnspeccedGetOnboardingSuggestedStarterPacksParams::to_lex(
 /// Builds a `UnspeccedGetOnboardingSuggestedStarterPacksParams`.
 pub fn UnspeccedGetOnboardingSuggestedStarterPacksParams::new(
   limit? : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetOnboardingSuggestedStarterPacksParams {
   { limit, extra, }
 }
@@ -51,6 +66,21 @@ pub(all) struct UnspeccedGetOnboardingSuggestedStarterPacksOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetOnboardingSuggestedStarterPacksOutput with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetOnboardingSuggestedStarterPacksOutput with Debug::{
+  to_repr,
+}
 
 ///|
 pub fn UnspeccedGetOnboardingSuggestedStarterPacksOutput::from_lex(
@@ -80,7 +110,7 @@ pub fn UnspeccedGetOnboardingSuggestedStarterPacksOutput::to_lex(
 /// Builds a `UnspeccedGetOnboardingSuggestedStarterPacksOutput`.
 pub fn UnspeccedGetOnboardingSuggestedStarterPacksOutput::new(
   starter_packs~ : Array[GraphStarterPackView],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetOnboardingSuggestedStarterPacksOutput {
   { starter_packs, extra, }
 }

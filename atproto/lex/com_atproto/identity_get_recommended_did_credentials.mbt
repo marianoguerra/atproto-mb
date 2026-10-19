@@ -20,6 +20,19 @@ pub(all) struct IdentityGetRecommendedDidCredentialsOutput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend IdentityGetRecommendedDidCredentialsOutput with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend IdentityGetRecommendedDidCredentialsOutput with Debug::{to_repr}
+
+///|
 pub fn IdentityGetRecommendedDidCredentialsOutput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -60,7 +73,7 @@ pub fn IdentityGetRecommendedDidCredentialsOutput::new(
   also_known_as? : Array[String],
   verification_methods? : @data.LexValue,
   services? : @data.LexValue,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> IdentityGetRecommendedDidCredentialsOutput {
   { rotation_keys, also_known_as, verification_methods, services, extra, }
 }

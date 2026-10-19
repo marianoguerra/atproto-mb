@@ -19,6 +19,16 @@ pub(all) struct ContactImportContactsInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactImportContactsInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactImportContactsInput with Debug::{to_repr}
+
+///|
 pub fn ContactImportContactsInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -47,7 +57,7 @@ pub fn ContactImportContactsInput::to_lex(self : Self) -> @data.LexValue {
 pub fn ContactImportContactsInput::new(
   token~ : String,
   contacts~ : Array[String],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ContactImportContactsInput {
   { token, contacts, extra, }
 }
@@ -64,6 +74,16 @@ pub(all) struct ContactImportContactsOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactImportContactsOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactImportContactsOutput with Debug::{to_repr}
 
 ///|
 pub fn ContactImportContactsOutput::from_lex(
@@ -94,7 +114,7 @@ pub fn ContactImportContactsOutput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ContactImportContactsOutput`.
 pub fn ContactImportContactsOutput::new(
   matches_and_contact_indexes~ : Array[ContactMatchAndContactIndex],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ContactImportContactsOutput {
   { matches_and_contact_indexes, extra, }
 }

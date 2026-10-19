@@ -22,19 +22,34 @@
 ///|
 /// 253 for the authority (a domain name), plus the separating dot, plus 63 for
 /// the name.
-const NSID_MAX_LENGTH : Int = 317
+const NSID_MAX_LENGTH : Int32 = 317
 
 ///|
-const NSID_MAX_SEGMENT_LENGTH : Int = 63
+const NSID_MAX_SEGMENT_LENGTH : Int32 = 63
 
 ///|
 /// A syntactically valid NSID.
 pub struct Nsid(String) derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Nsid with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Nsid with Debug::{to_repr}
+
+///|
 pub impl Show for Nsid with fn output(self, logger) {
   logger.write_string(self.0)
 }
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Nsid with Show::{output}
 
 ///|
 pub fn Nsid::to_string(self : Self) -> String {

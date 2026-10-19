@@ -19,6 +19,16 @@ pub(all) struct VideoGetUploadLimitsOutput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend VideoGetUploadLimitsOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend VideoGetUploadLimitsOutput with Debug::{to_repr}
+
+///|
 pub fn VideoGetUploadLimitsOutput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -63,7 +73,7 @@ pub fn VideoGetUploadLimitsOutput::new(
   remaining_daily_bytes? : Int64,
   message? : String,
   error? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> VideoGetUploadLimitsOutput {
   {
     can_upload,

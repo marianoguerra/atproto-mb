@@ -13,6 +13,16 @@ pub(all) struct SyncGetLatestCommitParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncGetLatestCommitParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncGetLatestCommitParams with Debug::{to_repr}
+
+///|
 pub fn SyncGetLatestCommitParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -36,7 +46,7 @@ pub fn SyncGetLatestCommitParams::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `SyncGetLatestCommitParams`.
 pub fn SyncGetLatestCommitParams::new(
   did~ : @syntax.Did,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncGetLatestCommitParams {
   { did, extra, }
 }
@@ -51,6 +61,16 @@ pub(all) struct SyncGetLatestCommitOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncGetLatestCommitOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncGetLatestCommitOutput with Debug::{to_repr}
 
 ///|
 pub fn SyncGetLatestCommitOutput::from_lex(
@@ -81,7 +101,7 @@ pub fn SyncGetLatestCommitOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn SyncGetLatestCommitOutput::new(
   cid~ : @syntax.Cid,
   rev~ : @syntax.Tid,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncGetLatestCommitOutput {
   { cid, rev, extra, }
 }

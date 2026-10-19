@@ -14,6 +14,16 @@ pub(all) struct FeedDescribeFeedGeneratorOutput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedDescribeFeedGeneratorOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedDescribeFeedGeneratorOutput with Debug::{to_repr}
+
+///|
 pub fn FeedDescribeFeedGeneratorOutput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -50,7 +60,7 @@ pub fn FeedDescribeFeedGeneratorOutput::new(
   did~ : @syntax.Did,
   feeds~ : Array[FeedDescribeFeedGeneratorFeed],
   links? : FeedDescribeFeedGeneratorLinks,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedDescribeFeedGeneratorOutput {
   { did, feeds, links, extra, }
 }
@@ -63,6 +73,16 @@ pub(all) struct FeedDescribeFeedGeneratorFeed {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedDescribeFeedGeneratorFeed with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedDescribeFeedGeneratorFeed with Debug::{to_repr}
 
 ///|
 pub fn FeedDescribeFeedGeneratorFeed::from_lex(
@@ -88,7 +108,7 @@ pub fn FeedDescribeFeedGeneratorFeed::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `FeedDescribeFeedGeneratorFeed`.
 pub fn FeedDescribeFeedGeneratorFeed::new(
   uri~ : @syntax.AtUri,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedDescribeFeedGeneratorFeed {
   { uri, extra, }
 }
@@ -104,6 +124,16 @@ pub(all) struct FeedDescribeFeedGeneratorLinks {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedDescribeFeedGeneratorLinks with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedDescribeFeedGeneratorLinks with Debug::{to_repr}
 
 ///|
 pub fn FeedDescribeFeedGeneratorLinks::from_lex(
@@ -134,7 +164,7 @@ pub fn FeedDescribeFeedGeneratorLinks::to_lex(self : Self) -> @data.LexValue {
 pub fn FeedDescribeFeedGeneratorLinks::new(
   privacy_policy? : String,
   terms_of_service? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedDescribeFeedGeneratorLinks {
   { privacy_policy, terms_of_service, extra, }
 }

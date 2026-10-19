@@ -14,6 +14,16 @@ pub(all) struct UnspeccedGetSuggestedUsersParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetSuggestedUsersParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetSuggestedUsersParams with Debug::{to_repr}
+
+///|
 pub fn UnspeccedGetSuggestedUsersParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -38,7 +48,7 @@ pub fn UnspeccedGetSuggestedUsersParams::to_lex(self : Self) -> @data.LexValue {
 pub fn UnspeccedGetSuggestedUsersParams::new(
   category? : String,
   limit? : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestedUsersParams {
   { category, limit, extra, }
 }
@@ -59,6 +69,16 @@ pub(all) struct UnspeccedGetSuggestedUsersOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetSuggestedUsersOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetSuggestedUsersOutput with Debug::{to_repr}
 
 ///|
 pub fn UnspeccedGetSuggestedUsersOutput::from_lex(
@@ -90,7 +110,7 @@ pub fn UnspeccedGetSuggestedUsersOutput::new(
   actors~ : Array[ActorProfileView],
   rec_id? : String,
   rec_id_str? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestedUsersOutput {
   { actors, rec_id, rec_id_str, extra, }
 }

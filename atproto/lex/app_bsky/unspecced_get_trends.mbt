@@ -12,6 +12,16 @@ pub(all) struct UnspeccedGetTrendsParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetTrendsParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetTrendsParams with Debug::{to_repr}
+
+///|
 pub fn UnspeccedGetTrendsParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -33,7 +43,7 @@ pub fn UnspeccedGetTrendsParams::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `UnspeccedGetTrendsParams`.
 pub fn UnspeccedGetTrendsParams::new(
   limit? : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetTrendsParams {
   { limit, extra, }
 }
@@ -51,6 +61,16 @@ pub(all) struct UnspeccedGetTrendsOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetTrendsOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetTrendsOutput with Debug::{to_repr}
 
 ///|
 pub fn UnspeccedGetTrendsOutput::from_lex(
@@ -79,7 +99,7 @@ pub fn UnspeccedGetTrendsOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn UnspeccedGetTrendsOutput::new(
   trends~ : Array[UnspeccedTrendView],
   rec_id_str? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetTrendsOutput {
   { trends, rec_id_str, extra, }
 }

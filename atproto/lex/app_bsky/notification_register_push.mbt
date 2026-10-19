@@ -12,6 +12,16 @@ pub(all) enum NotificationRegisterPushInputPlatform {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationRegisterPushInputPlatform with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationRegisterPushInputPlatform with Debug::{to_repr}
+
+///|
 pub fn NotificationRegisterPushInputPlatform::to_string(self : Self) -> String {
   match self {
     Ios => "ios"
@@ -60,6 +70,16 @@ pub(all) struct NotificationRegisterPushInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationRegisterPushInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationRegisterPushInput with Debug::{to_repr}
+
+///|
 pub fn NotificationRegisterPushInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -102,7 +122,7 @@ pub fn NotificationRegisterPushInput::new(
   platform~ : NotificationRegisterPushInputPlatform,
   app_id~ : String,
   age_restricted? : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationRegisterPushInput {
   { service_did, token, platform, app_id, age_restricted, extra, }
 }

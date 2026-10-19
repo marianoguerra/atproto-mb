@@ -17,6 +17,16 @@ pub(all) struct SyncListBlobsParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncListBlobsParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncListBlobsParams with Debug::{to_repr}
+
+///|
 pub fn SyncListBlobsParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -53,7 +63,7 @@ pub fn SyncListBlobsParams::new(
   since? : @syntax.Tid,
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncListBlobsParams {
   { did, since, limit, cursor, extra, }
 }
@@ -68,6 +78,16 @@ pub(all) struct SyncListBlobsOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncListBlobsOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncListBlobsOutput with Debug::{to_repr}
 
 ///|
 pub fn SyncListBlobsOutput::from_lex(
@@ -100,7 +120,7 @@ pub fn SyncListBlobsOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn SyncListBlobsOutput::new(
   cids~ : Array[@syntax.Cid],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncListBlobsOutput {
   { cids, cursor, extra, }
 }

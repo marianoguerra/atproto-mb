@@ -11,6 +11,16 @@ pub(all) enum VideoJobStatusState {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend VideoJobStatusState with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend VideoJobStatusState with Debug::{to_repr}
+
+///|
 pub fn VideoJobStatusState::to_string(self : Self) -> String {
   match self {
     JOBSTATECOMPLETED => "JOB_STATE_COMPLETED"
@@ -47,6 +57,16 @@ pub(all) enum VideoJobStatusFailureCode {
   GenericFailure
   Other(String)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend VideoJobStatusFailureCode with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend VideoJobStatusFailureCode with Debug::{to_repr}
 
 ///|
 pub fn VideoJobStatusFailureCode::to_string(self : Self) -> String {
@@ -101,6 +121,16 @@ pub(all) struct VideoJobStatus {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend VideoJobStatus with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend VideoJobStatus with Debug::{to_repr}
 
 ///|
 pub fn VideoJobStatus::from_lex(
@@ -169,7 +199,7 @@ pub fn VideoJobStatus::new(
   error? : String,
   failure_code? : VideoJobStatusFailureCode,
   message? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> VideoJobStatus {
   { job_id, did, state, progress, blob, error, failure_code, message, extra, }
 }

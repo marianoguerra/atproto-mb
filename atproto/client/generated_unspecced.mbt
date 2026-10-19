@@ -240,7 +240,7 @@ pub async fn Client::unspecced_search_posts_skeleton_all(
   tag? : Array[String],
   viewer? : @syntax.Did,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.UnspeccedSkeletonSearchPost] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -375,7 +375,7 @@ pub async fn Client::unspecced_search_actors_skeleton_all(
   viewer? : @syntax.Did,
   typeahead? : Bool,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.UnspeccedSkeletonSearchActor] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -440,7 +440,7 @@ pub async fn Client::unspecced_get_suggestions_skeleton_all(
   viewer? : @syntax.Did,
   limit? : Int64,
   relative_to_did? : @syntax.Did,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.UnspeccedSkeletonSearchActor] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -500,7 +500,7 @@ pub async fn Client::unspecced_get_popular_feed_generators_all(
   self : Self,
   limit? : Int64,
   query? : String,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.FeedGeneratorView] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -638,7 +638,7 @@ pub async fn Client::unspecced_search_starter_packs_skeleton_all(
   q~ : String,
   viewer? : @syntax.Did,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.UnspeccedSkeletonSearchStarterPack] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None

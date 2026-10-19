@@ -28,6 +28,16 @@ pub(all) struct NotificationPutPreferencesV2Input {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationPutPreferencesV2Input with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationPutPreferencesV2Input with Debug::{to_repr}
+
+///|
 pub fn NotificationPutPreferencesV2Input::from_lex(
   value : @data.LexValue,
   path : String,
@@ -169,7 +179,7 @@ pub fn NotificationPutPreferencesV2Input::new(
   subscribed_post? : NotificationPreference,
   unverified? : NotificationPreference,
   verified? : NotificationPreference,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationPutPreferencesV2Input {
   {
     chat,
@@ -200,6 +210,16 @@ pub(all) struct NotificationPutPreferencesV2Output {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationPutPreferencesV2Output with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationPutPreferencesV2Output with Debug::{to_repr}
+
+///|
 pub fn NotificationPutPreferencesV2Output::from_lex(
   value : @data.LexValue,
   path : String,
@@ -228,7 +248,7 @@ pub fn NotificationPutPreferencesV2Output::to_lex(
 /// Builds a `NotificationPutPreferencesV2Output`.
 pub fn NotificationPutPreferencesV2Output::new(
   preferences~ : NotificationPreferences,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationPutPreferencesV2Output {
   { preferences, extra, }
 }

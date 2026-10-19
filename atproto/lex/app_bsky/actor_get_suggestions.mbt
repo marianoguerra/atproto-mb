@@ -13,6 +13,16 @@ pub(all) struct ActorGetSuggestionsParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorGetSuggestionsParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorGetSuggestionsParams with Debug::{to_repr}
+
+///|
 pub fn ActorGetSuggestionsParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -37,7 +47,7 @@ pub fn ActorGetSuggestionsParams::to_lex(self : Self) -> @data.LexValue {
 pub fn ActorGetSuggestionsParams::new(
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorGetSuggestionsParams {
   { limit, cursor, extra, }
 }
@@ -59,6 +69,16 @@ pub(all) struct ActorGetSuggestionsOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorGetSuggestionsOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorGetSuggestionsOutput with Debug::{to_repr}
 
 ///|
 pub fn ActorGetSuggestionsOutput::from_lex(
@@ -93,7 +113,7 @@ pub fn ActorGetSuggestionsOutput::new(
   cursor? : String,
   rec_id? : Int64,
   rec_id_str? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorGetSuggestionsOutput {
   { actors, cursor, rec_id, rec_id_str, extra, }
 }

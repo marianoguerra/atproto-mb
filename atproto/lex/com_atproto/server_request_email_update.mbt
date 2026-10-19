@@ -13,6 +13,16 @@ pub(all) struct ServerRequestEmailUpdateOutput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerRequestEmailUpdateOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerRequestEmailUpdateOutput with Debug::{to_repr}
+
+///|
 pub fn ServerRequestEmailUpdateOutput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -34,7 +44,7 @@ pub fn ServerRequestEmailUpdateOutput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ServerRequestEmailUpdateOutput`.
 pub fn ServerRequestEmailUpdateOutput::new(
   token_required~ : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerRequestEmailUpdateOutput {
   { token_required, extra, }
 }

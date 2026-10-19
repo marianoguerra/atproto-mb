@@ -12,6 +12,16 @@ pub(all) struct UnspeccedGetSuggestedStarterPacksParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetSuggestedStarterPacksParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetSuggestedStarterPacksParams with Debug::{to_repr}
+
+///|
 pub fn UnspeccedGetSuggestedStarterPacksParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -35,7 +45,7 @@ pub fn UnspeccedGetSuggestedStarterPacksParams::to_lex(
 /// Builds a `UnspeccedGetSuggestedStarterPacksParams`.
 pub fn UnspeccedGetSuggestedStarterPacksParams::new(
   limit? : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestedStarterPacksParams {
   { limit, extra, }
 }
@@ -50,6 +60,16 @@ pub(all) struct UnspeccedGetSuggestedStarterPacksOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetSuggestedStarterPacksOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetSuggestedStarterPacksOutput with Debug::{to_repr}
 
 ///|
 pub fn UnspeccedGetSuggestedStarterPacksOutput::from_lex(
@@ -79,7 +99,7 @@ pub fn UnspeccedGetSuggestedStarterPacksOutput::to_lex(
 /// Builds a `UnspeccedGetSuggestedStarterPacksOutput`.
 pub fn UnspeccedGetSuggestedStarterPacksOutput::new(
   starter_packs~ : Array[GraphStarterPackView],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestedStarterPacksOutput {
   { starter_packs, extra, }
 }

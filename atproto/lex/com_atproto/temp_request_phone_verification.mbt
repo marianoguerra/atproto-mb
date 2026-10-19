@@ -13,6 +13,16 @@ pub(all) struct TempRequestPhoneVerificationInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempRequestPhoneVerificationInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempRequestPhoneVerificationInput with Debug::{to_repr}
+
+///|
 pub fn TempRequestPhoneVerificationInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -34,7 +44,7 @@ pub fn TempRequestPhoneVerificationInput::to_lex(self : Self) -> @data.LexValue 
 /// Builds a `TempRequestPhoneVerificationInput`.
 pub fn TempRequestPhoneVerificationInput::new(
   phone_number~ : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> TempRequestPhoneVerificationInput {
   { phone_number, extra, }
 }

@@ -16,6 +16,21 @@ pub(all) struct UnspeccedGetOnboardingSuggestedStarterPacksSkeletonParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetOnboardingSuggestedStarterPacksSkeletonParams with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetOnboardingSuggestedStarterPacksSkeletonParams with Debug::{
+  to_repr,
+}
+
+///|
 pub fn UnspeccedGetOnboardingSuggestedStarterPacksSkeletonParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -46,7 +61,7 @@ pub fn UnspeccedGetOnboardingSuggestedStarterPacksSkeletonParams::to_lex(
 pub fn UnspeccedGetOnboardingSuggestedStarterPacksSkeletonParams::new(
   viewer? : @syntax.Did,
   limit? : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetOnboardingSuggestedStarterPacksSkeletonParams {
   { viewer, limit, extra, }
 }
@@ -62,6 +77,21 @@ pub(all) struct UnspeccedGetOnboardingSuggestedStarterPacksSkeletonOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetOnboardingSuggestedStarterPacksSkeletonOutput with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetOnboardingSuggestedStarterPacksSkeletonOutput with Debug::{
+  to_repr,
+}
 
 ///|
 pub fn UnspeccedGetOnboardingSuggestedStarterPacksSkeletonOutput::from_lex(
@@ -93,7 +123,7 @@ pub fn UnspeccedGetOnboardingSuggestedStarterPacksSkeletonOutput::to_lex(
 /// Builds a `UnspeccedGetOnboardingSuggestedStarterPacksSkeletonOutput`.
 pub fn UnspeccedGetOnboardingSuggestedStarterPacksSkeletonOutput::new(
   starter_packs~ : Array[@syntax.AtUri],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetOnboardingSuggestedStarterPacksSkeletonOutput {
   { starter_packs, extra, }
 }

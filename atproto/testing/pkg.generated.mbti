@@ -6,13 +6,13 @@ import {
 }
 
 // Values
-pub fn error_response(Int, String, message? : String) -> @xrpc.HttpResponse
+pub fn error_response(Int32, String, message? : String) -> @xrpc.HttpResponse
 
-pub fn json_response(String, status? : Int, headers? : Array[(String, String)]) -> @xrpc.HttpResponse
+pub fn json_response(String, status? : Int32, headers? : Array[(String, String)]) -> @xrpc.HttpResponse
 
-pub fn rate_limited(Int) -> @xrpc.HttpResponse
+pub fn rate_limited(Int32) -> @xrpc.HttpResponse
 
-pub fn response(Int, String, headers? : Array[(String, String)]) -> @xrpc.HttpResponse
+pub fn response(Int32, String, headers? : Array[(String, String)]) -> @xrpc.HttpResponse
 
 // Errors
 
@@ -20,19 +20,21 @@ pub fn response(Int, String, headers? : Array[(String, String)]) -> @xrpc.HttpRe
 pub struct FakeTransport {
   responses : Array[@xrpc.HttpResponse]
   sent : Array[@xrpc.HttpRequest]
-  mut index : Int
+  mut index : Int32
   description : String
 }
-pub fn FakeTransport::body_of(Self, Int) -> String
+pub fn FakeTransport::body_of(Self, Int32) -> String
+pub fn FakeTransport::describe(Self) -> String
 pub fn FakeTransport::empty() -> Self
-pub fn FakeTransport::header_of(Self, Int, String) -> String?
+pub fn FakeTransport::header_of(Self, Int32, String) -> String?
 pub fn FakeTransport::last_request(Self) -> @xrpc.HttpRequest?
 pub fn FakeTransport::new(Array[@xrpc.HttpResponse], description? : String) -> Self
-pub fn FakeTransport::nsid_of(Self, Int) -> String
+pub fn FakeTransport::nsid_of(Self, Int32) -> String
 pub fn FakeTransport::ok(Array[String]) -> Self
-pub fn FakeTransport::query_of(Self, Int) -> String
-pub fn FakeTransport::request(Self, Int) -> @xrpc.HttpRequest
-pub fn FakeTransport::sent_count(Self) -> Int
+pub fn FakeTransport::query_of(Self, Int32) -> String
+pub fn FakeTransport::request(Self, Int32) -> @xrpc.HttpRequest
+pub async fn FakeTransport::send(Self, @xrpc.HttpRequest) -> @xrpc.HttpResponse
+pub fn FakeTransport::sent_count(Self) -> Int32
 pub impl @xrpc.Transport for FakeTransport
 
 // Type aliases

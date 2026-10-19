@@ -77,7 +77,7 @@ pub async fn Client::actor_search_actors_all(
   term? : String,
   q? : String,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.ActorProfileView] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -146,7 +146,7 @@ pub async fn Client::actor_get_suggestions(
 pub async fn Client::actor_get_suggestions_all(
   self : Self,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.ActorProfileView] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None

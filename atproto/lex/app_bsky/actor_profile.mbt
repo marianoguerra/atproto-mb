@@ -30,6 +30,16 @@ pub(all) struct ActorProfile {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorProfile with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorProfile with Debug::{to_repr}
+
+///|
 pub fn ActorProfile::from_lex(
   value : @data.LexValue,
   path : String,
@@ -124,7 +134,7 @@ pub fn ActorProfile::new(
   joined_via_starter_pack? : @com_atproto.RepoStrongRef,
   pinned_post? : @com_atproto.RepoStrongRef,
   created_at? : @syntax.Datetime,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorProfile {
   {
     display_name,

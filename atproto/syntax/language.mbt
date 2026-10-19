@@ -42,9 +42,24 @@ let grandfathered_tags : Array[String] = [
 pub struct Language(String) derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Language with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Language with Debug::{to_repr}
+
+///|
 pub impl Show for Language with fn output(self, logger) {
   logger.write_string(self.0)
 }
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Language with Show::{output}
 
 ///|
 pub fn Language::to_string(self : Self) -> String {
@@ -238,7 +253,7 @@ fn scan_language(tag : String) -> LanguageForm? {
 /// Consumes `x` and its 1-8 character subtags, returning the new index. Returns
 /// the starting index unchanged when there is nothing after the `x`, which the
 /// callers read as failure.
-fn scan_private_use(subtags : Array[String], start : Int) -> Int {
+fn scan_private_use(subtags : Array[String], start : Int32) -> Int32 {
   let mut i = start + 1
   let first = i
   while i < subtags.length() &&

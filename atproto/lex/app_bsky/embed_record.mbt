@@ -19,6 +19,16 @@ pub(all) enum EmbedRecordViewRecordUnion {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedRecordViewRecordUnion with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedRecordViewRecordUnion with Debug::{to_repr}
+
+///|
 pub fn EmbedRecordViewRecordUnion::from_lex(
   value : @data.LexValue,
   path : String,
@@ -76,6 +86,16 @@ pub(all) struct EmbedRecord {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedRecord with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedRecord with Debug::{to_repr}
+
+///|
 pub fn EmbedRecord::from_lex(
   value : @data.LexValue,
   path : String,
@@ -102,7 +122,7 @@ pub fn EmbedRecord::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `EmbedRecord`.
 pub fn EmbedRecord::new(
   record~ : @com_atproto.RepoStrongRef,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedRecord {
   { record, extra, }
 }
@@ -115,6 +135,16 @@ pub(all) struct EmbedRecordView {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedRecordView with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedRecordView with Debug::{to_repr}
 
 ///|
 pub fn EmbedRecordView::from_lex(
@@ -143,7 +173,7 @@ pub fn EmbedRecordView::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `EmbedRecordView`.
 pub fn EmbedRecordView::new(
   record~ : EmbedRecordViewRecordUnion,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedRecordView {
   { record, extra, }
 }
@@ -171,6 +201,16 @@ pub(all) struct EmbedRecordViewRecord {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedRecordViewRecord with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedRecordViewRecord with Debug::{to_repr}
 
 ///|
 pub fn EmbedRecordViewRecord::from_lex(
@@ -264,7 +304,7 @@ pub fn EmbedRecordViewRecord::new(
   like_count? : Int64,
   quote_count? : Int64,
   embeds? : Array[FeedPostViewEmbedUnion],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedRecordViewRecord {
   {
     uri,
@@ -294,6 +334,16 @@ pub(all) struct EmbedRecordViewNotFound {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedRecordViewNotFound with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedRecordViewNotFound with Debug::{to_repr}
+
+///|
 pub fn EmbedRecordViewNotFound::from_lex(
   value : @data.LexValue,
   path : String,
@@ -320,7 +370,7 @@ pub fn EmbedRecordViewNotFound::to_lex(self : Self) -> @data.LexValue {
 pub fn EmbedRecordViewNotFound::new(
   uri~ : @syntax.AtUri,
   not_found~ : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedRecordViewNotFound {
   { uri, not_found, extra, }
 }
@@ -335,6 +385,16 @@ pub(all) struct EmbedRecordViewBlocked {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedRecordViewBlocked with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedRecordViewBlocked with Debug::{to_repr}
 
 ///|
 pub fn EmbedRecordViewBlocked::from_lex(
@@ -371,7 +431,7 @@ pub fn EmbedRecordViewBlocked::new(
   uri~ : @syntax.AtUri,
   blocked~ : Bool,
   author~ : FeedBlockedAuthor,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedRecordViewBlocked {
   { uri, blocked, author, extra, }
 }
@@ -385,6 +445,16 @@ pub(all) struct EmbedRecordViewDetached {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedRecordViewDetached with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedRecordViewDetached with Debug::{to_repr}
 
 ///|
 pub fn EmbedRecordViewDetached::from_lex(
@@ -413,7 +483,7 @@ pub fn EmbedRecordViewDetached::to_lex(self : Self) -> @data.LexValue {
 pub fn EmbedRecordViewDetached::new(
   uri~ : @syntax.AtUri,
   detached~ : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedRecordViewDetached {
   { uri, detached, extra, }
 }

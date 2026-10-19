@@ -12,6 +12,16 @@ pub(all) enum ActorProfileAssociatedChatAllowIncoming {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorProfileAssociatedChatAllowIncoming with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorProfileAssociatedChatAllowIncoming with Debug::{to_repr}
+
+///|
 pub fn ActorProfileAssociatedChatAllowIncoming::to_string(
   self : Self,
 ) -> String {
@@ -52,6 +62,19 @@ pub(all) enum ActorProfileAssociatedChatAllowGroupInvites {
   Following
   Other(String)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorProfileAssociatedChatAllowGroupInvites with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorProfileAssociatedChatAllowGroupInvites with Debug::{to_repr}
 
 ///|
 pub fn ActorProfileAssociatedChatAllowGroupInvites::to_string(
@@ -95,6 +118,16 @@ pub(all) enum ActorProfileAssociatedGermShowButtonTo {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorProfileAssociatedGermShowButtonTo with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorProfileAssociatedGermShowButtonTo with Debug::{to_repr}
+
+///|
 pub fn ActorProfileAssociatedGermShowButtonTo::to_string(self : Self) -> String {
   match self {
     UsersIFollow => "usersIFollow"
@@ -131,6 +164,21 @@ pub(all) enum ActorProfileAssociatedActivitySubscriptionAllowSubscriptions {
   None
   Other(String)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorProfileAssociatedActivitySubscriptionAllowSubscriptions with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorProfileAssociatedActivitySubscriptionAllowSubscriptions with Debug::{
+  to_repr,
+}
 
 ///|
 pub fn ActorProfileAssociatedActivitySubscriptionAllowSubscriptions::to_string(
@@ -175,6 +223,16 @@ pub(all) enum ActorVerificationStateVerifiedStatus {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorVerificationStateVerifiedStatus with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorVerificationStateVerifiedStatus with Debug::{to_repr}
+
+///|
 pub fn ActorVerificationStateVerifiedStatus::to_string(self : Self) -> String {
   match self {
     Valid => "valid"
@@ -213,6 +271,19 @@ pub(all) enum ActorVerificationStateTrustedVerifierStatus {
   None
   Other(String)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorVerificationStateTrustedVerifierStatus with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorVerificationStateTrustedVerifierStatus with Debug::{to_repr}
 
 ///|
 pub fn ActorVerificationStateTrustedVerifierStatus::to_string(
@@ -270,6 +341,16 @@ pub(all) enum ActorPreferencesUnion {
   LiveEventPreferences(ActorLiveEventPreferences)
   Unknown(type_~ : String, value~ : @data.LexValue)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorPreferencesUnion with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorPreferencesUnion with Debug::{to_repr}
 
 ///|
 pub fn ActorPreferencesUnion::from_lex(
@@ -369,6 +450,16 @@ pub(all) enum ActorContentLabelPrefVisibility {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorContentLabelPrefVisibility with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorContentLabelPrefVisibility with Debug::{to_repr}
+
+///|
 pub fn ActorContentLabelPrefVisibility::to_string(self : Self) -> String {
   match self {
     Ignore => "ignore"
@@ -409,6 +500,16 @@ pub(all) enum ActorSavedFeedType {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorSavedFeedType with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorSavedFeedType with Debug::{to_repr}
+
+///|
 pub fn ActorSavedFeedType::to_string(self : Self) -> String {
   match self {
     Feed => "feed"
@@ -447,6 +548,16 @@ pub(all) enum ActorThreadViewPrefSort {
   Hotness
   Other(String)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorThreadViewPrefSort with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorThreadViewPrefSort with Debug::{to_repr}
 
 ///|
 pub fn ActorThreadViewPrefSort::to_string(self : Self) -> String {
@@ -490,6 +601,16 @@ pub(all) enum ActorMutedWordTarget {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorMutedWordTarget with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorMutedWordTarget with Debug::{to_repr}
+
+///|
 pub fn ActorMutedWordTarget::to_string(self : Self) -> String {
   match self {
     Content => "content"
@@ -523,6 +644,16 @@ pub(all) enum ActorMutedWordActorTarget {
   ExcludeFollowing
   Other(String)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorMutedWordActorTarget with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorMutedWordActorTarget with Debug::{to_repr}
 
 ///|
 pub fn ActorMutedWordActorTarget::to_string(self : Self) -> String {
@@ -562,6 +693,21 @@ pub(all) enum ActorPostInteractionSettingsPrefThreadgateAllowRulesUnion {
   ListRule(FeedThreadgateListRule)
   Unknown(type_~ : String, value~ : @data.LexValue)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorPostInteractionSettingsPrefThreadgateAllowRulesUnion with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorPostInteractionSettingsPrefThreadgateAllowRulesUnion with Debug::{
+  to_repr,
+}
 
 ///|
 pub fn ActorPostInteractionSettingsPrefThreadgateAllowRulesUnion::from_lex(
@@ -608,6 +754,21 @@ pub(all) enum ActorPostInteractionSettingsPrefPostgateEmbeddingRulesUnion {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorPostInteractionSettingsPrefPostgateEmbeddingRulesUnion with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorPostInteractionSettingsPrefPostgateEmbeddingRulesUnion with Debug::{
+  to_repr,
+}
+
+///|
 pub fn ActorPostInteractionSettingsPrefPostgateEmbeddingRulesUnion::from_lex(
   value : @data.LexValue,
   path : String,
@@ -637,6 +798,16 @@ pub(all) enum ActorStatusViewStatus {
   AppBskyActorStatusLive
   Other(String)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorStatusViewStatus with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorStatusViewStatus with Debug::{to_repr}
 
 ///|
 pub fn ActorStatusViewStatus::to_string(self : Self) -> String {
@@ -671,6 +842,16 @@ pub(all) enum ActorStatusViewEmbedUnion {
   View(EmbedExternalView)
   Unknown(type_~ : String, value~ : @data.LexValue)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorStatusViewEmbedUnion with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorStatusViewEmbedUnion with Debug::{to_repr}
 
 ///|
 pub fn ActorStatusViewEmbedUnion::from_lex(
@@ -713,6 +894,16 @@ pub(all) struct ActorProfileViewBasic {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorProfileViewBasic with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorProfileViewBasic with Debug::{to_repr}
 
 ///|
 pub fn ActorProfileViewBasic::from_lex(
@@ -821,7 +1012,7 @@ pub fn ActorProfileViewBasic::new(
   verification? : ActorVerificationState,
   status? : ActorStatusView,
   debug? : @data.LexValue,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorProfileViewBasic {
   {
     did,
@@ -864,6 +1055,16 @@ pub(all) struct ActorProfileView {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorProfileView with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorProfileView with Debug::{to_repr}
 
 ///|
 pub fn ActorProfileView::from_lex(
@@ -986,7 +1187,7 @@ pub fn ActorProfileView::new(
   verification? : ActorVerificationState,
   status? : ActorStatusView,
   debug? : @data.LexValue,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorProfileView {
   {
     did,
@@ -1043,6 +1244,16 @@ pub(all) struct ActorProfileViewDetailed {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorProfileViewDetailed with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorProfileViewDetailed with Debug::{to_repr}
 
 ///|
 pub fn ActorProfileViewDetailed::from_lex(
@@ -1219,7 +1430,7 @@ pub fn ActorProfileViewDetailed::new(
   verification? : ActorVerificationState,
   status? : ActorStatusView,
   debug? : @data.LexValue,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorProfileViewDetailed {
   {
     did,
@@ -1263,6 +1474,16 @@ pub(all) struct ActorProfileAssociated {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorProfileAssociated with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorProfileAssociated with Debug::{to_repr}
 
 ///|
 pub fn ActorProfileAssociated::from_lex(
@@ -1332,7 +1553,7 @@ pub fn ActorProfileAssociated::new(
   chat? : ActorProfileAssociatedChat,
   activity_subscription? : ActorProfileAssociatedActivitySubscription,
   germ? : ActorProfileAssociatedGerm,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorProfileAssociated {
   {
     lists,
@@ -1357,6 +1578,16 @@ pub(all) struct ActorProfileAssociatedChat {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorProfileAssociatedChat with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorProfileAssociatedChat with Debug::{to_repr}
 
 ///|
 pub fn ActorProfileAssociatedChat::from_lex(
@@ -1395,7 +1626,7 @@ pub fn ActorProfileAssociatedChat::to_lex(self : Self) -> @data.LexValue {
 pub fn ActorProfileAssociatedChat::new(
   allow_incoming~ : ActorProfileAssociatedChatAllowIncoming,
   allow_group_invites? : ActorProfileAssociatedChatAllowGroupInvites,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorProfileAssociatedChat {
   { allow_incoming, allow_group_invites, extra, }
 }
@@ -1411,6 +1642,16 @@ pub(all) struct ActorProfileAssociatedGerm {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorProfileAssociatedGerm with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorProfileAssociatedGerm with Debug::{to_repr}
 
 ///|
 pub fn ActorProfileAssociatedGerm::from_lex(
@@ -1444,7 +1685,7 @@ pub fn ActorProfileAssociatedGerm::to_lex(self : Self) -> @data.LexValue {
 pub fn ActorProfileAssociatedGerm::new(
   message_me_url~ : @syntax.Uri,
   show_button_to~ : ActorProfileAssociatedGermShowButtonTo,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorProfileAssociatedGerm {
   { message_me_url, show_button_to, extra, }
 }
@@ -1458,6 +1699,19 @@ pub(all) struct ActorProfileAssociatedActivitySubscription {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorProfileAssociatedActivitySubscription with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorProfileAssociatedActivitySubscription with Debug::{to_repr}
 
 ///|
 pub fn ActorProfileAssociatedActivitySubscription::from_lex(
@@ -1488,7 +1742,7 @@ pub fn ActorProfileAssociatedActivitySubscription::to_lex(
 /// Builds a `ActorProfileAssociatedActivitySubscription`.
 pub fn ActorProfileAssociatedActivitySubscription::new(
   allow_subscriptions~ : ActorProfileAssociatedActivitySubscriptionAllowSubscriptions,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorProfileAssociatedActivitySubscription {
   { allow_subscriptions, extra, }
 }
@@ -1530,6 +1784,16 @@ pub(all) struct ActorViewerState {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorViewerState with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorViewerState with Debug::{to_repr}
 
 ///|
 pub fn ActorViewerState::from_lex(
@@ -1636,7 +1900,7 @@ pub fn ActorViewerState::new(
   followed_by? : @syntax.AtUri,
   known_followers? : ActorKnownFollowers,
   activity_subscription? : NotificationActivitySubscription,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorViewerState {
   {
     muted,
@@ -1666,6 +1930,16 @@ pub(all) struct ActorKnownFollowers {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorKnownFollowers with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorKnownFollowers with Debug::{to_repr}
+
+///|
 pub fn ActorKnownFollowers::from_lex(
   value : @data.LexValue,
   path : String,
@@ -1692,7 +1966,7 @@ pub fn ActorKnownFollowers::to_lex(self : Self) -> @data.LexValue {
 pub fn ActorKnownFollowers::new(
   count~ : Int64,
   followers~ : Array[ActorProfileViewBasic],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorKnownFollowers {
   { count, followers, extra, }
 }
@@ -1715,6 +1989,16 @@ pub(all) struct ActorVerificationState {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorVerificationState with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorVerificationState with Debug::{to_repr}
 
 ///|
 pub fn ActorVerificationState::from_lex(
@@ -1758,7 +2042,7 @@ pub fn ActorVerificationState::new(
   verifications~ : Array[ActorVerificationView],
   verified_status~ : ActorVerificationStateVerifiedStatus,
   trusted_verifier_status~ : ActorVerificationStateTrustedVerifierStatus,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorVerificationState {
   { verifications, verified_status, trusted_verifier_status, extra, }
 }
@@ -1787,6 +2071,16 @@ pub(all) struct ActorVerificationView {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorVerificationView with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorVerificationView with Debug::{to_repr}
 
 ///|
 pub fn ActorVerificationView::from_lex(
@@ -1845,7 +2139,7 @@ pub fn ActorVerificationView::new(
   created_at~ : @syntax.Datetime,
   issuer_display_name? : String,
   issuer_handle? : @syntax.Handle,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorVerificationView {
   {
     issuer,
@@ -1887,6 +2181,16 @@ pub(all) struct ActorAdultContentPref {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorAdultContentPref with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorAdultContentPref with Debug::{to_repr}
+
+///|
 pub fn ActorAdultContentPref::from_lex(
   value : @data.LexValue,
   path : String,
@@ -1908,7 +2212,7 @@ pub fn ActorAdultContentPref::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ActorAdultContentPref`.
 pub fn ActorAdultContentPref::new(
   enabled~ : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorAdultContentPref {
   { enabled, extra, }
 }
@@ -1926,6 +2230,16 @@ pub(all) struct ActorContentLabelPref {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorContentLabelPref with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorContentLabelPref with Debug::{to_repr}
 
 ///|
 pub fn ActorContentLabelPref::from_lex(
@@ -1964,7 +2278,7 @@ pub fn ActorContentLabelPref::new(
   label~ : String,
   visibility~ : ActorContentLabelPrefVisibility,
   labeler_did? : @syntax.Did,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorContentLabelPref {
   { label, visibility, labeler_did, extra, }
 }
@@ -1981,6 +2295,16 @@ pub(all) struct ActorSavedFeed {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorSavedFeed with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorSavedFeed with Debug::{to_repr}
 
 ///|
 pub fn ActorSavedFeed::from_lex(
@@ -2018,7 +2342,7 @@ pub fn ActorSavedFeed::new(
   type_~ : ActorSavedFeedType,
   value~ : String,
   pinned~ : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorSavedFeed {
   { id, type_, value, pinned, extra, }
 }
@@ -2031,6 +2355,16 @@ pub(all) struct ActorSavedFeedsPrefV2 {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorSavedFeedsPrefV2 with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorSavedFeedsPrefV2 with Debug::{to_repr}
 
 ///|
 pub fn ActorSavedFeedsPrefV2::from_lex(
@@ -2056,7 +2390,7 @@ pub fn ActorSavedFeedsPrefV2::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ActorSavedFeedsPrefV2`.
 pub fn ActorSavedFeedsPrefV2::new(
   items~ : Array[ActorSavedFeed],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorSavedFeedsPrefV2 {
   { items, extra, }
 }
@@ -2072,6 +2406,16 @@ pub(all) struct ActorSavedFeedsPref {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorSavedFeedsPref with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorSavedFeedsPref with Debug::{to_repr}
 
 ///|
 pub fn ActorSavedFeedsPref::from_lex(
@@ -2115,7 +2459,7 @@ pub fn ActorSavedFeedsPref::new(
   pinned~ : Array[@syntax.AtUri],
   saved~ : Array[@syntax.AtUri],
   timeline_index? : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorSavedFeedsPref {
   { pinned, saved, timeline_index, extra, }
 }
@@ -2130,6 +2474,16 @@ pub(all) struct ActorPersonalDetailsPref {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorPersonalDetailsPref with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorPersonalDetailsPref with Debug::{to_repr}
 
 ///|
 pub fn ActorPersonalDetailsPref::from_lex(
@@ -2157,7 +2511,7 @@ pub fn ActorPersonalDetailsPref::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ActorPersonalDetailsPref`.
 pub fn ActorPersonalDetailsPref::new(
   birth_date? : @syntax.Datetime,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorPersonalDetailsPref {
   { birth_date, extra, }
 }
@@ -2181,6 +2535,16 @@ pub(all) struct ActorDeclaredAgePref {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorDeclaredAgePref with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorDeclaredAgePref with Debug::{to_repr}
 
 ///|
 pub fn ActorDeclaredAgePref::from_lex(
@@ -2216,7 +2580,7 @@ pub fn ActorDeclaredAgePref::new(
   is_over_age13? : Bool,
   is_over_age16? : Bool,
   is_over_age18? : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorDeclaredAgePref {
   { is_over_age13, is_over_age16, is_over_age18, extra, }
 }
@@ -2245,6 +2609,16 @@ pub(all) struct ActorFeedViewPref {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorFeedViewPref with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorFeedViewPref with Debug::{to_repr}
 
 ///|
 pub fn ActorFeedViewPref::from_lex(
@@ -2311,7 +2685,7 @@ pub fn ActorFeedViewPref::new(
   hide_replies_by_like_count? : Int64,
   hide_reposts? : Bool,
   hide_quote_posts? : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorFeedViewPref {
   {
     feed,
@@ -2333,6 +2707,16 @@ pub(all) struct ActorThreadViewPref {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorThreadViewPref with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorThreadViewPref with Debug::{to_repr}
 
 ///|
 pub fn ActorThreadViewPref::from_lex(
@@ -2361,7 +2745,7 @@ pub fn ActorThreadViewPref::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ActorThreadViewPref`.
 pub fn ActorThreadViewPref::new(
   sort? : ActorThreadViewPrefSort,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorThreadViewPref {
   { sort, extra, }
 }
@@ -2376,6 +2760,16 @@ pub(all) struct ActorInterestsPref {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorInterestsPref with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorInterestsPref with Debug::{to_repr}
 
 ///|
 pub fn ActorInterestsPref::from_lex(
@@ -2401,7 +2795,7 @@ pub fn ActorInterestsPref::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ActorInterestsPref`.
 pub fn ActorInterestsPref::new(
   tags~ : Array[String],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorInterestsPref {
   { tags, extra, }
 }
@@ -2427,6 +2821,16 @@ pub(all) struct ActorMutedWord {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorMutedWord with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorMutedWord with Debug::{to_repr}
 
 ///|
 pub fn ActorMutedWord::from_lex(
@@ -2473,7 +2877,7 @@ pub fn ActorMutedWord::new(
   id? : String,
   actor_target? : ActorMutedWordActorTarget,
   expires_at? : @syntax.Datetime,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorMutedWord {
   { value, targets, id, actor_target, expires_at, extra, }
 }
@@ -2487,6 +2891,16 @@ pub(all) struct ActorMutedWordsPref {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorMutedWordsPref with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorMutedWordsPref with Debug::{to_repr}
 
 ///|
 pub fn ActorMutedWordsPref::from_lex(
@@ -2512,7 +2926,7 @@ pub fn ActorMutedWordsPref::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ActorMutedWordsPref`.
 pub fn ActorMutedWordsPref::new(
   items~ : Array[ActorMutedWord],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorMutedWordsPref {
   { items, extra, }
 }
@@ -2526,6 +2940,16 @@ pub(all) struct ActorHiddenPostsPref {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorHiddenPostsPref with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorHiddenPostsPref with Debug::{to_repr}
 
 ///|
 pub fn ActorHiddenPostsPref::from_lex(
@@ -2555,7 +2979,7 @@ pub fn ActorHiddenPostsPref::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ActorHiddenPostsPref`.
 pub fn ActorHiddenPostsPref::new(
   items~ : Array[@syntax.AtUri],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorHiddenPostsPref {
   { items, extra, }
 }
@@ -2568,6 +2992,16 @@ pub(all) struct ActorLabelersPref {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorLabelersPref with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorLabelersPref with Debug::{to_repr}
 
 ///|
 pub fn ActorLabelersPref::from_lex(
@@ -2593,7 +3027,7 @@ pub fn ActorLabelersPref::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ActorLabelersPref`.
 pub fn ActorLabelersPref::new(
   labelers~ : Array[ActorLabelerPrefItem],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorLabelersPref {
   { labelers, extra, }
 }
@@ -2606,6 +3040,16 @@ pub(all) struct ActorLabelerPrefItem {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorLabelerPrefItem with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorLabelerPrefItem with Debug::{to_repr}
 
 ///|
 pub fn ActorLabelerPrefItem::from_lex(
@@ -2631,7 +3075,7 @@ pub fn ActorLabelerPrefItem::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ActorLabelerPrefItem`.
 pub fn ActorLabelerPrefItem::new(
   did~ : @syntax.Did,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorLabelerPrefItem {
   { did, extra, }
 }
@@ -2656,6 +3100,16 @@ pub(all) struct ActorBskyAppStatePref {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorBskyAppStatePref with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorBskyAppStatePref with Debug::{to_repr}
 
 ///|
 pub fn ActorBskyAppStatePref::from_lex(
@@ -2705,7 +3159,7 @@ pub fn ActorBskyAppStatePref::new(
   is_beta_user? : Bool,
   queued_nudges? : Array[String],
   nuxs? : Array[ActorNux],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorBskyAppStatePref {
   { active_progress_guide, is_beta_user, queued_nudges, nuxs, extra, }
 }
@@ -2720,6 +3174,16 @@ pub(all) struct ActorBskyAppProgressGuide {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorBskyAppProgressGuide with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorBskyAppProgressGuide with Debug::{to_repr}
 
 ///|
 pub fn ActorBskyAppProgressGuide::from_lex(
@@ -2743,7 +3207,7 @@ pub fn ActorBskyAppProgressGuide::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ActorBskyAppProgressGuide`.
 pub fn ActorBskyAppProgressGuide::new(
   guide~ : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorBskyAppProgressGuide {
   { guide, extra, }
 }
@@ -2765,6 +3229,16 @@ pub(all) struct ActorNux {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorNux with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorNux with Debug::{to_repr}
 
 ///|
 pub fn ActorNux::from_lex(
@@ -2801,7 +3275,7 @@ pub fn ActorNux::new(
   completed~ : Bool,
   data? : String,
   expires_at? : @syntax.Datetime,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorNux {
   { id, completed, data, expires_at, extra, }
 }
@@ -2817,6 +3291,16 @@ pub(all) struct ActorVerificationPrefs {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorVerificationPrefs with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorVerificationPrefs with Debug::{to_repr}
 
 ///|
 pub fn ActorVerificationPrefs::from_lex(
@@ -2842,7 +3326,7 @@ pub fn ActorVerificationPrefs::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ActorVerificationPrefs`.
 pub fn ActorVerificationPrefs::new(
   hide_badges? : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorVerificationPrefs {
   { hide_badges, extra, }
 }
@@ -2861,6 +3345,16 @@ pub(all) struct ActorLiveEventPreferences {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorLiveEventPreferences with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorLiveEventPreferences with Debug::{to_repr}
 
 ///|
 pub fn ActorLiveEventPreferences::from_lex(
@@ -2893,7 +3387,7 @@ pub fn ActorLiveEventPreferences::to_lex(self : Self) -> @data.LexValue {
 pub fn ActorLiveEventPreferences::new(
   hidden_feed_ids? : Array[String],
   hide_all_feeds? : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorLiveEventPreferences {
   { hidden_feed_ids, hide_all_feeds, extra, }
 }
@@ -2922,6 +3416,16 @@ pub(all) struct ActorPostInteractionSettingsPref {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorPostInteractionSettingsPref with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorPostInteractionSettingsPref with Debug::{to_repr}
 
 ///|
 pub fn ActorPostInteractionSettingsPref::from_lex(
@@ -2981,7 +3485,7 @@ pub fn ActorPostInteractionSettingsPref::new(
   postgate_embedding_rules? : Array[
     ActorPostInteractionSettingsPrefPostgateEmbeddingRulesUnion,
   ],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorPostInteractionSettingsPref {
   { threadgate_allow_rules, postgate_embedding_rules, extra, }
 }
@@ -3012,6 +3516,16 @@ pub(all) struct ActorStatusView {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorStatusView with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorStatusView with Debug::{to_repr}
 
 ///|
 pub fn ActorStatusView::from_lex(
@@ -3094,7 +3608,7 @@ pub fn ActorStatusView::new(
   expires_at? : @syntax.Datetime,
   is_active? : Bool,
   is_disabled? : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorStatusView {
   {
     status,

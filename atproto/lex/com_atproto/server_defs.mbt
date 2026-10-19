@@ -20,6 +20,16 @@ pub(all) struct ServerInviteCode {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerInviteCode with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerInviteCode with Debug::{to_repr}
+
+///|
 pub fn ServerInviteCode::from_lex(
   value : @data.LexValue,
   path : String,
@@ -72,7 +82,7 @@ pub fn ServerInviteCode::new(
   created_by~ : String,
   created_at~ : @syntax.Datetime,
   uses~ : Array[ServerInviteCodeUse],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerInviteCode {
   {
     code,
@@ -97,6 +107,16 @@ pub(all) struct ServerInviteCodeUse {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerInviteCodeUse with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerInviteCodeUse with Debug::{to_repr}
 
 ///|
 pub fn ServerInviteCodeUse::from_lex(
@@ -127,7 +147,7 @@ pub fn ServerInviteCodeUse::to_lex(self : Self) -> @data.LexValue {
 pub fn ServerInviteCodeUse::new(
   used_by~ : @syntax.Did,
   used_at~ : @syntax.Datetime,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerInviteCodeUse {
   { used_by, used_at, extra, }
 }

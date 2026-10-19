@@ -13,6 +13,19 @@ pub(all) enum TempCheckHandleAvailabilityOutputResultUnion {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempCheckHandleAvailabilityOutputResultUnion with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempCheckHandleAvailabilityOutputResultUnion with Debug::{to_repr}
+
+///|
 pub fn TempCheckHandleAvailabilityOutputResultUnion::from_lex(
   value : @data.LexValue,
   path : String,
@@ -67,6 +80,16 @@ pub(all) struct TempCheckHandleAvailabilityParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempCheckHandleAvailabilityParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempCheckHandleAvailabilityParams with Debug::{to_repr}
+
+///|
 pub fn TempCheckHandleAvailabilityParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -100,7 +123,7 @@ pub fn TempCheckHandleAvailabilityParams::new(
   handle~ : @syntax.Handle,
   email? : String,
   birth_date? : @syntax.Datetime,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> TempCheckHandleAvailabilityParams {
   { handle, email, birth_date, extra, }
 }
@@ -116,6 +139,16 @@ pub(all) struct TempCheckHandleAvailabilityOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempCheckHandleAvailabilityOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempCheckHandleAvailabilityOutput with Debug::{to_repr}
 
 ///|
 pub fn TempCheckHandleAvailabilityOutput::from_lex(
@@ -149,7 +182,7 @@ pub fn TempCheckHandleAvailabilityOutput::to_lex(self : Self) -> @data.LexValue 
 pub fn TempCheckHandleAvailabilityOutput::new(
   handle~ : @syntax.Handle,
   result~ : TempCheckHandleAvailabilityOutputResultUnion,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> TempCheckHandleAvailabilityOutput {
   { handle, result, extra, }
 }
@@ -168,6 +201,19 @@ pub(all) struct TempCheckHandleAvailabilityResultAvailable {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempCheckHandleAvailabilityResultAvailable with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempCheckHandleAvailabilityResultAvailable with Debug::{to_repr}
 
 ///|
 pub fn TempCheckHandleAvailabilityResultAvailable::from_lex(
@@ -190,7 +236,7 @@ pub fn TempCheckHandleAvailabilityResultAvailable::to_lex(
 ///|
 /// Builds a `TempCheckHandleAvailabilityResultAvailable`.
 pub fn TempCheckHandleAvailabilityResultAvailable::new(
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> TempCheckHandleAvailabilityResultAvailable {
   { extra, }
 }
@@ -206,6 +252,19 @@ pub(all) struct TempCheckHandleAvailabilityResultUnavailable {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempCheckHandleAvailabilityResultUnavailable with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempCheckHandleAvailabilityResultUnavailable with Debug::{to_repr}
 
 ///|
 pub fn TempCheckHandleAvailabilityResultUnavailable::from_lex(
@@ -235,7 +294,7 @@ pub fn TempCheckHandleAvailabilityResultUnavailable::to_lex(
 /// Builds a `TempCheckHandleAvailabilityResultUnavailable`.
 pub fn TempCheckHandleAvailabilityResultUnavailable::new(
   suggestions~ : Array[TempCheckHandleAvailabilitySuggestion],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> TempCheckHandleAvailabilityResultUnavailable {
   { suggestions, extra, }
 }
@@ -252,6 +311,16 @@ pub(all) struct TempCheckHandleAvailabilitySuggestion {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempCheckHandleAvailabilitySuggestion with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempCheckHandleAvailabilitySuggestion with Debug::{to_repr}
 
 ///|
 pub fn TempCheckHandleAvailabilitySuggestion::from_lex(
@@ -282,7 +351,7 @@ pub fn TempCheckHandleAvailabilitySuggestion::to_lex(
 pub fn TempCheckHandleAvailabilitySuggestion::new(
   handle~ : @syntax.Handle,
   method_~ : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> TempCheckHandleAvailabilitySuggestion {
   { handle, method_, extra, }
 }

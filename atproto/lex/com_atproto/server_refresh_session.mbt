@@ -12,6 +12,16 @@ pub(all) enum ServerRefreshSessionOutputStatus {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerRefreshSessionOutputStatus with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerRefreshSessionOutputStatus with Debug::{to_repr}
+
+///|
 pub fn ServerRefreshSessionOutputStatus::to_string(self : Self) -> String {
   match self {
     Takendown => "takendown"
@@ -63,6 +73,16 @@ pub(all) struct ServerRefreshSessionOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerRefreshSessionOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerRefreshSessionOutput with Debug::{to_repr}
 
 ///|
 pub fn ServerRefreshSessionOutput::from_lex(
@@ -138,7 +158,7 @@ pub fn ServerRefreshSessionOutput::new(
   email_auth_factor? : Bool,
   active? : Bool,
   status? : ServerRefreshSessionOutputStatus,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerRefreshSessionOutput {
   {
     access_jwt,

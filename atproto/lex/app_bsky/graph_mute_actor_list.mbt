@@ -12,6 +12,16 @@ pub(all) struct GraphMuteActorListInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphMuteActorListInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphMuteActorListInput with Debug::{to_repr}
+
+///|
 pub fn GraphMuteActorListInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -35,7 +45,7 @@ pub fn GraphMuteActorListInput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `GraphMuteActorListInput`.
 pub fn GraphMuteActorListInput::new(
   list~ : @syntax.AtUri,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphMuteActorListInput {
   { list, extra, }
 }

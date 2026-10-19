@@ -11,6 +11,16 @@ pub(all) enum NotificationChatPreferenceInclude {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationChatPreferenceInclude with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationChatPreferenceInclude with Debug::{to_repr}
+
+///|
 pub fn NotificationChatPreferenceInclude::to_string(self : Self) -> String {
   match self {
     All => "all"
@@ -44,6 +54,16 @@ pub(all) enum NotificationFilterablePreferenceInclude {
   Follows
   Other(String)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationFilterablePreferenceInclude with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationFilterablePreferenceInclude with Debug::{to_repr}
 
 ///|
 pub fn NotificationFilterablePreferenceInclude::to_string(
@@ -84,6 +104,16 @@ pub(all) struct NotificationRecordDeleted {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationRecordDeleted with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationRecordDeleted with Debug::{to_repr}
+
+///|
 pub fn NotificationRecordDeleted::from_lex(
   value : @data.LexValue,
   path : String,
@@ -102,7 +132,7 @@ pub fn NotificationRecordDeleted::to_lex(self : Self) -> @data.LexValue {
 ///|
 /// Builds a `NotificationRecordDeleted`.
 pub fn NotificationRecordDeleted::new(
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationRecordDeleted {
   { extra, }
 }
@@ -119,6 +149,16 @@ pub(all) struct NotificationChatPreference {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationChatPreference with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationChatPreference with Debug::{to_repr}
 
 ///|
 pub fn NotificationChatPreference::from_lex(
@@ -150,7 +190,7 @@ pub fn NotificationChatPreference::to_lex(self : Self) -> @data.LexValue {
 pub fn NotificationChatPreference::new(
   include_~ : NotificationChatPreferenceInclude,
   push~ : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationChatPreference {
   { include_, push, extra, }
 }
@@ -166,6 +206,16 @@ pub(all) struct NotificationFilterablePreference {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationFilterablePreference with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationFilterablePreference with Debug::{to_repr}
 
 ///|
 pub fn NotificationFilterablePreference::from_lex(
@@ -200,7 +250,7 @@ pub fn NotificationFilterablePreference::new(
   include_~ : NotificationFilterablePreferenceInclude,
   list~ : Bool,
   push~ : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationFilterablePreference {
   { include_, list, push, extra, }
 }
@@ -214,6 +264,16 @@ pub(all) struct NotificationPreference {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationPreference with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationPreference with Debug::{to_repr}
 
 ///|
 pub fn NotificationPreference::from_lex(
@@ -240,7 +300,7 @@ pub fn NotificationPreference::to_lex(self : Self) -> @data.LexValue {
 pub fn NotificationPreference::new(
   list~ : Bool,
   push~ : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationPreference {
   { list, push, extra, }
 }
@@ -269,6 +329,16 @@ pub(all) struct NotificationPreferences {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationPreferences with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationPreferences with Debug::{to_repr}
 
 ///|
 pub fn NotificationPreferences::from_lex(
@@ -408,7 +478,7 @@ pub fn NotificationPreferences::new(
   subscribed_post~ : NotificationPreference,
   unverified~ : NotificationPreference,
   verified~ : NotificationPreference,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationPreferences {
   {
     chat,
@@ -439,6 +509,16 @@ pub(all) struct NotificationActivitySubscription {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationActivitySubscription with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationActivitySubscription with Debug::{to_repr}
+
+///|
 pub fn NotificationActivitySubscription::from_lex(
   value : @data.LexValue,
   path : String,
@@ -463,7 +543,7 @@ pub fn NotificationActivitySubscription::to_lex(self : Self) -> @data.LexValue {
 pub fn NotificationActivitySubscription::new(
   post~ : Bool,
   reply~ : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationActivitySubscription {
   { post, reply, extra, }
 }
@@ -479,6 +559,16 @@ pub(all) struct NotificationSubjectActivitySubscription {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationSubjectActivitySubscription with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationSubjectActivitySubscription with Debug::{to_repr}
 
 ///|
 pub fn NotificationSubjectActivitySubscription::from_lex(
@@ -514,7 +604,7 @@ pub fn NotificationSubjectActivitySubscription::to_lex(
 pub fn NotificationSubjectActivitySubscription::new(
   subject~ : @syntax.Did,
   activity_subscription~ : NotificationActivitySubscription,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationSubjectActivitySubscription {
   { subject, activity_subscription, extra, }
 }

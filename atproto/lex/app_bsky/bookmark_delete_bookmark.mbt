@@ -12,6 +12,16 @@ pub(all) struct BookmarkDeleteBookmarkInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend BookmarkDeleteBookmarkInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend BookmarkDeleteBookmarkInput with Debug::{to_repr}
+
+///|
 pub fn BookmarkDeleteBookmarkInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -35,7 +45,7 @@ pub fn BookmarkDeleteBookmarkInput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `BookmarkDeleteBookmarkInput`.
 pub fn BookmarkDeleteBookmarkInput::new(
   uri~ : @syntax.AtUri,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> BookmarkDeleteBookmarkInput {
   { uri, extra, }
 }

@@ -23,6 +23,16 @@ pub(all) enum Nullable[T] {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Nullable with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Nullable with Debug::{to_repr}
+
+///|
 /// The value, if there is one. Both empty cases collapse here, which is fine
 /// for a reader -- it is the WRITER that needs all three.
 pub fn[T] Nullable::value(self : Self[T]) -> T? {
@@ -48,7 +58,7 @@ pub fn[T] Nullable::is_null(self : Self[T]) -> Bool {
 pub fn[T] take_nullable(
   rest : Map[String, LexValue],
   key : String,
-  path? : String = "",
+  path~ : String = "",
   parse : (LexValue, String) -> T raise DecodeError,
 ) -> Nullable[T] raise DecodeError {
   match rest.get(key) {

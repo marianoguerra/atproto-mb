@@ -13,6 +13,16 @@ pub(all) struct BookmarkGetBookmarksParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend BookmarkGetBookmarksParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend BookmarkGetBookmarksParams with Debug::{to_repr}
+
+///|
 pub fn BookmarkGetBookmarksParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -37,7 +47,7 @@ pub fn BookmarkGetBookmarksParams::to_lex(self : Self) -> @data.LexValue {
 pub fn BookmarkGetBookmarksParams::new(
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> BookmarkGetBookmarksParams {
   { limit, cursor, extra, }
 }
@@ -52,6 +62,16 @@ pub(all) struct BookmarkGetBookmarksOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend BookmarkGetBookmarksOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend BookmarkGetBookmarksOutput with Debug::{to_repr}
 
 ///|
 pub fn BookmarkGetBookmarksOutput::from_lex(
@@ -80,7 +100,7 @@ pub fn BookmarkGetBookmarksOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn BookmarkGetBookmarksOutput::new(
   bookmarks~ : Array[BookmarkBookmarkView],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> BookmarkGetBookmarksOutput {
   { bookmarks, cursor, extra, }
 }

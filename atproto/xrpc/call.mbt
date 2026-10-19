@@ -21,6 +21,16 @@ pub(all) enum Method {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Method with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Method with Debug::{to_repr}
+
+///|
 pub fn Method::http_method(self : Self) -> String {
   match self {
     Query => "GET"
@@ -42,6 +52,16 @@ pub(all) enum Body {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Body with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Body with Debug::{to_repr}
+
+///|
 /// How the caller proves who it is.
 pub(all) enum Credential {
   Anonymous
@@ -49,6 +69,16 @@ pub(all) enum Credential {
   /// sent this way -- `refreshSession` is the one call that uses the latter.
   Bearer(String)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Credential with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Credential with Debug::{to_repr}
 
 ///|
 pub const USER_AGENT : String = "marianoguerra-atproto-mb"
@@ -66,11 +96,11 @@ pub fn build_request(
   nsid : @syntax.Nsid,
   // Spelled `kind` because `method` is a reserved word.
   kind : Method,
-  params? : Params = Params::new(),
-  body? : Body = Empty,
-  credential? : Credential = Anonymous,
+  params~ : Params = Params::new(),
+  body~ : Body = Empty,
+  credential~ : Credential = Anonymous,
   accept? : String,
-  extra_headers? : Map[String, String] = Map([]),
+  extra_headers~ : Map[String, String] = Map([]),
 ) -> HttpRequest {
   let origin = if service.has_suffix("/") {
     service[:service.length() - 1].to_owned()
@@ -208,7 +238,7 @@ fn decode_or_none(text : String) -> @data.LexValue? {
 /// The table is the reference implementation's `ResponseType`. Anything
 /// unlisted collapses to `InvalidRequest` below 500 and `InternalServerError`
 /// at or above, which is what upstream's fallback does.
-pub fn status_error_name(status : Int) -> String {
+pub fn status_error_name(status : Int32) -> String {
   match status {
     400 => "InvalidRequest"
     401 => "AuthenticationRequired"

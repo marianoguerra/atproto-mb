@@ -26,6 +26,16 @@ pub(all) enum AuthMode {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AuthMode with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AuthMode with Debug::{to_repr}
+
+///|
 pub struct Client {
   transport : &@xrpc.Transport
   /// Where requests go when there is no session to say otherwise.
@@ -45,10 +55,10 @@ pub struct Client {
 ///|
 pub fn Client::new(
   transport : &@xrpc.Transport,
-  service? : String = "https://bsky.social",
-  auth? : AuthMode = Anonymous,
+  service~ : String = "https://bsky.social",
+  auth~ : AuthMode = Anonymous,
   on_session? : (Session) -> Unit,
-  extra_headers? : Map[String, String] = Map([]),
+  extra_headers~ : Map[String, String] = Map([]),
 ) -> Client {
   { transport, service, auth, on_session, extra_headers, refreshing: false, }
 }
@@ -106,8 +116,8 @@ pub async fn Client::call(
   self : Self,
   nsid : @syntax.Nsid,
   kind : @xrpc.Method,
-  params? : @xrpc.Params = @xrpc.Params::new(),
-  body? : @xrpc.Body = Empty,
+  params~ : @xrpc.Params = @xrpc.Params::new(),
+  body~ : @xrpc.Body = Empty,
 ) -> @data.LexValue raise @xrpc.XrpcError {
   @xrpc.interpret(self.send(nsid, kind, params, body, "application/json"))
 }
@@ -119,9 +129,9 @@ pub async fn Client::call_bytes(
   self : Self,
   nsid : @syntax.Nsid,
   kind : @xrpc.Method,
-  params? : @xrpc.Params = @xrpc.Params::new(),
-  body? : @xrpc.Body = Empty,
-  accept? : String = "*/*",
+  params~ : @xrpc.Params = @xrpc.Params::new(),
+  body~ : @xrpc.Body = Empty,
+  accept~ : String = "*/*",
 ) -> Bytes raise @xrpc.XrpcError {
   @xrpc.interpret_bytes(self.send(nsid, kind, params, body, accept))
 }

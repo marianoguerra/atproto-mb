@@ -15,6 +15,16 @@ pub(all) enum SyncListReposRepoStatus {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncListReposRepoStatus with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncListReposRepoStatus with Debug::{to_repr}
+
+///|
 pub fn SyncListReposRepoStatus::to_string(self : Self) -> String {
   match self {
     Takendown => "takendown"
@@ -60,6 +70,16 @@ pub(all) struct SyncListReposParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncListReposParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncListReposParams with Debug::{to_repr}
+
+///|
 pub fn SyncListReposParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -84,7 +104,7 @@ pub fn SyncListReposParams::to_lex(self : Self) -> @data.LexValue {
 pub fn SyncListReposParams::new(
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncListReposParams {
   { limit, cursor, extra, }
 }
@@ -99,6 +119,16 @@ pub(all) struct SyncListReposOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncListReposOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncListReposOutput with Debug::{to_repr}
 
 ///|
 pub fn SyncListReposOutput::from_lex(
@@ -127,7 +157,7 @@ pub fn SyncListReposOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn SyncListReposOutput::new(
   repos~ : Array[SyncListReposRepo],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncListReposOutput {
   { repos, cursor, extra, }
 }
@@ -148,6 +178,16 @@ pub(all) struct SyncListReposRepo {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncListReposRepo with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncListReposRepo with Debug::{to_repr}
 
 ///|
 pub fn SyncListReposRepo::from_lex(
@@ -194,7 +234,7 @@ pub fn SyncListReposRepo::new(
   rev~ : @syntax.Tid,
   active? : Bool,
   status? : SyncListReposRepoStatus,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncListReposRepo {
   { did, head, rev, active, status, extra, }
 }

@@ -14,6 +14,16 @@ pub(all) struct AdminUpdateAccountEmailInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminUpdateAccountEmailInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminUpdateAccountEmailInput with Debug::{to_repr}
+
+///|
 pub fn AdminUpdateAccountEmailInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -40,7 +50,7 @@ pub fn AdminUpdateAccountEmailInput::to_lex(self : Self) -> @data.LexValue {
 pub fn AdminUpdateAccountEmailInput::new(
   account~ : @syntax.AtIdentifier,
   email~ : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AdminUpdateAccountEmailInput {
   { account, email, extra, }
 }

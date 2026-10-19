@@ -14,6 +14,16 @@ pub(all) struct UnspeccedGetPopularFeedGeneratorsParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetPopularFeedGeneratorsParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetPopularFeedGeneratorsParams with Debug::{to_repr}
+
+///|
 pub fn UnspeccedGetPopularFeedGeneratorsParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -43,7 +53,7 @@ pub fn UnspeccedGetPopularFeedGeneratorsParams::new(
   limit? : Int64,
   cursor? : String,
   query? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetPopularFeedGeneratorsParams {
   { limit, cursor, query, extra, }
 }
@@ -58,6 +68,16 @@ pub(all) struct UnspeccedGetPopularFeedGeneratorsOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetPopularFeedGeneratorsOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetPopularFeedGeneratorsOutput with Debug::{to_repr}
 
 ///|
 pub fn UnspeccedGetPopularFeedGeneratorsOutput::from_lex(
@@ -88,7 +108,7 @@ pub fn UnspeccedGetPopularFeedGeneratorsOutput::to_lex(
 pub fn UnspeccedGetPopularFeedGeneratorsOutput::new(
   feeds~ : Array[FeedGeneratorView],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetPopularFeedGeneratorsOutput {
   { feeds, cursor, extra, }
 }

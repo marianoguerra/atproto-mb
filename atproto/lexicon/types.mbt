@@ -37,6 +37,16 @@ pub(all) enum StringFormat {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend StringFormat with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend StringFormat with Debug::{to_repr}
+
+///|
 pub fn StringFormat::of_name(name : String) -> StringFormat? {
   match name {
     "datetime" => Some(Datetime)
@@ -78,12 +88,12 @@ pub(all) struct LexString {
   default_ : String?
   /// UTF-8 BYTES, not characters. The distinction is invisible until someone
   /// posts in a language that is not English.
-  min_length : Int?
-  max_length : Int?
+  min_length : Int32?
+  max_length : Int32?
   /// Grapheme clusters -- what a person would call a character, and what a
   /// post's 300-character limit is actually counted in.
-  min_graphemes : Int?
-  max_graphemes : Int?
+  min_graphemes : Int32?
+  max_graphemes : Int32?
   /// A CLOSED set: a value outside it is invalid.
   enum_ : Array[String]?
   const_ : String?
@@ -92,6 +102,16 @@ pub(all) struct LexString {
   /// a value added after this code was generated.
   known_values : Array[String]?
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexString with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexString with Debug::{to_repr}
 
 ///|
 pub(all) struct LexInteger {
@@ -105,6 +125,16 @@ pub(all) struct LexInteger {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexInteger with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexInteger with Debug::{to_repr}
+
+///|
 pub(all) struct LexBoolean {
   description : String?
   default_ : Bool?
@@ -112,11 +142,31 @@ pub(all) struct LexBoolean {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexBoolean with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexBoolean with Debug::{to_repr}
+
+///|
 pub(all) struct LexBytes {
   description : String?
-  min_length : Int?
-  max_length : Int?
+  min_length : Int32?
+  max_length : Int32?
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexBytes with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexBytes with Debug::{to_repr}
 
 ///|
 pub(all) struct LexBlob {
@@ -127,12 +177,32 @@ pub(all) struct LexBlob {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexBlob with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexBlob with Debug::{to_repr}
+
+///|
 pub(all) struct LexArray {
   description : String?
   items : LexType
-  min_length : Int?
-  max_length : Int?
+  min_length : Int32?
+  max_length : Int32?
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexArray with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexArray with Debug::{to_repr}
 
 ///|
 /// Properties are an ORDERED list, not a map. Generated code comes out in
@@ -150,6 +220,16 @@ pub(all) struct LexObject {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexObject with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexObject with Debug::{to_repr}
+
+///|
 /// How a record's key is formed.
 pub(all) enum RecordKeyKind {
   /// Any valid record key.
@@ -160,6 +240,16 @@ pub(all) enum RecordKeyKind {
   /// A fixed string; `literal:self` for singletons like `actor.profile`.
   Literal(String)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RecordKeyKind with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RecordKeyKind with Debug::{to_repr}
 
 ///|
 /// The request or response payload of an XRPC method.
@@ -173,12 +263,32 @@ pub(all) struct LexPayload {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexPayload with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexPayload with Debug::{to_repr}
+
+///|
 /// A named error an endpoint may return, from its Lexicon's `errors` array.
 /// These become the constants a caller matches `XrpcError::error_name` against.
 pub(all) struct LexError {
   name : String
   description : String?
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexError with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexError with Debug::{to_repr}
 
 ///|
 pub(all) struct LexMethod {
@@ -191,6 +301,16 @@ pub(all) struct LexMethod {
   output : LexPayload?
   errors : Array[LexError]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexMethod with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexMethod with Debug::{to_repr}
 
 ///|
 /// Every shape a Lexicon definition can take.
@@ -227,6 +347,16 @@ pub(all) enum LexType {
   /// and skipped by the generator -- these describe scopes, not data.
   PermissionSet(@data.LexValue)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexType with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexType with Debug::{to_repr}
 
 ///|
 /// The `type` string this def would be written as, for error messages.

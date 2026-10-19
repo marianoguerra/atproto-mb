@@ -13,6 +13,16 @@ pub(all) struct SyncListHostsParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncListHostsParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncListHostsParams with Debug::{to_repr}
+
+///|
 pub fn SyncListHostsParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -37,7 +47,7 @@ pub fn SyncListHostsParams::to_lex(self : Self) -> @data.LexValue {
 pub fn SyncListHostsParams::new(
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncListHostsParams {
   { limit, cursor, extra, }
 }
@@ -54,6 +64,16 @@ pub(all) struct SyncListHostsOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncListHostsOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncListHostsOutput with Debug::{to_repr}
 
 ///|
 pub fn SyncListHostsOutput::from_lex(
@@ -82,7 +102,7 @@ pub fn SyncListHostsOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn SyncListHostsOutput::new(
   hosts~ : Array[SyncListHostsHost],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncListHostsOutput {
   { hosts, cursor, extra, }
 }
@@ -102,6 +122,16 @@ pub(all) struct SyncListHostsHost {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncListHostsHost with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncListHostsHost with Debug::{to_repr}
 
 ///|
 pub fn SyncListHostsHost::from_lex(
@@ -141,7 +171,7 @@ pub fn SyncListHostsHost::new(
   seq? : Int64,
   account_count? : Int64,
   status? : SyncHostStatus,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncListHostsHost {
   { hostname, seq, account_count, status, extra, }
 }

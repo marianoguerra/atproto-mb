@@ -16,6 +16,16 @@ pub(all) struct IdentityIdentityInfo {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend IdentityIdentityInfo with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend IdentityIdentityInfo with Debug::{to_repr}
+
+///|
 pub fn IdentityIdentityInfo::from_lex(
   value : @data.LexValue,
   path : String,
@@ -47,7 +57,7 @@ pub fn IdentityIdentityInfo::new(
   did~ : @syntax.Did,
   handle~ : @syntax.Handle,
   did_doc~ : @data.LexValue,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> IdentityIdentityInfo {
   { did, handle, did_doc, extra, }
 }

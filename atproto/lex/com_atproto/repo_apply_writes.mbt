@@ -10,6 +10,16 @@ pub(all) enum RepoApplyWritesInputWritesUnion {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoApplyWritesInputWritesUnion with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoApplyWritesInputWritesUnion with Debug::{to_repr}
+
+///|
 pub fn RepoApplyWritesInputWritesUnion::from_lex(
   value : @data.LexValue,
   path : String,
@@ -50,6 +60,16 @@ pub(all) enum RepoApplyWritesOutputResultsUnion {
   UpdateResult(RepoApplyWritesUpdateResult)
   DeleteResult(RepoApplyWritesDeleteResult)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoApplyWritesOutputResultsUnion with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoApplyWritesOutputResultsUnion with Debug::{to_repr}
 
 ///|
 pub fn RepoApplyWritesOutputResultsUnion::from_lex(
@@ -98,6 +118,19 @@ pub(all) enum RepoApplyWritesCreateResultValidationStatus {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoApplyWritesCreateResultValidationStatus with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoApplyWritesCreateResultValidationStatus with Debug::{to_repr}
+
+///|
 pub fn RepoApplyWritesCreateResultValidationStatus::to_string(
   self : Self,
 ) -> String {
@@ -135,6 +168,19 @@ pub(all) enum RepoApplyWritesUpdateResultValidationStatus {
   Unknown
   Other(String)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoApplyWritesUpdateResultValidationStatus with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoApplyWritesUpdateResultValidationStatus with Debug::{to_repr}
 
 ///|
 pub fn RepoApplyWritesUpdateResultValidationStatus::to_string(
@@ -187,6 +233,16 @@ pub(all) struct RepoApplyWritesInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoApplyWritesInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoApplyWritesInput with Debug::{to_repr}
+
+///|
 pub fn RepoApplyWritesInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -225,7 +281,7 @@ pub fn RepoApplyWritesInput::new(
   writes~ : Array[RepoApplyWritesInputWritesUnion],
   validate? : Bool,
   swap_commit? : @syntax.Cid,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RepoApplyWritesInput {
   { repo, writes, validate, swap_commit, extra, }
 }
@@ -240,6 +296,16 @@ pub(all) struct RepoApplyWritesOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoApplyWritesOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoApplyWritesOutput with Debug::{to_repr}
 
 ///|
 pub fn RepoApplyWritesOutput::from_lex(
@@ -275,7 +341,7 @@ pub fn RepoApplyWritesOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn RepoApplyWritesOutput::new(
   commit? : RepoCommitMeta,
   results? : Array[RepoApplyWritesOutputResultsUnion],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RepoApplyWritesOutput {
   { commit, results, extra, }
 }
@@ -299,6 +365,16 @@ pub(all) struct RepoApplyWritesCreate {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoApplyWritesCreate with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoApplyWritesCreate with Debug::{to_repr}
 
 ///|
 pub fn RepoApplyWritesCreate::from_lex(
@@ -334,7 +410,7 @@ pub fn RepoApplyWritesCreate::new(
   collection~ : @syntax.Nsid,
   value~ : @data.LexValue,
   rkey? : @syntax.RecordKey,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RepoApplyWritesCreate {
   { collection, value, rkey, extra, }
 }
@@ -350,6 +426,16 @@ pub(all) struct RepoApplyWritesUpdate {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoApplyWritesUpdate with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoApplyWritesUpdate with Debug::{to_repr}
 
 ///|
 pub fn RepoApplyWritesUpdate::from_lex(
@@ -383,7 +469,7 @@ pub fn RepoApplyWritesUpdate::new(
   collection~ : @syntax.Nsid,
   rkey~ : @syntax.RecordKey,
   value~ : @data.LexValue,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RepoApplyWritesUpdate {
   { collection, rkey, value, extra, }
 }
@@ -398,6 +484,16 @@ pub(all) struct RepoApplyWritesDelete {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoApplyWritesDelete with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoApplyWritesDelete with Debug::{to_repr}
 
 ///|
 pub fn RepoApplyWritesDelete::from_lex(
@@ -428,7 +524,7 @@ pub fn RepoApplyWritesDelete::to_lex(self : Self) -> @data.LexValue {
 pub fn RepoApplyWritesDelete::new(
   collection~ : @syntax.Nsid,
   rkey~ : @syntax.RecordKey,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RepoApplyWritesDelete {
   { collection, rkey, extra, }
 }
@@ -444,6 +540,16 @@ pub(all) struct RepoApplyWritesCreateResult {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoApplyWritesCreateResult with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoApplyWritesCreateResult with Debug::{to_repr}
 
 ///|
 pub fn RepoApplyWritesCreateResult::from_lex(
@@ -484,7 +590,7 @@ pub fn RepoApplyWritesCreateResult::new(
   uri~ : @syntax.AtUri,
   cid~ : @syntax.Cid,
   validation_status? : RepoApplyWritesCreateResultValidationStatus,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RepoApplyWritesCreateResult {
   { uri, cid, validation_status, extra, }
 }
@@ -500,6 +606,16 @@ pub(all) struct RepoApplyWritesUpdateResult {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoApplyWritesUpdateResult with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoApplyWritesUpdateResult with Debug::{to_repr}
 
 ///|
 pub fn RepoApplyWritesUpdateResult::from_lex(
@@ -540,7 +656,7 @@ pub fn RepoApplyWritesUpdateResult::new(
   uri~ : @syntax.AtUri,
   cid~ : @syntax.Cid,
   validation_status? : RepoApplyWritesUpdateResultValidationStatus,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RepoApplyWritesUpdateResult {
   { uri, cid, validation_status, extra, }
 }
@@ -552,6 +668,16 @@ pub(all) struct RepoApplyWritesDeleteResult {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoApplyWritesDeleteResult with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoApplyWritesDeleteResult with Debug::{to_repr}
 
 ///|
 pub fn RepoApplyWritesDeleteResult::from_lex(
@@ -572,7 +698,7 @@ pub fn RepoApplyWritesDeleteResult::to_lex(self : Self) -> @data.LexValue {
 ///|
 /// Builds a `RepoApplyWritesDeleteResult`.
 pub fn RepoApplyWritesDeleteResult::new(
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RepoApplyWritesDeleteResult {
   { extra, }
 }

@@ -18,6 +18,7 @@ pub fn SyntaxError::describe_error(Self) -> String
 pub fn SyntaxError::input(Self) -> String
 pub fn SyntaxError::kind(Self) -> SyntaxKind
 pub fn SyntaxError::reason(Self) -> String
+pub fn SyntaxError::to_string(Self) -> String
 pub impl Show for SyntaxError
 
 // Types and methods
@@ -56,27 +57,27 @@ pub(all) enum AtUriPath {
 
 pub struct Cid {
   text : String
-  version : Int
+  version : Int32
   codec : CidCodec
-  hash_code : Int
-  hash_length : Int
+  hash_code : Int32
+  hash_length : Int32
 } derive(Eq, @debug.Debug)
 pub fn Cid::codec(Self) -> CidCodec
-pub fn Cid::hash_code(Self) -> Int
+pub fn Cid::hash_code(Self) -> Int32
 pub fn Cid::is_valid(String) -> Bool
 pub fn Cid::parse(String) -> Self raise SyntaxError
 pub fn Cid::to_string(Self) -> String
 pub fn Cid::unchecked(String) -> Self
-pub fn Cid::version(Self) -> Int
+pub fn Cid::version(Self) -> Int32
 pub impl Show for Cid
 
 pub(all) enum CidCodec {
   Raw
   DagCbor
   DagPb
-  Other(Int)
+  Other(Int32)
 } derive(Eq, @debug.Debug)
-pub fn CidCodec::code(Self) -> Int
+pub fn CidCodec::code(Self) -> Int32
 
 pub struct Datetime(String) derive(Eq, @debug.Debug)
 pub fn Datetime::from_epoch_millis(Int64) -> Self
@@ -89,14 +90,14 @@ pub fn Datetime::unchecked(String) -> Self
 pub impl Show for Datetime
 
 pub struct DatetimeParts {
-  year : Int
-  month : Int
-  day : Int
-  hour : Int
-  minute : Int
-  second : Int
+  year : Int32
+  month : Int32
+  day : Int32
+  hour : Int32
+  minute : Int32
+  second : Int32
   fraction : String
-  offset_minutes : Int
+  offset_minutes : Int32
 } derive(Eq, @debug.Debug)
 
 pub struct Did(String) derive(Eq, @debug.Debug)
@@ -158,15 +159,16 @@ pub(all) enum SyntaxKind {
 pub fn SyntaxKind::label(Self) -> String
 
 pub struct Ticker {
-  clock_id : Int
+  clock_id : Int32
   mut last : Int64
 }
-pub fn Ticker::new(Int) -> Self
+pub fn Ticker::new(Int32) -> Self
 pub fn Ticker::next(Self, Int64) -> Tid
 
 pub struct Tid(String) derive(Compare, Eq, @debug.Debug)
-pub fn Tid::clock_id(Self) -> Int
-pub fn Tid::from_time(Int64, Int) -> Self
+pub fn Tid::clock_id(Self) -> Int32
+pub fn Tid::compare(Self, Self) -> Int32
+pub fn Tid::from_time(Int64, Int32) -> Self
 pub fn Tid::is_valid(String) -> Bool
 pub fn Tid::parse(String) -> Self raise SyntaxError
 pub fn Tid::timestamp(Self) -> Int64

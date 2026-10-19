@@ -14,6 +14,16 @@ pub(all) struct GraphGetKnownFollowersParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetKnownFollowersParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetKnownFollowersParams with Debug::{to_repr}
+
+///|
 pub fn GraphGetKnownFollowersParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -43,7 +53,7 @@ pub fn GraphGetKnownFollowersParams::new(
   actor~ : @syntax.AtIdentifier,
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetKnownFollowersParams {
   { actor, limit, cursor, extra, }
 }
@@ -59,6 +69,16 @@ pub(all) struct GraphGetKnownFollowersOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetKnownFollowersOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetKnownFollowersOutput with Debug::{to_repr}
 
 ///|
 pub fn GraphGetKnownFollowersOutput::from_lex(
@@ -95,7 +115,7 @@ pub fn GraphGetKnownFollowersOutput::new(
   subject~ : ActorProfileView,
   followers~ : Array[ActorProfileView],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetKnownFollowersOutput {
   { subject, followers, cursor, extra, }
 }

@@ -16,6 +16,16 @@ pub(all) struct FeedGetTimelineParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetTimelineParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetTimelineParams with Debug::{to_repr}
+
+///|
 pub fn FeedGetTimelineParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -43,7 +53,7 @@ pub fn FeedGetTimelineParams::new(
   algorithm? : String,
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetTimelineParams {
   { algorithm, limit, cursor, extra, }
 }
@@ -58,6 +68,16 @@ pub(all) struct FeedGetTimelineOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetTimelineOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetTimelineOutput with Debug::{to_repr}
 
 ///|
 pub fn FeedGetTimelineOutput::from_lex(
@@ -86,7 +106,7 @@ pub fn FeedGetTimelineOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn FeedGetTimelineOutput::new(
   feed~ : Array[FeedFeedViewPost],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetTimelineOutput {
   { feed, cursor, extra, }
 }

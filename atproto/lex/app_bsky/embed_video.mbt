@@ -11,6 +11,16 @@ pub(all) enum EmbedVideoPresentation {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedVideoPresentation with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedVideoPresentation with Debug::{to_repr}
+
+///|
 pub fn EmbedVideoPresentation::to_string(self : Self) -> String {
   match self {
     Default => "default"
@@ -44,6 +54,16 @@ pub(all) enum EmbedVideoViewPresentation {
   Gif
   Other(String)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedVideoViewPresentation with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedVideoViewPresentation with Debug::{to_repr}
 
 ///|
 pub fn EmbedVideoViewPresentation::to_string(self : Self) -> String {
@@ -87,6 +107,16 @@ pub(all) struct EmbedVideo {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedVideo with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedVideo with Debug::{to_repr}
 
 ///|
 pub fn EmbedVideo::from_lex(
@@ -138,7 +168,7 @@ pub fn EmbedVideo::new(
   alt? : String,
   aspect_ratio? : EmbedAspectRatio,
   presentation? : EmbedVideoPresentation,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedVideo {
   { video, captions, alt, aspect_ratio, presentation, extra, }
 }
@@ -152,6 +182,16 @@ pub(all) struct EmbedVideoCaption {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedVideoCaption with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedVideoCaption with Debug::{to_repr}
 
 ///|
 pub fn EmbedVideoCaption::from_lex(
@@ -182,7 +222,7 @@ pub fn EmbedVideoCaption::to_lex(self : Self) -> @data.LexValue {
 pub fn EmbedVideoCaption::new(
   lang~ : @syntax.Language,
   file~ : @data.BlobRef,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedVideoCaption {
   { lang, file, extra, }
 }
@@ -202,6 +242,16 @@ pub(all) struct EmbedVideoView {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedVideoView with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedVideoView with Debug::{to_repr}
 
 ///|
 pub fn EmbedVideoView::from_lex(
@@ -258,7 +308,7 @@ pub fn EmbedVideoView::new(
   alt? : String,
   aspect_ratio? : EmbedAspectRatio,
   presentation? : EmbedVideoViewPresentation,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedVideoView {
   { cid, playlist, thumbnail, alt, aspect_ratio, presentation, extra, }
 }

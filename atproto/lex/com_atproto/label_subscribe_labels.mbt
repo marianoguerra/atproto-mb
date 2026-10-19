@@ -10,6 +10,16 @@ pub(all) enum LabelSubscribeLabelsInfoName {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelSubscribeLabelsInfoName with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelSubscribeLabelsInfoName with Debug::{to_repr}
+
+///|
 pub fn LabelSubscribeLabelsInfoName::to_string(self : Self) -> String {
   match self {
     OutdatedCursor => "OutdatedCursor"
@@ -44,6 +54,16 @@ pub(all) struct LabelSubscribeLabelsLabels {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelSubscribeLabelsLabels with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelSubscribeLabelsLabels with Debug::{to_repr}
+
+///|
 pub fn LabelSubscribeLabelsLabels::from_lex(
   value : @data.LexValue,
   path : String,
@@ -70,7 +90,7 @@ pub fn LabelSubscribeLabelsLabels::to_lex(self : Self) -> @data.LexValue {
 pub fn LabelSubscribeLabelsLabels::new(
   seq~ : Int64,
   labels~ : Array[LabelLabel],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> LabelSubscribeLabelsLabels {
   { seq, labels, extra, }
 }
@@ -84,6 +104,16 @@ pub(all) struct LabelSubscribeLabelsInfo {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelSubscribeLabelsInfo with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelSubscribeLabelsInfo with Debug::{to_repr}
 
 ///|
 pub fn LabelSubscribeLabelsInfo::from_lex(
@@ -115,7 +145,7 @@ pub fn LabelSubscribeLabelsInfo::to_lex(self : Self) -> @data.LexValue {
 pub fn LabelSubscribeLabelsInfo::new(
   name~ : LabelSubscribeLabelsInfoName,
   message? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> LabelSubscribeLabelsInfo {
   { name, message, extra, }
 }

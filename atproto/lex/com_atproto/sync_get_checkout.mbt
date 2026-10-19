@@ -13,6 +13,16 @@ pub(all) struct SyncGetCheckoutParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncGetCheckoutParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncGetCheckoutParams with Debug::{to_repr}
+
+///|
 pub fn SyncGetCheckoutParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -36,7 +46,7 @@ pub fn SyncGetCheckoutParams::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `SyncGetCheckoutParams`.
 pub fn SyncGetCheckoutParams::new(
   did~ : @syntax.Did,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncGetCheckoutParams {
   { did, extra, }
 }

@@ -11,6 +11,16 @@ pub(all) enum FeedSearchPostsV2ParamsSort {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedSearchPostsV2ParamsSort with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedSearchPostsV2ParamsSort with Debug::{to_repr}
+
+///|
 pub fn FeedSearchPostsV2ParamsSort::to_string(self : Self) -> String {
   match self {
     Recent => "recent"
@@ -47,6 +57,16 @@ pub(all) enum FeedSearchPostsV2ParamsQueryLanguage {
   Ar
   Other(String)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedSearchPostsV2ParamsQueryLanguage with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedSearchPostsV2ParamsQueryLanguage with Debug::{to_repr}
 
 ///|
 pub fn FeedSearchPostsV2ParamsQueryLanguage::to_string(self : Self) -> String {
@@ -93,6 +113,19 @@ pub(all) enum FeedSearchPostsV2OutputDetectedQueryLanguages {
   Ar
   Other(String)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedSearchPostsV2OutputDetectedQueryLanguages with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedSearchPostsV2OutputDetectedQueryLanguages with Debug::{to_repr}
 
 ///|
 pub fn FeedSearchPostsV2OutputDetectedQueryLanguages::to_string(
@@ -222,6 +255,16 @@ pub(all) struct FeedSearchPostsV2Params {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedSearchPostsV2Params with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedSearchPostsV2Params with Debug::{to_repr}
 
 ///|
 pub fn FeedSearchPostsV2Params::from_lex(
@@ -475,7 +518,7 @@ pub fn FeedSearchPostsV2Params::new(
   replies_only? : Bool,
   following? : Bool,
   query_language? : FeedSearchPostsV2ParamsQueryLanguage,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedSearchPostsV2Params {
   {
     cursor,
@@ -534,6 +577,16 @@ pub(all) struct FeedSearchPostsV2Output {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedSearchPostsV2Output with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedSearchPostsV2Output with Debug::{to_repr}
+
+///|
 pub fn FeedSearchPostsV2Output::from_lex(
   value : @data.LexValue,
   path : String,
@@ -586,7 +639,7 @@ pub fn FeedSearchPostsV2Output::new(
   detected_query_languages? : Array[
     FeedSearchPostsV2OutputDetectedQueryLanguages,
   ],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedSearchPostsV2Output {
   { posts, cursor, hits_total, detected_query_languages, extra, }
 }

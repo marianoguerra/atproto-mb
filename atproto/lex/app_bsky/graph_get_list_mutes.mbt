@@ -13,6 +13,16 @@ pub(all) struct GraphGetListMutesParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetListMutesParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetListMutesParams with Debug::{to_repr}
+
+///|
 pub fn GraphGetListMutesParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -37,7 +47,7 @@ pub fn GraphGetListMutesParams::to_lex(self : Self) -> @data.LexValue {
 pub fn GraphGetListMutesParams::new(
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetListMutesParams {
   { limit, cursor, extra, }
 }
@@ -52,6 +62,16 @@ pub(all) struct GraphGetListMutesOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetListMutesOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetListMutesOutput with Debug::{to_repr}
 
 ///|
 pub fn GraphGetListMutesOutput::from_lex(
@@ -80,7 +100,7 @@ pub fn GraphGetListMutesOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn GraphGetListMutesOutput::new(
   lists~ : Array[GraphListView],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetListMutesOutput {
   { lists, cursor, extra, }
 }

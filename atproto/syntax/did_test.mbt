@@ -53,7 +53,7 @@ let did_invalid : String =
   #|did:method:val#two
 
 ///|
-fn repeat_v(n : Int) -> String {
+fn repeat_v(n : Int32) -> String {
   let b = StringBuilder(size_hint=n)
   for _ in 0..<n {
     b.write_char('v')
@@ -63,7 +63,7 @@ fn repeat_v(n : Int) -> String {
 
 ///|
 test "the interop corpus" {
-  check_corpus(did_valid, did_invalid, s => Did::parse(s) |> ignore)
+  check_corpus(did_valid, did_invalid, s => @syntax.Did::parse(s) |> ignore)
 }
 
 ///|
@@ -72,14 +72,14 @@ test "the interop corpus" {
 test "the length cap is 2048, and it is a cap on the whole DID" {
   let long_but_legal = "did:method:" + repeat_v(241)
   assert_eq(long_but_legal.length(), 252)
-  assert_true(Did::is_valid(long_but_legal))
+  assert_true(@syntax.Did::is_valid(long_but_legal))
   let too_long = "did:method:" + repeat_v(2492)
   assert_eq(too_long.length(), 2503)
-  assert_false(Did::is_valid(too_long))
+  assert_false(@syntax.Did::is_valid(too_long))
 
   // Exactly at the cap is allowed; one over is not.
-  assert_true(Did::is_valid("did:method:" + repeat_v(2048 - 11)))
-  assert_false(Did::is_valid("did:method:" + repeat_v(2048 - 10)))
+  assert_true(@syntax.Did::is_valid("did:method:" + repeat_v(2048 - 11)))
+  assert_false(@syntax.Did::is_valid("did:method:" + repeat_v(2048 - 10)))
 }
 
 ///|
@@ -89,7 +89,7 @@ test "the length cap is 2048, and it is a cap on the whole DID" {
 test "the reason names the first rule broken" {
   fn reason_for(did : String) -> String {
     try {
-      Did::parse(did) |> ignore
+      @syntax.Did::parse(did) |> ignore
       "no error"
     } catch {
       e => e.reason()
@@ -121,14 +121,17 @@ test "the reason names the first rule broken" {
 
 ///|
 test "the method is recoverable, including when the content contains colons" {
-  assert_eq(Did::parse("did:plc:7iza6de2dwap2sbkpav7c6c6").method_name(), "plc")
-  assert_eq(Did::parse("did:method:val:two").method_name(), "method")
-  assert_eq(Did::parse("did:m:v").method_name(), "m")
+  assert_eq(
+    @syntax.Did::parse("did:plc:7iza6de2dwap2sbkpav7c6c6").method_name(),
+    "plc",
+  )
+  assert_eq(@syntax.Did::parse("did:method:val:two").method_name(), "method")
+  assert_eq(@syntax.Did::parse("did:m:v").method_name(), "m")
 }
 
 ///|
 test "kind and input travel with the error" {
-  try Did::parse("nope") |> ignore catch {
+  try @syntax.Did::parse("nope") |> ignore catch {
     e => {
       assert_true(e.kind() is Did)
       assert_eq(e.input(), "nope")

@@ -33,11 +33,21 @@ pub(all) enum CidCodec {
   DagPb
   /// Anything else, kept so an unrecognised codec round-trips rather than
   /// failing to parse.
-  Other(Int)
+  Other(Int32)
 } derive(Eq, Debug)
 
 ///|
-pub fn CidCodec::code(self : Self) -> Int {
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend CidCodec with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend CidCodec with Debug::{to_repr}
+
+///|
+pub fn CidCodec::code(self : Self) -> Int32 {
   match self {
     Raw => 0x55
     DagCbor => 0x71
@@ -47,7 +57,7 @@ pub fn CidCodec::code(self : Self) -> Int {
 }
 
 ///|
-fn CidCodec::of_code(code : Int) -> CidCodec {
+fn CidCodec::of_code(code : Int32) -> CidCodec {
   match code {
     0x55 => Raw
     0x71 => DagCbor
@@ -64,12 +74,22 @@ fn CidCodec::of_code(code : Int) -> CidCodec {
 /// a re-encoding that differs is a reference to nothing.
 pub struct Cid {
   text : String
-  version : Int
+  version : Int32
   codec : CidCodec
   /// The multihash function code. `0x12` is SHA-256, which is all atproto uses.
-  hash_code : Int
-  hash_length : Int
+  hash_code : Int32
+  hash_length : Int32
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Cid with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Cid with Debug::{to_repr}
 
 ///|
 pub impl Show for Cid with fn output(self, logger) {
@@ -77,12 +97,17 @@ pub impl Show for Cid with fn output(self, logger) {
 }
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Cid with Show::{output}
+
+///|
 pub fn Cid::to_string(self : Self) -> String {
   self.text
 }
 
 ///|
-pub fn Cid::version(self : Self) -> Int {
+pub fn Cid::version(self : Self) -> Int32 {
   self.version
 }
 
@@ -92,7 +117,7 @@ pub fn Cid::codec(self : Self) -> CidCodec {
 }
 
 ///|
-pub fn Cid::hash_code(self : Self) -> Int {
+pub fn Cid::hash_code(self : Self) -> Int32 {
   self.hash_code
 }
 
@@ -164,7 +189,7 @@ pub fn Cid::parse(text : String) -> Cid raise SyntaxError {
 /// RFC 4648 base32, lower case, no padding -- multibase `b`, whose alphabet is
 /// `abcdefghijklmnopqrstuvwxyz234567`. Computed from the two contiguous ASCII
 /// ranges rather than searched, as in `s32_digit`.
-fn base32_digit(unit : UInt16) -> Int? {
+fn base32_digit(unit : UInt16) -> Int32? {
   let i = unit.to_int()
   if i >= 'a'.to_int() && i <= 'z'.to_int() {
     Some(i - 'a'.to_int())
@@ -176,7 +201,7 @@ fn base32_digit(unit : UInt16) -> Int? {
 }
 
 ///|
-fn decode_base32(text : String) -> Array[Int]? {
+fn decode_base32(text : String) -> Array[Int32]? {
   let out = []
   let mut buffer = 0
   let mut bits = 0
@@ -195,15 +220,15 @@ fn decode_base32(text : String) -> Array[Int]? {
 
 ///|
 priv struct Cursor {
-  bytes : Array[Int]
-  mut index : Int
+  bytes : Array[Int32]
+  mut index : Int32
 }
 
 ///|
 /// An unsigned LEB128 varint, as multiformats uses. Bounded at five bytes,
 /// which is more than any multicodec in use needs and keeps the result inside
 /// an `Int`.
-fn read_varint(cursor : Cursor) -> Int? {
+fn read_varint(cursor : Cursor) -> Int32? {
   let mut result = 0
   let mut shift = 0
   while cursor.index < cursor.bytes.length() {

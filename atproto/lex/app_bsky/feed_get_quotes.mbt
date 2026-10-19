@@ -18,6 +18,16 @@ pub(all) struct FeedGetQuotesParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetQuotesParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetQuotesParams with Debug::{to_repr}
+
+///|
 pub fn FeedGetQuotesParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -52,7 +62,7 @@ pub fn FeedGetQuotesParams::new(
   cid? : @syntax.Cid,
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetQuotesParams {
   { uri, cid, limit, cursor, extra, }
 }
@@ -69,6 +79,16 @@ pub(all) struct FeedGetQuotesOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetQuotesOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetQuotesOutput with Debug::{to_repr}
 
 ///|
 pub fn FeedGetQuotesOutput::from_lex(
@@ -107,7 +127,7 @@ pub fn FeedGetQuotesOutput::new(
   posts~ : Array[FeedPostView],
   cid? : @syntax.Cid,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetQuotesOutput {
   { uri, posts, cid, cursor, extra, }
 }

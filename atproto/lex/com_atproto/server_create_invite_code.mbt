@@ -15,6 +15,16 @@ pub(all) struct ServerCreateInviteCodeInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerCreateInviteCodeInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerCreateInviteCodeInput with Debug::{to_repr}
+
+///|
 pub fn ServerCreateInviteCodeInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -43,7 +53,7 @@ pub fn ServerCreateInviteCodeInput::to_lex(self : Self) -> @data.LexValue {
 pub fn ServerCreateInviteCodeInput::new(
   use_count~ : Int64,
   for_account? : @syntax.Did,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerCreateInviteCodeInput {
   { use_count, for_account, extra, }
 }
@@ -57,6 +67,16 @@ pub(all) struct ServerCreateInviteCodeOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerCreateInviteCodeOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerCreateInviteCodeOutput with Debug::{to_repr}
 
 ///|
 pub fn ServerCreateInviteCodeOutput::from_lex(
@@ -80,7 +100,7 @@ pub fn ServerCreateInviteCodeOutput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ServerCreateInviteCodeOutput`.
 pub fn ServerCreateInviteCodeOutput::new(
   code~ : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerCreateInviteCodeOutput {
   { code, extra, }
 }

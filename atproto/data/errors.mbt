@@ -16,6 +16,16 @@ pub(all) suberror DecodeError {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DecodeError with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DecodeError with Debug::{to_repr}
+
+///|
 /// Dotted for fields, bracketed for indices: `feed[0].post.author.did`. Empty
 /// at the root, where the path prefix is dropped rather than shown as a leading
 /// dot.
@@ -28,7 +38,7 @@ pub fn field_path(prefix : String, field : String) -> String {
 }
 
 ///|
-pub fn index_path(prefix : String, index : Int) -> String {
+pub fn index_path(prefix : String, index : Int32) -> String {
   prefix + "[" + index.to_string() + "]"
 }
 
@@ -62,3 +72,11 @@ pub fn DecodeError::describe_error(self : Self) -> String {
 pub impl Show for DecodeError with fn output(self, logger) {
   logger.write_string(self.describe_error())
 }
+
+///|
+pub extend DecodeError with Show::{to_string}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DecodeError with Show::{output}

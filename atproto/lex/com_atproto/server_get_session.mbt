@@ -12,6 +12,16 @@ pub(all) enum ServerGetSessionOutputStatus {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerGetSessionOutputStatus with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerGetSessionOutputStatus with Debug::{to_repr}
+
+///|
 pub fn ServerGetSessionOutputStatus::to_string(self : Self) -> String {
   match self {
     Takendown => "takendown"
@@ -61,6 +71,16 @@ pub(all) struct ServerGetSessionOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerGetSessionOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerGetSessionOutput with Debug::{to_repr}
 
 ///|
 pub fn ServerGetSessionOutput::from_lex(
@@ -128,7 +148,7 @@ pub fn ServerGetSessionOutput::new(
   email_auth_factor? : Bool,
   active? : Bool,
   status? : ServerGetSessionOutputStatus,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerGetSessionOutput {
   {
     handle,

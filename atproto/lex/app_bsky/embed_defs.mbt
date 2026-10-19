@@ -14,6 +14,16 @@ pub(all) struct EmbedAspectRatio {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedAspectRatio with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedAspectRatio with Debug::{to_repr}
+
+///|
 pub fn EmbedAspectRatio::from_lex(
   value : @data.LexValue,
   path : String,
@@ -38,7 +48,7 @@ pub fn EmbedAspectRatio::to_lex(self : Self) -> @data.LexValue {
 pub fn EmbedAspectRatio::new(
   width~ : Int64,
   height~ : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedAspectRatio {
   { width, height, extra, }
 }

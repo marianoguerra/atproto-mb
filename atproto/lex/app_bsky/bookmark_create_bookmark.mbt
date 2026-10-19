@@ -13,6 +13,16 @@ pub(all) struct BookmarkCreateBookmarkInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend BookmarkCreateBookmarkInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend BookmarkCreateBookmarkInput with Debug::{to_repr}
+
+///|
 pub fn BookmarkCreateBookmarkInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -41,7 +51,7 @@ pub fn BookmarkCreateBookmarkInput::to_lex(self : Self) -> @data.LexValue {
 pub fn BookmarkCreateBookmarkInput::new(
   uri~ : @syntax.AtUri,
   cid~ : @syntax.Cid,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> BookmarkCreateBookmarkInput {
   { uri, cid, extra, }
 }

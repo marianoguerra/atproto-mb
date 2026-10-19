@@ -11,6 +11,16 @@ pub(all) enum UnspeccedSearchPostsSkeletonParamsSort {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedSearchPostsSkeletonParamsSort with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedSearchPostsSkeletonParamsSort with Debug::{to_repr}
+
+///|
 pub fn UnspeccedSearchPostsSkeletonParamsSort::to_string(self : Self) -> String {
   match self {
     Top => "top"
@@ -85,6 +95,16 @@ pub(all) struct UnspeccedSearchPostsSkeletonParams {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedSearchPostsSkeletonParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedSearchPostsSkeletonParams with Debug::{to_repr}
 
 ///|
 pub fn UnspeccedSearchPostsSkeletonParams::from_lex(
@@ -188,7 +208,7 @@ pub fn UnspeccedSearchPostsSkeletonParams::new(
   viewer? : @syntax.Did,
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedSearchPostsSkeletonParams {
   {
     q,
@@ -224,6 +244,16 @@ pub(all) struct UnspeccedSearchPostsSkeletonOutput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedSearchPostsSkeletonOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedSearchPostsSkeletonOutput with Debug::{to_repr}
+
+///|
 pub fn UnspeccedSearchPostsSkeletonOutput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -257,7 +287,7 @@ pub fn UnspeccedSearchPostsSkeletonOutput::new(
   posts~ : Array[UnspeccedSkeletonSearchPost],
   cursor? : String,
   hits_total? : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedSearchPostsSkeletonOutput {
   { posts, cursor, hits_total, extra, }
 }

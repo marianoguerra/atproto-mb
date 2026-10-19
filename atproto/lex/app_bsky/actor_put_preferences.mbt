@@ -12,6 +12,16 @@ pub(all) struct ActorPutPreferencesInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorPutPreferencesInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorPutPreferencesInput with Debug::{to_repr}
+
+///|
 pub fn ActorPutPreferencesInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -38,7 +48,7 @@ pub fn ActorPutPreferencesInput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ActorPutPreferencesInput`.
 pub fn ActorPutPreferencesInput::new(
   preferences~ : ActorPreferences,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorPutPreferencesInput {
   { preferences, extra, }
 }

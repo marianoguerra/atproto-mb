@@ -12,6 +12,16 @@ pub(all) struct TempRevokeAccountCredentialsInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempRevokeAccountCredentialsInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempRevokeAccountCredentialsInput with Debug::{to_repr}
+
+///|
 pub fn TempRevokeAccountCredentialsInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -35,7 +45,7 @@ pub fn TempRevokeAccountCredentialsInput::to_lex(self : Self) -> @data.LexValue 
 /// Builds a `TempRevokeAccountCredentialsInput`.
 pub fn TempRevokeAccountCredentialsInput::new(
   account~ : @syntax.AtIdentifier,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> TempRevokeAccountCredentialsInput {
   { account, extra, }
 }

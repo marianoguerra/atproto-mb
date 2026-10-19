@@ -14,6 +14,16 @@ pub(all) struct AdminSearchAccountsParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminSearchAccountsParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminSearchAccountsParams with Debug::{to_repr}
+
+///|
 pub fn AdminSearchAccountsParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -41,7 +51,7 @@ pub fn AdminSearchAccountsParams::new(
   email? : String,
   cursor? : String,
   limit? : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AdminSearchAccountsParams {
   { email, cursor, limit, extra, }
 }
@@ -56,6 +66,16 @@ pub(all) struct AdminSearchAccountsOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminSearchAccountsOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminSearchAccountsOutput with Debug::{to_repr}
 
 ///|
 pub fn AdminSearchAccountsOutput::from_lex(
@@ -84,7 +104,7 @@ pub fn AdminSearchAccountsOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn AdminSearchAccountsOutput::new(
   accounts~ : Array[AdminAccountView],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AdminSearchAccountsOutput {
   { accounts, cursor, extra, }
 }

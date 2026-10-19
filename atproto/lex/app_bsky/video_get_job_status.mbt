@@ -13,6 +13,16 @@ pub(all) struct VideoGetJobStatusParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend VideoGetJobStatusParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend VideoGetJobStatusParams with Debug::{to_repr}
+
+///|
 pub fn VideoGetJobStatusParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -34,7 +44,7 @@ pub fn VideoGetJobStatusParams::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `VideoGetJobStatusParams`.
 pub fn VideoGetJobStatusParams::new(
   job_id~ : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> VideoGetJobStatusParams {
   { job_id, extra, }
 }
@@ -49,6 +59,16 @@ pub(all) struct VideoGetJobStatusOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend VideoGetJobStatusOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend VideoGetJobStatusOutput with Debug::{to_repr}
 
 ///|
 pub fn VideoGetJobStatusOutput::from_lex(
@@ -77,7 +97,7 @@ pub fn VideoGetJobStatusOutput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `VideoGetJobStatusOutput`.
 pub fn VideoGetJobStatusOutput::new(
   job_status~ : VideoJobStatus,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> VideoGetJobStatusOutput {
   { job_status, extra, }
 }

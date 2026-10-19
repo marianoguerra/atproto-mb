@@ -19,9 +19,24 @@
 pub struct Uri(String) derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Uri with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Uri with Debug::{to_repr}
+
+///|
 pub impl Show for Uri with fn output(self, logger) {
   logger.write_string(self.0)
 }
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Uri with Show::{output}
 
 ///|
 pub fn Uri::to_string(self : Self) -> String {

@@ -13,6 +13,16 @@ pub(all) struct ContactGetMatchesParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactGetMatchesParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactGetMatchesParams with Debug::{to_repr}
+
+///|
 pub fn ContactGetMatchesParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -37,7 +47,7 @@ pub fn ContactGetMatchesParams::to_lex(self : Self) -> @data.LexValue {
 pub fn ContactGetMatchesParams::new(
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ContactGetMatchesParams {
   { limit, cursor, extra, }
 }
@@ -52,6 +62,16 @@ pub(all) struct ContactGetMatchesOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactGetMatchesOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactGetMatchesOutput with Debug::{to_repr}
 
 ///|
 pub fn ContactGetMatchesOutput::from_lex(
@@ -80,7 +100,7 @@ pub fn ContactGetMatchesOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn ContactGetMatchesOutput::new(
   matches~ : Array[ActorProfileView],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ContactGetMatchesOutput {
   { matches, cursor, extra, }
 }

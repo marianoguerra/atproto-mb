@@ -157,7 +157,7 @@ pub async fn Client::sync_list_blobs_all(
   did~ : @syntax.Did,
   since? : @syntax.Tid,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@syntax.Cid] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -207,7 +207,7 @@ pub async fn Client::sync_list_hosts(
 pub async fn Client::sync_list_hosts_all(
   self : Self,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@com_atproto.SyncListHostsHost] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -257,7 +257,7 @@ pub async fn Client::sync_list_repos(
 pub async fn Client::sync_list_repos_all(
   self : Self,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@com_atproto.SyncListReposRepo] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -435,7 +435,7 @@ pub async fn Client::sync_list_repos_by_collection_all(
   self : Self,
   collection~ : @syntax.Nsid,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@com_atproto.SyncListReposByCollectionRepo] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None

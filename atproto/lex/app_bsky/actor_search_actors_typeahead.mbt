@@ -16,6 +16,16 @@ pub(all) struct ActorSearchActorsTypeaheadParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorSearchActorsTypeaheadParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorSearchActorsTypeaheadParams with Debug::{to_repr}
+
+///|
 pub fn ActorSearchActorsTypeaheadParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -43,7 +53,7 @@ pub fn ActorSearchActorsTypeaheadParams::new(
   term? : String,
   q? : String,
   limit? : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorSearchActorsTypeaheadParams {
   { term, q, limit, extra, }
 }
@@ -57,6 +67,16 @@ pub(all) struct ActorSearchActorsTypeaheadOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorSearchActorsTypeaheadOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorSearchActorsTypeaheadOutput with Debug::{to_repr}
 
 ///|
 pub fn ActorSearchActorsTypeaheadOutput::from_lex(
@@ -82,7 +102,7 @@ pub fn ActorSearchActorsTypeaheadOutput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ActorSearchActorsTypeaheadOutput`.
 pub fn ActorSearchActorsTypeaheadOutput::new(
   actors~ : Array[ActorProfileViewBasic],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorSearchActorsTypeaheadOutput {
   { actors, extra, }
 }

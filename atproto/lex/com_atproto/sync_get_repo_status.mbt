@@ -15,6 +15,16 @@ pub(all) enum SyncGetRepoStatusOutputStatus {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncGetRepoStatusOutputStatus with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncGetRepoStatusOutputStatus with Debug::{to_repr}
+
+///|
 pub fn SyncGetRepoStatusOutputStatus::to_string(self : Self) -> String {
   match self {
     Takendown => "takendown"
@@ -60,6 +70,16 @@ pub(all) struct SyncGetRepoStatusParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncGetRepoStatusParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncGetRepoStatusParams with Debug::{to_repr}
+
+///|
 pub fn SyncGetRepoStatusParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -83,7 +103,7 @@ pub fn SyncGetRepoStatusParams::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `SyncGetRepoStatusParams`.
 pub fn SyncGetRepoStatusParams::new(
   did~ : @syntax.Did,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncGetRepoStatusParams {
   { did, extra, }
 }
@@ -104,6 +124,16 @@ pub(all) struct SyncGetRepoStatusOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncGetRepoStatusOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncGetRepoStatusOutput with Debug::{to_repr}
 
 ///|
 pub fn SyncGetRepoStatusOutput::from_lex(
@@ -145,7 +175,7 @@ pub fn SyncGetRepoStatusOutput::new(
   active~ : Bool,
   status? : SyncGetRepoStatusOutputStatus,
   rev? : @syntax.Tid,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncGetRepoStatusOutput {
   { did, active, status, rev, extra, }
 }

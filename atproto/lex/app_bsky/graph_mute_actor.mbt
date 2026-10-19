@@ -20,6 +20,16 @@ pub(all) struct GraphMuteActorInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphMuteActorInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphMuteActorInput with Debug::{to_repr}
+
+///|
 pub fn GraphMuteActorInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -53,7 +63,7 @@ pub fn GraphMuteActorInput::new(
   actor~ : @syntax.AtIdentifier,
   only_reposts? : Bool,
   only_quoteposts? : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphMuteActorInput {
   { actor, only_reposts, only_quoteposts, extra, }
 }

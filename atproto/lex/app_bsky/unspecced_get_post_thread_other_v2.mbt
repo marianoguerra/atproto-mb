@@ -12,6 +12,21 @@ pub(all) enum UnspeccedGetPostThreadOtherV2ThreadItemValueUnion {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetPostThreadOtherV2ThreadItemValueUnion with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetPostThreadOtherV2ThreadItemValueUnion with Debug::{
+  to_repr,
+}
+
+///|
 pub fn UnspeccedGetPostThreadOtherV2ThreadItemValueUnion::from_lex(
   value : @data.LexValue,
   path : String,
@@ -46,6 +61,16 @@ pub(all) struct UnspeccedGetPostThreadOtherV2Params {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetPostThreadOtherV2Params with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetPostThreadOtherV2Params with Debug::{to_repr}
+
+///|
 pub fn UnspeccedGetPostThreadOtherV2Params::from_lex(
   value : @data.LexValue,
   path : String,
@@ -71,7 +96,7 @@ pub fn UnspeccedGetPostThreadOtherV2Params::to_lex(
 /// Builds a `UnspeccedGetPostThreadOtherV2Params`.
 pub fn UnspeccedGetPostThreadOtherV2Params::new(
   anchor~ : @syntax.AtUri,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetPostThreadOtherV2Params {
   { anchor, extra, }
 }
@@ -87,6 +112,16 @@ pub(all) struct UnspeccedGetPostThreadOtherV2Output {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetPostThreadOtherV2Output with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetPostThreadOtherV2Output with Debug::{to_repr}
 
 ///|
 pub fn UnspeccedGetPostThreadOtherV2Output::from_lex(
@@ -114,7 +149,7 @@ pub fn UnspeccedGetPostThreadOtherV2Output::to_lex(
 /// Builds a `UnspeccedGetPostThreadOtherV2Output`.
 pub fn UnspeccedGetPostThreadOtherV2Output::new(
   thread~ : Array[UnspeccedGetPostThreadOtherV2ThreadItem],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetPostThreadOtherV2Output {
   { thread, extra, }
 }
@@ -131,6 +166,16 @@ pub(all) struct UnspeccedGetPostThreadOtherV2ThreadItem {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetPostThreadOtherV2ThreadItem with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetPostThreadOtherV2ThreadItem with Debug::{to_repr}
 
 ///|
 pub fn UnspeccedGetPostThreadOtherV2ThreadItem::from_lex(
@@ -169,7 +214,7 @@ pub fn UnspeccedGetPostThreadOtherV2ThreadItem::new(
   uri~ : @syntax.AtUri,
   depth~ : Int64,
   value~ : UnspeccedGetPostThreadOtherV2ThreadItemValueUnion,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetPostThreadOtherV2ThreadItem {
   { uri, depth, value, extra, }
 }

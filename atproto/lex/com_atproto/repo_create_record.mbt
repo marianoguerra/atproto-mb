@@ -11,6 +11,16 @@ pub(all) enum RepoCreateRecordOutputValidationStatus {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoCreateRecordOutputValidationStatus with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoCreateRecordOutputValidationStatus with Debug::{to_repr}
+
+///|
 pub fn RepoCreateRecordOutputValidationStatus::to_string(self : Self) -> String {
   match self {
     Valid => "valid"
@@ -61,6 +71,16 @@ pub(all) struct RepoCreateRecordInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoCreateRecordInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoCreateRecordInput with Debug::{to_repr}
+
+///|
 pub fn RepoCreateRecordInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -109,7 +129,7 @@ pub fn RepoCreateRecordInput::new(
   rkey? : @syntax.RecordKey,
   validate? : Bool,
   swap_commit? : @syntax.Cid,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RepoCreateRecordInput {
   { repo, collection, record, rkey, validate, swap_commit, extra, }
 }
@@ -127,6 +147,16 @@ pub(all) struct RepoCreateRecordOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoCreateRecordOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoCreateRecordOutput with Debug::{to_repr}
 
 ///|
 pub fn RepoCreateRecordOutput::from_lex(
@@ -175,7 +205,7 @@ pub fn RepoCreateRecordOutput::new(
   cid~ : @syntax.Cid,
   commit? : RepoCommitMeta,
   validation_status? : RepoCreateRecordOutputValidationStatus,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RepoCreateRecordOutput {
   { uri, cid, commit, validation_status, extra, }
 }

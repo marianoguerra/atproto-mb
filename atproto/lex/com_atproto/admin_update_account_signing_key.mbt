@@ -15,6 +15,16 @@ pub(all) struct AdminUpdateAccountSigningKeyInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminUpdateAccountSigningKeyInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminUpdateAccountSigningKeyInput with Debug::{to_repr}
+
+///|
 pub fn AdminUpdateAccountSigningKeyInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -43,7 +53,7 @@ pub fn AdminUpdateAccountSigningKeyInput::to_lex(self : Self) -> @data.LexValue 
 pub fn AdminUpdateAccountSigningKeyInput::new(
   did~ : @syntax.Did,
   signing_key~ : @syntax.Did,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AdminUpdateAccountSigningKeyInput {
   { did, signing_key, extra, }
 }

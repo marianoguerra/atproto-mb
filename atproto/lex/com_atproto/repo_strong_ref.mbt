@@ -12,6 +12,16 @@ pub(all) struct RepoStrongRef {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoStrongRef with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoStrongRef with Debug::{to_repr}
+
+///|
 pub fn RepoStrongRef::from_lex(
   value : @data.LexValue,
   path : String,
@@ -40,7 +50,7 @@ pub fn RepoStrongRef::to_lex(self : Self) -> @data.LexValue {
 pub fn RepoStrongRef::new(
   uri~ : @syntax.AtUri,
   cid~ : @syntax.Cid,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RepoStrongRef {
   { uri, cid, extra, }
 }

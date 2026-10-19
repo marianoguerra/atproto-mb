@@ -41,7 +41,7 @@ pub async fn Client::label_query_labels_all(
   uri_patterns~ : Array[String],
   sources? : Array[@syntax.Did],
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@com_atproto.LabelLabel] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None

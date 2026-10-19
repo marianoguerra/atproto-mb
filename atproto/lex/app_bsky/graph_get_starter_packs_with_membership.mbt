@@ -15,6 +15,16 @@ pub(all) struct GraphGetStarterPacksWithMembershipParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetStarterPacksWithMembershipParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetStarterPacksWithMembershipParams with Debug::{to_repr}
+
+///|
 pub fn GraphGetStarterPacksWithMembershipParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -46,7 +56,7 @@ pub fn GraphGetStarterPacksWithMembershipParams::new(
   actor~ : @syntax.AtIdentifier,
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetStarterPacksWithMembershipParams {
   { actor, limit, cursor, extra, }
 }
@@ -64,6 +74,16 @@ pub(all) struct GraphGetStarterPacksWithMembershipOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetStarterPacksWithMembershipOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetStarterPacksWithMembershipOutput with Debug::{to_repr}
 
 ///|
 pub fn GraphGetStarterPacksWithMembershipOutput::from_lex(
@@ -107,7 +127,7 @@ pub fn GraphGetStarterPacksWithMembershipOutput::new(
     GraphGetStarterPacksWithMembershipStarterPackWithMembership,
   ],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetStarterPacksWithMembershipOutput {
   { starter_packs_with_membership, cursor, extra, }
 }
@@ -125,6 +145,21 @@ pub(all) struct GraphGetStarterPacksWithMembershipStarterPackWithMembership {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetStarterPacksWithMembershipStarterPackWithMembership with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetStarterPacksWithMembershipStarterPackWithMembership with Debug::{
+  to_repr,
+}
 
 ///|
 pub fn GraphGetStarterPacksWithMembershipStarterPackWithMembership::from_lex(
@@ -163,7 +198,7 @@ pub fn GraphGetStarterPacksWithMembershipStarterPackWithMembership::to_lex(
 pub fn GraphGetStarterPacksWithMembershipStarterPackWithMembership::new(
   starter_pack~ : GraphStarterPackView,
   list_item? : GraphListItemView,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetStarterPacksWithMembershipStarterPackWithMembership {
   { starter_pack, list_item, extra, }
 }

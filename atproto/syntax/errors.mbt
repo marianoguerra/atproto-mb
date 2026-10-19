@@ -29,6 +29,16 @@ pub(all) enum SyntaxKind {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyntaxKind with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyntaxKind with Debug::{to_repr}
+
+///|
 /// The name used in error messages, matching the reference implementation's
 /// spelling -- "ATURI" and "NSID" are shouted upstream, so they are here.
 pub fn SyntaxKind::label(self : Self) -> String {
@@ -51,6 +61,16 @@ pub fn SyntaxKind::label(self : Self) -> String {
 pub(all) suberror SyntaxError {
   SyntaxError(kind~ : SyntaxKind, input~ : String, reason~ : String)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyntaxError with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyntaxError with Debug::{to_repr}
 
 ///|
 pub fn SyntaxError::kind(self : Self) -> SyntaxKind {
@@ -95,3 +115,11 @@ pub fn SyntaxError::describe_error(self : Self) -> String {
 pub impl Show for SyntaxError with fn output(self, logger) {
   logger.write_string(self.describe_error())
 }
+
+///|
+pub extend SyntaxError with Show::{to_string}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyntaxError with Show::{output}

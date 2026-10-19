@@ -65,7 +65,7 @@ fn Registry::declare_union(
   if !closed {
     out.write_string("  Unknown(type_~ : String, value~ : @data.LexValue)\n")
   }
-  out.write_string("} derive(Eq, Debug)\n\n")
+  write_derive_eq_debug(out, name)
 
   // Decode: dispatch on `$type`, never on shape.
   out.write_string("///|\n")
@@ -132,7 +132,7 @@ fn variant_names_of(
   union_name : String,
 ) -> Array[String] raise GenError {
   let short = wire_types.map(short_variant_name)
-  let counts : Map[String, Int] = Map([])
+  let counts : Map[String, Int32] = Map([])
   for name in short {
     counts[name] = counts.get(name).unwrap_or(0) + 1
   }
@@ -228,7 +228,7 @@ fn Registry::declare_string_enum(
   if open {
     out.write_string("  Other(String)\n")
   }
-  out.write_string("} derive(Eq, Debug)\n\n")
+  write_derive_eq_debug(out, name)
 
   // The wire spelling, which is the one in the schema and not the variant name.
   out.write_string("///|\n")
@@ -328,7 +328,7 @@ fn Registry::emit_struct(
     "  /// Fields this version does not model, kept so the value round-trips.\n",
   )
   out.write_string("  extra : Map[String, @data.LexValue]\n")
-  out.write_string("} derive(Eq, Debug)\n\n")
+  write_derive_eq_debug(out, name)
 
   // Decode.
   out.write_string("///|\n")
@@ -502,4 +502,19 @@ fn wrap_comment(text : String) -> Array[String] {
     lines.push(current.to_string())
   }
   lines
+}
+
+///|
+/// Close a generated type with `derive(Eq, Debug)` and the explicit, deprecated
+/// `extend` declarations for the derived methods. moonc deprecated promoting
+/// trait methods to regular methods implicitly; this keeps `x.equal(y)` and
+/// `x.to_repr()` compiling for existing callers (with a deprecation warning),
+/// the way moonbitlang/core does, until the next breaking release drops them.
+fn write_derive_eq_debug(out : StringBuilder, name : String) -> Unit {
+  out.write_string("} derive(Eq, Debug)\n\n")
+  for trait_ in ["Eq::{not_equal, equal}", "Debug::{to_repr}"] {
+    out.write_string(
+      "///|\n#deprecated(skip_current_package=true)\n#doc(hidden)\npub extend \{name} with \{trait_}\n\n",
+    )
+  }
 }

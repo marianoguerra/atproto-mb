@@ -13,6 +13,16 @@ pub(all) struct EmbedExternal {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedExternal with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedExternal with Debug::{to_repr}
+
+///|
 pub fn EmbedExternal::from_lex(
   value : @data.LexValue,
   path : String,
@@ -39,7 +49,7 @@ pub fn EmbedExternal::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `EmbedExternal`.
 pub fn EmbedExternal::new(
   external~ : EmbedExternalExternal,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedExternal {
   { external, extra, }
 }
@@ -58,6 +68,16 @@ pub(all) struct EmbedExternalExternal {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedExternalExternal with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedExternalExternal with Debug::{to_repr}
 
 ///|
 pub fn EmbedExternalExternal::from_lex(
@@ -101,7 +121,7 @@ pub fn EmbedExternalExternal::new(
   description~ : String,
   thumb? : @data.BlobRef,
   associated_refs? : Array[@com_atproto.RepoStrongRef],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedExternalExternal {
   { uri, title, description, thumb, associated_refs, extra, }
 }
@@ -114,6 +134,16 @@ pub(all) struct EmbedExternalView {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedExternalView with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedExternalView with Debug::{to_repr}
 
 ///|
 pub fn EmbedExternalView::from_lex(
@@ -142,7 +172,7 @@ pub fn EmbedExternalView::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `EmbedExternalView`.
 pub fn EmbedExternalView::new(
   external~ : EmbedExternalViewExternal,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedExternalView {
   { external, extra, }
 }
@@ -176,6 +206,16 @@ pub(all) struct EmbedExternalViewExternal {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedExternalViewExternal with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedExternalViewExternal with Debug::{to_repr}
 
 ///|
 pub fn EmbedExternalViewExternal::from_lex(
@@ -278,7 +318,7 @@ pub fn EmbedExternalViewExternal::new(
   source? : EmbedExternalViewExternalSource,
   associated_refs? : Array[@com_atproto.RepoStrongRef],
   associated_profiles? : Array[ActorProfileViewBasic],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedExternalViewExternal {
   {
     uri,
@@ -313,6 +353,16 @@ pub(all) struct EmbedExternalViewExternalSource {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedExternalViewExternalSource with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedExternalViewExternalSource with Debug::{to_repr}
 
 ///|
 pub fn EmbedExternalViewExternalSource::from_lex(
@@ -361,7 +411,7 @@ pub fn EmbedExternalViewExternalSource::new(
   icon? : @syntax.Uri,
   description? : String,
   theme? : EmbedExternalViewExternalSourceTheme,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedExternalViewExternalSource {
   { uri, title, icon, description, theme, extra, }
 }
@@ -384,6 +434,16 @@ pub(all) struct EmbedExternalViewExternalSourceTheme {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedExternalViewExternalSourceTheme with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedExternalViewExternalSourceTheme with Debug::{to_repr}
 
 ///|
 pub fn EmbedExternalViewExternalSourceTheme::from_lex(
@@ -446,7 +506,7 @@ pub fn EmbedExternalViewExternalSourceTheme::new(
   foreground_rgb? : EmbedExternalColorRGB,
   accent_rgb? : EmbedExternalColorRGB,
   accent_foreground_rgb? : EmbedExternalColorRGB,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedExternalViewExternalSourceTheme {
   { background_rgb, foreground_rgb, accent_rgb, accent_foreground_rgb, extra, }
 }
@@ -462,6 +522,16 @@ pub(all) struct EmbedExternalColorRGB {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedExternalColorRGB with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedExternalColorRGB with Debug::{to_repr}
 
 ///|
 pub fn EmbedExternalColorRGB::from_lex(
@@ -491,7 +561,7 @@ pub fn EmbedExternalColorRGB::new(
   r~ : Int64,
   g~ : Int64,
   b~ : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedExternalColorRGB {
   { r, g, b, extra, }
 }

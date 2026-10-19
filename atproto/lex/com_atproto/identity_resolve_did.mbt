@@ -13,6 +13,16 @@ pub(all) struct IdentityResolveDidParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend IdentityResolveDidParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend IdentityResolveDidParams with Debug::{to_repr}
+
+///|
 pub fn IdentityResolveDidParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -36,7 +46,7 @@ pub fn IdentityResolveDidParams::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `IdentityResolveDidParams`.
 pub fn IdentityResolveDidParams::new(
   did~ : @syntax.Did,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> IdentityResolveDidParams {
   { did, extra, }
 }
@@ -51,6 +61,16 @@ pub(all) struct IdentityResolveDidOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend IdentityResolveDidOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend IdentityResolveDidOutput with Debug::{to_repr}
 
 ///|
 pub fn IdentityResolveDidOutput::from_lex(
@@ -74,7 +94,7 @@ pub fn IdentityResolveDidOutput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `IdentityResolveDidOutput`.
 pub fn IdentityResolveDidOutput::new(
   did_doc~ : @data.LexValue,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> IdentityResolveDidOutput {
   { did_doc, extra, }
 }

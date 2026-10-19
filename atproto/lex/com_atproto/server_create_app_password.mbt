@@ -16,6 +16,16 @@ pub(all) struct ServerCreateAppPasswordInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerCreateAppPasswordInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerCreateAppPasswordInput with Debug::{to_repr}
+
+///|
 pub fn ServerCreateAppPasswordInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -42,7 +52,7 @@ pub fn ServerCreateAppPasswordInput::to_lex(self : Self) -> @data.LexValue {
 pub fn ServerCreateAppPasswordInput::new(
   name~ : String,
   privileged? : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerCreateAppPasswordInput {
   { name, privileged, extra, }
 }
@@ -64,6 +74,16 @@ pub(all) struct ServerCreateAppPasswordAppPassword {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerCreateAppPasswordAppPassword with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerCreateAppPasswordAppPassword with Debug::{to_repr}
 
 ///|
 pub fn ServerCreateAppPasswordAppPassword::from_lex(
@@ -102,7 +122,7 @@ pub fn ServerCreateAppPasswordAppPassword::new(
   password~ : String,
   created_at~ : @syntax.Datetime,
   privileged? : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerCreateAppPasswordAppPassword {
   { name, password, created_at, privileged, extra, }
 }

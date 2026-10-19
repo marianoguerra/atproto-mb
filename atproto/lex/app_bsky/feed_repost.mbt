@@ -15,6 +15,16 @@ pub(all) struct FeedRepost {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedRepost with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedRepost with Debug::{to_repr}
+
+///|
 pub fn FeedRepost::from_lex(
   value : @data.LexValue,
   path : String,
@@ -55,7 +65,7 @@ pub fn FeedRepost::new(
   subject~ : @com_atproto.RepoStrongRef,
   created_at~ : @syntax.Datetime,
   via? : @com_atproto.RepoStrongRef,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedRepost {
   { subject, created_at, via, extra, }
 }

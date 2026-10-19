@@ -20,6 +20,16 @@ pub(all) struct ServerGetServiceAuthParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerGetServiceAuthParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerGetServiceAuthParams with Debug::{to_repr}
+
+///|
 pub fn ServerGetServiceAuthParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -49,7 +59,7 @@ pub fn ServerGetServiceAuthParams::new(
   aud~ : String,
   exp? : Int64,
   lxm? : @syntax.Nsid,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerGetServiceAuthParams {
   { aud, exp, lxm, extra, }
 }
@@ -63,6 +73,16 @@ pub(all) struct ServerGetServiceAuthOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerGetServiceAuthOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerGetServiceAuthOutput with Debug::{to_repr}
 
 ///|
 pub fn ServerGetServiceAuthOutput::from_lex(
@@ -86,7 +106,7 @@ pub fn ServerGetServiceAuthOutput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ServerGetServiceAuthOutput`.
 pub fn ServerGetServiceAuthOutput::new(
   token~ : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerGetServiceAuthOutput {
   { token, extra, }
 }

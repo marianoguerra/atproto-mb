@@ -13,6 +13,16 @@ pub(all) struct LexiconResolveLexiconParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexiconResolveLexiconParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexiconResolveLexiconParams with Debug::{to_repr}
+
+///|
 pub fn LexiconResolveLexiconParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -36,7 +46,7 @@ pub fn LexiconResolveLexiconParams::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `LexiconResolveLexiconParams`.
 pub fn LexiconResolveLexiconParams::new(
   nsid~ : @syntax.Nsid,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> LexiconResolveLexiconParams {
   { nsid, extra, }
 }
@@ -54,6 +64,16 @@ pub(all) struct LexiconResolveLexiconOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexiconResolveLexiconOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexiconResolveLexiconOutput with Debug::{to_repr}
 
 ///|
 pub fn LexiconResolveLexiconOutput::from_lex(
@@ -92,7 +112,7 @@ pub fn LexiconResolveLexiconOutput::new(
   cid~ : @syntax.Cid,
   schema~ : LexiconSchema,
   uri~ : @syntax.AtUri,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> LexiconResolveLexiconOutput {
   { cid, schema, uri, extra, }
 }

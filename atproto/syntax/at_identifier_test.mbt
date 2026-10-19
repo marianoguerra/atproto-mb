@@ -51,7 +51,7 @@ let at_identifier_invalid : String =
 ///|
 test "the interop corpus" {
   check_corpus(at_identifier_valid, at_identifier_invalid, s => {
-    AtIdentifier::parse(s) |> ignore
+    @syntax.AtIdentifier::parse(s) |> ignore
   })
 }
 
@@ -59,11 +59,11 @@ test "the interop corpus" {
 /// The `did:` prefix decides which validator runs, so which half of the union a
 /// value lands in is a prefix test and never a guess.
 test "the prefix decides the branch" {
-  assert_true(AtIdentifier::parse("did:plc:abc") is Did(_))
-  assert_true(AtIdentifier::parse("alice.bsky.social") is Handle(_))
+  assert_true(@syntax.AtIdentifier::parse("did:plc:abc") is Did(_))
+  assert_true(@syntax.AtIdentifier::parse("alice.bsky.social") is Handle(_))
   // `did:thing.test` looks handle-ish but is routed to the DID validator, and
   // is reported as a bad DID rather than a bad handle.
-  try AtIdentifier::parse("did:thing.test") |> ignore catch {
+  try @syntax.AtIdentifier::parse("did:thing.test") |> ignore catch {
     e => assert_true(e.kind() is Did)
   } noraise {
     _ => fail("expected a raise")
@@ -72,10 +72,10 @@ test "the prefix decides the branch" {
 
 ///|
 test "the branch is recoverable, and the other side is None" {
-  let d = AtIdentifier::parse("did:plc:abc")
+  let d = @syntax.AtIdentifier::parse("did:plc:abc")
   assert_eq(d.as_did().unwrap().to_string(), "did:plc:abc")
   assert_true(d.as_handle() is None)
-  let h = AtIdentifier::parse("Alice.BSky.Social")
+  let h = @syntax.AtIdentifier::parse("Alice.BSky.Social")
   // Normalization still applies: it is the handle parser that ran.
   assert_eq(h.as_handle().unwrap().to_string(), "alice.bsky.social")
   assert_true(h.as_did() is None)

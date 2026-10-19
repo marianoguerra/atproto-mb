@@ -13,6 +13,16 @@ pub(all) enum LabelerGetServicesOutputViewsUnion {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelerGetServicesOutputViewsUnion with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelerGetServicesOutputViewsUnion with Debug::{to_repr}
+
+///|
 pub fn LabelerGetServicesOutputViewsUnion::from_lex(
   value : @data.LexValue,
   path : String,
@@ -51,6 +61,16 @@ pub(all) struct LabelerGetServicesParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelerGetServicesParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelerGetServicesParams with Debug::{to_repr}
+
+///|
 pub fn LabelerGetServicesParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -81,7 +101,7 @@ pub fn LabelerGetServicesParams::to_lex(self : Self) -> @data.LexValue {
 pub fn LabelerGetServicesParams::new(
   dids~ : Array[@syntax.Did],
   detailed? : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> LabelerGetServicesParams {
   { dids, detailed, extra, }
 }
@@ -95,6 +115,16 @@ pub(all) struct LabelerGetServicesOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelerGetServicesOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelerGetServicesOutput with Debug::{to_repr}
 
 ///|
 pub fn LabelerGetServicesOutput::from_lex(
@@ -120,7 +150,7 @@ pub fn LabelerGetServicesOutput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `LabelerGetServicesOutput`.
 pub fn LabelerGetServicesOutput::new(
   views~ : Array[LabelerGetServicesOutputViewsUnion],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> LabelerGetServicesOutput {
   { views, extra, }
 }

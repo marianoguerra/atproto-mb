@@ -16,6 +16,16 @@ pub(all) struct GraphFollow {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphFollow with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphFollow with Debug::{to_repr}
+
+///|
 pub fn GraphFollow::from_lex(
   value : @data.LexValue,
   path : String,
@@ -53,7 +63,7 @@ pub fn GraphFollow::new(
   subject~ : @syntax.Did,
   created_at~ : @syntax.Datetime,
   via? : @com_atproto.RepoStrongRef,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphFollow {
   { subject, created_at, via, extra, }
 }

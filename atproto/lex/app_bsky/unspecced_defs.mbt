@@ -10,6 +10,16 @@ pub(all) enum UnspeccedSkeletonTrendStatus {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedSkeletonTrendStatus with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedSkeletonTrendStatus with Debug::{to_repr}
+
+///|
 pub fn UnspeccedSkeletonTrendStatus::to_string(self : Self) -> String {
   match self {
     Hot => "hot"
@@ -40,6 +50,16 @@ pub(all) enum UnspeccedTrendViewStatus {
   Hot
   Other(String)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedTrendViewStatus with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedTrendViewStatus with Debug::{to_repr}
 
 ///|
 pub fn UnspeccedTrendViewStatus::to_string(self : Self) -> String {
@@ -75,6 +95,16 @@ pub(all) enum UnspeccedAgeAssuranceStateStatus {
   Blocked
   Other(String)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedAgeAssuranceStateStatus with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedAgeAssuranceStateStatus with Debug::{to_repr}
 
 ///|
 pub fn UnspeccedAgeAssuranceStateStatus::to_string(self : Self) -> String {
@@ -117,6 +147,16 @@ pub(all) enum UnspeccedAgeAssuranceEventStatus {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedAgeAssuranceEventStatus with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedAgeAssuranceEventStatus with Debug::{to_repr}
+
+///|
 pub fn UnspeccedAgeAssuranceEventStatus::to_string(self : Self) -> String {
   match self {
     Unknown => "unknown"
@@ -154,6 +194,16 @@ pub(all) struct UnspeccedSkeletonSearchPost {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedSkeletonSearchPost with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedSkeletonSearchPost with Debug::{to_repr}
+
+///|
 pub fn UnspeccedSkeletonSearchPost::from_lex(
   value : @data.LexValue,
   path : String,
@@ -177,7 +227,7 @@ pub fn UnspeccedSkeletonSearchPost::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `UnspeccedSkeletonSearchPost`.
 pub fn UnspeccedSkeletonSearchPost::new(
   uri~ : @syntax.AtUri,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedSkeletonSearchPost {
   { uri, extra, }
 }
@@ -190,6 +240,16 @@ pub(all) struct UnspeccedSkeletonSearchActor {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedSkeletonSearchActor with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedSkeletonSearchActor with Debug::{to_repr}
 
 ///|
 pub fn UnspeccedSkeletonSearchActor::from_lex(
@@ -215,7 +275,7 @@ pub fn UnspeccedSkeletonSearchActor::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `UnspeccedSkeletonSearchActor`.
 pub fn UnspeccedSkeletonSearchActor::new(
   did~ : @syntax.Did,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedSkeletonSearchActor {
   { did, extra, }
 }
@@ -228,6 +288,16 @@ pub(all) struct UnspeccedSkeletonSearchStarterPack {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedSkeletonSearchStarterPack with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedSkeletonSearchStarterPack with Debug::{to_repr}
 
 ///|
 pub fn UnspeccedSkeletonSearchStarterPack::from_lex(
@@ -255,7 +325,7 @@ pub fn UnspeccedSkeletonSearchStarterPack::to_lex(
 /// Builds a `UnspeccedSkeletonSearchStarterPack`.
 pub fn UnspeccedSkeletonSearchStarterPack::new(
   uri~ : @syntax.AtUri,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedSkeletonSearchStarterPack {
   { uri, extra, }
 }
@@ -272,6 +342,16 @@ pub(all) struct UnspeccedTrendingTopic {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedTrendingTopic with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedTrendingTopic with Debug::{to_repr}
 
 ///|
 pub fn UnspeccedTrendingTopic::from_lex(
@@ -308,7 +388,7 @@ pub fn UnspeccedTrendingTopic::new(
   link~ : String,
   display_name? : String,
   description? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedTrendingTopic {
   { topic, link, display_name, description, extra, }
 }
@@ -332,6 +412,16 @@ pub(all) struct UnspeccedSkeletonTrend {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedSkeletonTrend with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedSkeletonTrend with Debug::{to_repr}
 
 ///|
 pub fn UnspeccedSkeletonTrend::from_lex(
@@ -405,7 +495,7 @@ pub fn UnspeccedSkeletonTrend::new(
   description? : String,
   status? : UnspeccedSkeletonTrendStatus,
   category? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedSkeletonTrend {
   {
     topic,
@@ -440,6 +530,16 @@ pub(all) struct UnspeccedTrendView {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedTrendView with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedTrendView with Debug::{to_repr}
 
 ///|
 pub fn UnspeccedTrendView::from_lex(
@@ -509,7 +609,7 @@ pub fn UnspeccedTrendView::new(
   description? : String,
   status? : UnspeccedTrendViewStatus,
   category? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedTrendView {
   {
     topic,
@@ -561,6 +661,16 @@ pub(all) struct UnspeccedThreadItemPost {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedThreadItemPost with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedThreadItemPost with Debug::{to_repr}
 
 ///|
 pub fn UnspeccedThreadItemPost::from_lex(
@@ -623,7 +733,7 @@ pub fn UnspeccedThreadItemPost::new(
   muted_by_viewer~ : Bool,
   op_thread_post_index? : Int64,
   op_thread_post_count? : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedThreadItemPost {
   {
     post,
@@ -647,6 +757,16 @@ pub(all) struct UnspeccedThreadItemNoUnauthenticated {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedThreadItemNoUnauthenticated with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedThreadItemNoUnauthenticated with Debug::{to_repr}
+
+///|
 pub fn UnspeccedThreadItemNoUnauthenticated::from_lex(
   value : @data.LexValue,
   path : String,
@@ -667,7 +787,7 @@ pub fn UnspeccedThreadItemNoUnauthenticated::to_lex(
 ///|
 /// Builds a `UnspeccedThreadItemNoUnauthenticated`.
 pub fn UnspeccedThreadItemNoUnauthenticated::new(
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedThreadItemNoUnauthenticated {
   { extra, }
 }
@@ -679,6 +799,16 @@ pub(all) struct UnspeccedThreadItemNotFound {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedThreadItemNotFound with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedThreadItemNotFound with Debug::{to_repr}
 
 ///|
 pub fn UnspeccedThreadItemNotFound::from_lex(
@@ -699,7 +829,7 @@ pub fn UnspeccedThreadItemNotFound::to_lex(self : Self) -> @data.LexValue {
 ///|
 /// Builds a `UnspeccedThreadItemNotFound`.
 pub fn UnspeccedThreadItemNotFound::new(
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedThreadItemNotFound {
   { extra, }
 }
@@ -712,6 +842,16 @@ pub(all) struct UnspeccedThreadItemBlocked {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedThreadItemBlocked with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedThreadItemBlocked with Debug::{to_repr}
 
 ///|
 pub fn UnspeccedThreadItemBlocked::from_lex(
@@ -740,7 +880,7 @@ pub fn UnspeccedThreadItemBlocked::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `UnspeccedThreadItemBlocked`.
 pub fn UnspeccedThreadItemBlocked::new(
   author~ : FeedBlockedAuthor,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedThreadItemBlocked {
   { author, extra, }
 }
@@ -759,6 +899,16 @@ pub(all) struct UnspeccedAgeAssuranceState {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedAgeAssuranceState with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedAgeAssuranceState with Debug::{to_repr}
 
 ///|
 pub fn UnspeccedAgeAssuranceState::from_lex(
@@ -795,7 +945,7 @@ pub fn UnspeccedAgeAssuranceState::to_lex(self : Self) -> @data.LexValue {
 pub fn UnspeccedAgeAssuranceState::new(
   status~ : UnspeccedAgeAssuranceStateStatus,
   last_initiated_at? : @syntax.Datetime,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedAgeAssuranceState {
   { status, last_initiated_at, extra, }
 }
@@ -831,6 +981,16 @@ pub(all) struct UnspeccedAgeAssuranceEvent {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedAgeAssuranceEvent with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedAgeAssuranceEvent with Debug::{to_repr}
 
 ///|
 pub fn UnspeccedAgeAssuranceEvent::from_lex(
@@ -896,7 +1056,7 @@ pub fn UnspeccedAgeAssuranceEvent::new(
   init_ua? : String,
   complete_ip? : String,
   complete_ua? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedAgeAssuranceEvent {
   {
     created_at,

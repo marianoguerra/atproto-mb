@@ -16,6 +16,16 @@ pub(all) struct SyncListReposByCollectionParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncListReposByCollectionParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncListReposByCollectionParams with Debug::{to_repr}
+
+///|
 pub fn SyncListReposByCollectionParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -45,7 +55,7 @@ pub fn SyncListReposByCollectionParams::new(
   collection~ : @syntax.Nsid,
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncListReposByCollectionParams {
   { collection, limit, cursor, extra, }
 }
@@ -60,6 +70,16 @@ pub(all) struct SyncListReposByCollectionOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncListReposByCollectionOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncListReposByCollectionOutput with Debug::{to_repr}
 
 ///|
 pub fn SyncListReposByCollectionOutput::from_lex(
@@ -88,7 +108,7 @@ pub fn SyncListReposByCollectionOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn SyncListReposByCollectionOutput::new(
   repos~ : Array[SyncListReposByCollectionRepo],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncListReposByCollectionOutput {
   { repos, cursor, extra, }
 }
@@ -101,6 +121,16 @@ pub(all) struct SyncListReposByCollectionRepo {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncListReposByCollectionRepo with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncListReposByCollectionRepo with Debug::{to_repr}
 
 ///|
 pub fn SyncListReposByCollectionRepo::from_lex(
@@ -126,7 +156,7 @@ pub fn SyncListReposByCollectionRepo::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `SyncListReposByCollectionRepo`.
 pub fn SyncListReposByCollectionRepo::new(
   did~ : @syntax.Did,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncListReposByCollectionRepo {
   { did, extra, }
 }

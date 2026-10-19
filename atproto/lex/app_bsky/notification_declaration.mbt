@@ -12,6 +12,16 @@ pub(all) enum NotificationDeclarationAllowSubscriptions {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationDeclarationAllowSubscriptions with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationDeclarationAllowSubscriptions with Debug::{to_repr}
+
+///|
 pub fn NotificationDeclarationAllowSubscriptions::to_string(
   self : Self,
 ) -> String {
@@ -58,6 +68,16 @@ pub(all) struct NotificationDeclaration {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationDeclaration with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationDeclaration with Debug::{to_repr}
+
+///|
 pub fn NotificationDeclaration::from_lex(
   value : @data.LexValue,
   path : String,
@@ -85,7 +105,7 @@ pub fn NotificationDeclaration::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `NotificationDeclaration`.
 pub fn NotificationDeclaration::new(
   allow_subscriptions~ : NotificationDeclarationAllowSubscriptions,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationDeclaration {
   { allow_subscriptions, extra, }
 }

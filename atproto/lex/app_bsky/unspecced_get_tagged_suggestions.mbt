@@ -11,6 +11,21 @@ pub(all) enum UnspeccedGetTaggedSuggestionsSuggestionSubjectType {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetTaggedSuggestionsSuggestionSubjectType with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetTaggedSuggestionsSuggestionSubjectType with Debug::{
+  to_repr,
+}
+
+///|
 pub fn UnspeccedGetTaggedSuggestionsSuggestionSubjectType::to_string(
   self : Self,
 ) -> String {
@@ -50,6 +65,16 @@ pub(all) struct UnspeccedGetTaggedSuggestionsParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetTaggedSuggestionsParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetTaggedSuggestionsParams with Debug::{to_repr}
+
+///|
 pub fn UnspeccedGetTaggedSuggestionsParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -70,7 +95,7 @@ pub fn UnspeccedGetTaggedSuggestionsParams::to_lex(
 ///|
 /// Builds a `UnspeccedGetTaggedSuggestionsParams`.
 pub fn UnspeccedGetTaggedSuggestionsParams::new(
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetTaggedSuggestionsParams {
   { extra, }
 }
@@ -84,6 +109,16 @@ pub(all) struct UnspeccedGetTaggedSuggestionsOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetTaggedSuggestionsOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetTaggedSuggestionsOutput with Debug::{to_repr}
 
 ///|
 pub fn UnspeccedGetTaggedSuggestionsOutput::from_lex(
@@ -113,7 +148,7 @@ pub fn UnspeccedGetTaggedSuggestionsOutput::to_lex(
 /// Builds a `UnspeccedGetTaggedSuggestionsOutput`.
 pub fn UnspeccedGetTaggedSuggestionsOutput::new(
   suggestions~ : Array[UnspeccedGetTaggedSuggestionsSuggestion],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetTaggedSuggestionsOutput {
   { suggestions, extra, }
 }
@@ -129,6 +164,16 @@ pub(all) struct UnspeccedGetTaggedSuggestionsSuggestion {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetTaggedSuggestionsSuggestion with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetTaggedSuggestionsSuggestion with Debug::{to_repr}
 
 ///|
 pub fn UnspeccedGetTaggedSuggestionsSuggestion::from_lex(
@@ -167,7 +212,7 @@ pub fn UnspeccedGetTaggedSuggestionsSuggestion::new(
   tag~ : String,
   subject_type~ : UnspeccedGetTaggedSuggestionsSuggestionSubjectType,
   subject~ : @syntax.Uri,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetTaggedSuggestionsSuggestion {
   { tag, subject_type, subject, extra, }
 }

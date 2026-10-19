@@ -56,6 +56,16 @@ pub(all) enum ModerationReasonType {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ModerationReasonType with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ModerationReasonType with Debug::{to_repr}
+
+///|
 pub fn ModerationReasonType::to_string(self : Self) -> String {
   match self {
     ComAtprotoModerationDefsReasonSpam =>
@@ -270,6 +280,16 @@ pub(all) enum ModerationSubjectType {
   Chat
   Other(String)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ModerationSubjectType with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ModerationSubjectType with Debug::{to_repr}
 
 ///|
 pub fn ModerationSubjectType::to_string(self : Self) -> String {

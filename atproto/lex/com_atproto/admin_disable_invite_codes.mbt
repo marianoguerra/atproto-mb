@@ -13,6 +13,16 @@ pub(all) struct AdminDisableInviteCodesInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminDisableInviteCodesInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminDisableInviteCodesInput with Debug::{to_repr}
+
+///|
 pub fn AdminDisableInviteCodesInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -45,7 +55,7 @@ pub fn AdminDisableInviteCodesInput::to_lex(self : Self) -> @data.LexValue {
 pub fn AdminDisableInviteCodesInput::new(
   codes? : Array[String],
   accounts? : Array[String],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AdminDisableInviteCodesInput {
   { codes, accounts, extra, }
 }

@@ -14,6 +14,16 @@ pub(all) struct ServerDeleteAccountInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerDeleteAccountInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerDeleteAccountInput with Debug::{to_repr}
+
+///|
 pub fn ServerDeleteAccountInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -43,7 +53,7 @@ pub fn ServerDeleteAccountInput::new(
   did~ : @syntax.Did,
   password~ : String,
   token~ : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerDeleteAccountInput {
   { did, password, token, extra, }
 }

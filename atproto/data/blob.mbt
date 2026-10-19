@@ -27,6 +27,16 @@ pub(all) enum BlobRef {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend BlobRef with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend BlobRef with Debug::{to_repr}
+
+///|
 pub fn BlobRef::cid(self : Self) -> @syntax.Cid {
   match self {
     Typed(cid~, ..) => cid
@@ -67,7 +77,7 @@ pub fn BlobRef::is_legacy(self : Self) -> Bool {
 /// `cid` is a plain string, and has to be parsed here.
 pub fn BlobRef::from_lex(
   value : LexValue,
-  path? : String = "",
+  path~ : String = "",
 ) -> BlobRef raise DecodeError {
   guard value.as_object() is Some(fields) else {
     raise DecodeError(path~, reason="expected a blob, got \{value.kind()}")

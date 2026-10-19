@@ -38,12 +38,32 @@ pub(all) struct VerificationMethod {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend VerificationMethod with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend VerificationMethod with Debug::{to_repr}
+
+///|
 pub(all) struct Service {
   id : String
   type_ : String
   service_endpoint : String
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Service with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Service with Debug::{to_repr}
 
 ///|
 pub(all) struct DidDocument {
@@ -55,6 +75,16 @@ pub(all) struct DidDocument {
   service : Array[Service]
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DidDocument with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DidDocument with Debug::{to_repr}
 
 ///|
 /// The account's handle, from the first `at://` entry in `alsoKnownAs`.
@@ -156,7 +186,7 @@ fn is_http_url(endpoint : String) -> Bool {
 /// `LexValue` until something asks for it as this.
 pub fn DidDocument::from_lex(
   value : @data.LexValue,
-  path? : String = "",
+  path~ : String = "",
 ) -> DidDocument raise @data.DecodeError {
   let rest = @data.object_fields(value, path~)
   let id = @data.require_format(rest, "id", path~, @syntax.Did::parse)

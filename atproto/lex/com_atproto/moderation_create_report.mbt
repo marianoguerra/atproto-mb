@@ -13,6 +13,16 @@ pub(all) enum ModerationCreateReportInputSubjectUnion {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ModerationCreateReportInputSubjectUnion with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ModerationCreateReportInputSubjectUnion with Debug::{to_repr}
+
+///|
 pub fn ModerationCreateReportInputSubjectUnion::from_lex(
   value : @data.LexValue,
   path : String,
@@ -52,6 +62,16 @@ pub(all) struct ModerationCreateReportInput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ModerationCreateReportInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ModerationCreateReportInput with Debug::{to_repr}
 
 ///|
 pub fn ModerationCreateReportInput::from_lex(
@@ -99,7 +119,7 @@ pub fn ModerationCreateReportInput::new(
   subject~ : ModerationCreateReportInputSubjectUnion,
   reason? : String,
   mod_tool? : ModerationCreateReportModTool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ModerationCreateReportInput {
   { reason_type, subject, reason, mod_tool, extra, }
 }
@@ -121,6 +141,16 @@ pub(all) struct ModerationCreateReportOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ModerationCreateReportOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ModerationCreateReportOutput with Debug::{to_repr}
 
 ///|
 pub fn ModerationCreateReportOutput::from_lex(
@@ -173,7 +203,7 @@ pub fn ModerationCreateReportOutput::new(
   reported_by~ : @syntax.Did,
   created_at~ : @syntax.Datetime,
   reason? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ModerationCreateReportOutput {
   { id, reason_type, subject, reported_by, created_at, reason, extra, }
 }
@@ -190,6 +220,16 @@ pub(all) struct ModerationCreateReportModTool {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ModerationCreateReportModTool with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ModerationCreateReportModTool with Debug::{to_repr}
 
 ///|
 pub fn ModerationCreateReportModTool::from_lex(
@@ -216,7 +256,7 @@ pub fn ModerationCreateReportModTool::to_lex(self : Self) -> @data.LexValue {
 pub fn ModerationCreateReportModTool::new(
   name~ : String,
   meta? : @data.LexValue,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ModerationCreateReportModTool {
   { name, meta, extra, }
 }

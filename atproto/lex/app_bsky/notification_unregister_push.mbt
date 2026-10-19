@@ -12,6 +12,16 @@ pub(all) enum NotificationUnregisterPushInputPlatform {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationUnregisterPushInputPlatform with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationUnregisterPushInputPlatform with Debug::{to_repr}
+
+///|
 pub fn NotificationUnregisterPushInputPlatform::to_string(
   self : Self,
 ) -> String {
@@ -59,6 +69,16 @@ pub(all) struct NotificationUnregisterPushInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationUnregisterPushInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationUnregisterPushInput with Debug::{to_repr}
+
+///|
 pub fn NotificationUnregisterPushInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -96,7 +116,7 @@ pub fn NotificationUnregisterPushInput::new(
   token~ : String,
   platform~ : NotificationUnregisterPushInputPlatform,
   app_id~ : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationUnregisterPushInput {
   { service_did, token, platform, app_id, extra, }
 }

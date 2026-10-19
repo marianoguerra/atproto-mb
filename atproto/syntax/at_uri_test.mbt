@@ -133,7 +133,9 @@ let at_uri_invalid : String =
 
 ///|
 test "the interop corpus" {
-  check_corpus(at_uri_valid, at_uri_invalid, s => AtUri::parse(s) |> ignore)
+  check_corpus(at_uri_valid, at_uri_invalid, s => {
+    @syntax.AtUri::parse(s) |> ignore
+  })
 }
 
 ///|
@@ -147,12 +149,12 @@ test "trailing whitespace is not trimmed away" {
       "at://did:plc:asdf123/com.atproto.feed.post# ", "at://did:plc:asdf123/com.atproto.feed.post#/ ",
       "at://did:plc:asdf123/com.atproto.feed.post#/frag ",
     ] {
-    assert_false(AtUri::is_valid(uri), msg=uri)
+    assert_false(@syntax.AtUri::is_valid(uri), msg=uri)
   }
   // The same string without the space IS valid, which is what makes the space
   // the thing under test.
   assert_true(
-    AtUri::is_valid("at://did:plc:asdf123/com.atproto.feed.post#/frag"),
+    @syntax.AtUri::is_valid("at://did:plc:asdf123/com.atproto.feed.post#/frag"),
   )
 }
 
@@ -164,16 +166,16 @@ test "the cap is 8192 characters" {
   assert_eq(prefix.length(), 43)
   let long = prefix + repeat_str("o", 512)
   assert_eq(long.length(), 555)
-  assert_true(AtUri::is_valid(long))
+  assert_true(@syntax.AtUri::is_valid(long))
   let too_long = prefix + repeat_str("o", 8200)
   assert_eq(too_long.length(), 8243)
-  assert_false(AtUri::is_valid(too_long))
+  assert_false(@syntax.AtUri::is_valid(too_long))
 }
 
 ///|
 /// The components come out as types, not as substrings to re-split.
 test "parsing yields typed components" {
-  let uri = AtUri::parse(
+  let uri = @syntax.AtUri::parse(
     "at://did:plc:asdf123/app.bsky.feed.post/3jzfcijpj2z2a",
   )
   assert_eq(uri.authority().to_string(), "did:plc:asdf123")
@@ -191,19 +193,19 @@ test "parsing yields typed components" {
 /// bug where `set_collection` writes the segment `get_collection` does not
 /// read; a shape that cannot express the broken state cannot have that bug.
 test "the path is one of exactly three shapes" {
-  assert_true(AtUri::parse("at://alice.bsky.social").path() is Repo)
+  assert_true(@syntax.AtUri::parse("at://alice.bsky.social").path() is Repo)
   assert_true(
-    AtUri::parse("at://alice.bsky.social/app.bsky.feed.post").path()
+    @syntax.AtUri::parse("at://alice.bsky.social/app.bsky.feed.post").path()
     is Collection(_),
   )
   assert_true(
-    AtUri::parse("at://alice.bsky.social/app.bsky.feed.post/abc").path()
+    @syntax.AtUri::parse("at://alice.bsky.social/app.bsky.feed.post/abc").path()
     is Record(_),
   )
-  let repo = AtUri::parse("at://alice.bsky.social")
+  let repo = @syntax.AtUri::parse("at://alice.bsky.social")
   assert_true(repo.collection() is None)
   assert_true(repo.rkey() is None)
-  let coll = AtUri::parse("at://alice.bsky.social/app.bsky.feed.post")
+  let coll = @syntax.AtUri::parse("at://alice.bsky.social/app.bsky.feed.post")
   assert_true(coll.collection() is Some(_))
   assert_true(coll.rkey() is None)
 }
@@ -213,31 +215,34 @@ test "the path is one of exactly three shapes" {
 /// ref that re-serializes differently no longer refers to the same record.
 test "every corpus URI round-trips through to_string" {
   for line in read_lines(at_uri_valid) {
-    assert_eq(AtUri::parse(line).to_string(), line, msg=line)
+    assert_eq(@syntax.AtUri::parse(line).to_string(), line, msg=line)
   }
   // Including the two the corpus states as expressions, and a fragment.
   let long = "at://did:plc:asdf123/com.atproto.feed.post/" +
     repeat_str("o", 512)
-  assert_eq(AtUri::parse(long).to_string(), long)
+  assert_eq(@syntax.AtUri::parse(long).to_string(), long)
   let fragged = "at://did:plc:asdf123/com.atproto.feed.post#/frag"
-  assert_eq(AtUri::parse(fragged).to_string(), fragged)
+  assert_eq(@syntax.AtUri::parse(fragged).to_string(), fragged)
 }
 
 ///|
 /// `make` takes components that are already valid, so it cannot fail -- and
 /// what it builds must be what `parse` accepts.
 test "make and parse agree" {
-  let built = AtUri::make(
-    Did(Did::parse("did:plc:asdf123")),
+  let built = @syntax.AtUri::make(
+    Did(@syntax.Did::parse("did:plc:asdf123")),
     Record(
-      collection=Nsid::parse("app.bsky.feed.post"),
-      rkey=RecordKey::parse("3jzfcijpj2z2a"),
+      collection=@syntax.Nsid::parse("app.bsky.feed.post"),
+      rkey=@syntax.RecordKey::parse("3jzfcijpj2z2a"),
     ),
   )
   let expected = "at://did:plc:asdf123/app.bsky.feed.post/3jzfcijpj2z2a"
   assert_eq(built.to_string(), expected)
-  assert_eq(built, AtUri::parse(expected))
-  let repo = AtUri::make(Handle(Handle::parse("alice.bsky.social")), Repo)
+  assert_eq(built, @syntax.AtUri::parse(expected))
+  let repo = @syntax.AtUri::make(
+    Handle(@syntax.Handle::parse("alice.bsky.social")),
+    Repo,
+  )
   assert_eq(repo.to_string(), "at://alice.bsky.social")
 }
 
@@ -246,18 +251,18 @@ test "make and parse agree" {
 /// is not in its character set, so `#a#b` is rejected rather than read as a
 /// fragment that contains a hash.
 test "fragments are JSON pointers" {
-  assert_true(AtUri::is_valid("at://did:plc:asdf123#/frag"))
-  assert_true(AtUri::is_valid("at://did:plc:asdf123#/a/b/c"))
-  assert_true(AtUri::is_valid("at://did:plc:asdf123#/a%2Fb"))
-  assert_false(AtUri::is_valid("at://did:plc:asdf123#"))
-  assert_false(AtUri::is_valid("at://did:plc:asdf123#frag"))
-  assert_false(AtUri::is_valid("at://did:plc:asdf123##"))
-  assert_false(AtUri::is_valid("at://did:plc:asdf123#/a#b"))
+  assert_true(@syntax.AtUri::is_valid("at://did:plc:asdf123#/frag"))
+  assert_true(@syntax.AtUri::is_valid("at://did:plc:asdf123#/a/b/c"))
+  assert_true(@syntax.AtUri::is_valid("at://did:plc:asdf123#/a%2Fb"))
+  assert_false(@syntax.AtUri::is_valid("at://did:plc:asdf123#"))
+  assert_false(@syntax.AtUri::is_valid("at://did:plc:asdf123#frag"))
+  assert_false(@syntax.AtUri::is_valid("at://did:plc:asdf123##"))
+  assert_false(@syntax.AtUri::is_valid("at://did:plc:asdf123#/a#b"))
   // Malformed percent escapes. Upstream gets this by letting
   // decodeURIComponent throw; we check the escape without decoding.
-  assert_false(AtUri::is_valid("at://did:plc:asdf123#/a%"))
-  assert_false(AtUri::is_valid("at://did:plc:asdf123#/a%2"))
-  assert_false(AtUri::is_valid("at://did:plc:asdf123#/a%zz"))
+  assert_false(@syntax.AtUri::is_valid("at://did:plc:asdf123#/a%"))
+  assert_false(@syntax.AtUri::is_valid("at://did:plc:asdf123#/a%2"))
+  assert_false(@syntax.AtUri::is_valid("at://did:plc:asdf123#/a%zz"))
 }
 
 ///|
@@ -266,7 +271,7 @@ test "fragments are JSON pointers" {
 test "the strict rules the legacy parser did not enforce" {
   fn reason_for(uri : String) -> String {
     try {
-      AtUri::parse(uri) |> ignore
+      @syntax.AtUri::parse(uri) |> ignore
       "no error"
     } catch {
       e => e.reason()

@@ -12,6 +12,16 @@ pub(all) struct DraftUpdateDraftInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftUpdateDraftInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftUpdateDraftInput with Debug::{to_repr}
+
+///|
 pub fn DraftUpdateDraftInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -38,7 +48,7 @@ pub fn DraftUpdateDraftInput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `DraftUpdateDraftInput`.
 pub fn DraftUpdateDraftInput::new(
   draft~ : DraftDraftWithId,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> DraftUpdateDraftInput {
   { draft, extra, }
 }

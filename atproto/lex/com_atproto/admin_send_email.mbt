@@ -20,6 +20,16 @@ pub(all) struct AdminSendEmailInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminSendEmailInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminSendEmailInput with Debug::{to_repr}
+
+///|
 pub fn AdminSendEmailInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -57,7 +67,7 @@ pub fn AdminSendEmailInput::new(
   sender_did~ : @syntax.Did,
   subject? : String,
   comment? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AdminSendEmailInput {
   { recipient_did, content, sender_did, subject, comment, extra, }
 }
@@ -71,6 +81,16 @@ pub(all) struct AdminSendEmailOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminSendEmailOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminSendEmailOutput with Debug::{to_repr}
 
 ///|
 pub fn AdminSendEmailOutput::from_lex(
@@ -94,7 +114,7 @@ pub fn AdminSendEmailOutput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `AdminSendEmailOutput`.
 pub fn AdminSendEmailOutput::new(
   sent~ : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AdminSendEmailOutput {
   { sent, extra, }
 }

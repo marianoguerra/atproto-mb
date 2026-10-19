@@ -14,6 +14,16 @@ pub(all) struct SyncGetBlocksParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncGetBlocksParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncGetBlocksParams with Debug::{to_repr}
+
+///|
 pub fn SyncGetBlocksParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -46,7 +56,7 @@ pub fn SyncGetBlocksParams::to_lex(self : Self) -> @data.LexValue {
 pub fn SyncGetBlocksParams::new(
   did~ : @syntax.Did,
   cids~ : Array[@syntax.Cid],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncGetBlocksParams {
   { did, cids, extra, }
 }

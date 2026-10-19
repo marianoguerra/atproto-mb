@@ -18,6 +18,16 @@ pub(all) struct LexiconSchema {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexiconSchema with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexiconSchema with Debug::{to_repr}
+
+///|
 pub fn LexiconSchema::from_lex(
   value : @data.LexValue,
   path : String,
@@ -40,7 +50,7 @@ pub fn LexiconSchema::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `LexiconSchema`.
 pub fn LexiconSchema::new(
   lexicon~ : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> LexiconSchema {
   { lexicon, extra, }
 }

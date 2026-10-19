@@ -15,5 +15,4 @@ import {
   "marianoguerra/atproto/data",
   "marianoguerra/atproto/lex/app_bsky",
   "marianoguerra/atproto/lex/com_atproto",
-  "marianoguerra/atproto/syntax",
 } for "test"

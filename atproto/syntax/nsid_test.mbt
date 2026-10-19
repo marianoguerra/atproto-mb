@@ -69,13 +69,13 @@ let nsid_invalid : String =
 
 ///|
 test "the interop corpus" {
-  check_corpus(nsid_valid, nsid_invalid, s => Nsid::parse(s) |> ignore)
+  check_corpus(nsid_valid, nsid_invalid, s => @syntax.Nsid::parse(s) |> ignore)
 }
 
 ///|
 test "surrounding whitespace is not trimmed away" {
-  assert_false(Nsid::is_valid("one.two.three "))
-  assert_false(Nsid::is_valid(" one.two.three"))
+  assert_false(@syntax.Nsid::is_valid("one.two.three "))
+  assert_false(@syntax.Nsid::is_valid(" one.two.three"))
 }
 
 ///|
@@ -84,10 +84,10 @@ test "surrounding whitespace is not trimmed away" {
 test "the overall cap is 317 characters" {
   let at_cap = "com." + repeat_str("middle.", 40) + "foo"
   assert_eq(at_cap.length(), 287)
-  assert_true(Nsid::is_valid(at_cap))
+  assert_true(@syntax.Nsid::is_valid(at_cap))
   let over_cap = "com." + repeat_str("middle.", 50) + "foo"
   assert_eq(over_cap.length(), 357)
-  assert_false(Nsid::is_valid(over_cap))
+  assert_false(@syntax.Nsid::is_valid(over_cap))
 }
 
 ///|
@@ -95,30 +95,30 @@ test "the overall cap is 317 characters" {
 /// hand-written validator most often gets wrong. Every left-hand pair below is
 /// legal in an authority segment and illegal as the name.
 test "the name part forbids hyphens and a leading digit" {
-  assert_true(Nsid::is_valid("one.two.three.four-and.FiVe"))
-  assert_false(Nsid::is_valid("a-0.b-1.c-3"))
-  assert_true(Nsid::is_valid("a.0.c"))
-  assert_false(Nsid::is_valid("com.example.fooBar.2"))
+  assert_true(@syntax.Nsid::is_valid("one.two.three.four-and.FiVe"))
+  assert_false(@syntax.Nsid::is_valid("a-0.b-1.c-3"))
+  assert_true(@syntax.Nsid::is_valid("a.0.c"))
+  assert_false(@syntax.Nsid::is_valid("com.example.fooBar.2"))
 }
 
 ///|
 /// Only the FIRST authority segment may not start with a digit; middle ones
 /// may, because domain labels may.
 test "a leading digit is refused in the first segment only" {
-  assert_false(Nsid::is_valid("0two.example.foo"))
-  assert_false(Nsid::is_valid("1.0.0.127.record"))
-  assert_true(Nsid::is_valid("cn.8.lex.stuff"))
-  assert_true(Nsid::is_valid("test.12345.record"))
+  assert_false(@syntax.Nsid::is_valid("0two.example.foo"))
+  assert_false(@syntax.Nsid::is_valid("1.0.0.127.record"))
+  assert_true(@syntax.Nsid::is_valid("cn.8.lex.stuff"))
+  assert_true(@syntax.Nsid::is_valid("test.12345.record"))
 }
 
 ///|
 /// The authority is the domain in reverse. `app.bsky.feed.post` is published by
 /// whoever controls `bsky.app`, not `app.bsky`.
 test "the authority reverses back into DNS order" {
-  let post = Nsid::parse("app.bsky.feed.post")
+  let post = @syntax.Nsid::parse("app.bsky.feed.post")
   assert_eq(post.authority(), "feed.bsky.app")
   assert_eq(post.name(), "post")
-  let short = Nsid::parse("a.b.c")
+  let short = @syntax.Nsid::parse("a.b.c")
   assert_eq(short.authority(), "b.a")
   assert_eq(short.name(), "c")
 }
@@ -127,7 +127,7 @@ test "the authority reverses back into DNS order" {
 test "the reason names the first rule broken" {
   fn reason_for(nsid : String) -> String {
     try {
-      Nsid::parse(nsid) |> ignore
+      @syntax.Nsid::parse(nsid) |> ignore
       "no error"
     } catch {
       e => e.reason()

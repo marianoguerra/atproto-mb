@@ -17,7 +17,7 @@
 ///|
 /// 8 KB. Larger than anything real; the point is to bound work on hostile
 /// input, not to express a protocol limit.
-const AT_URI_MAX_LENGTH : Int = 8192
+const AT_URI_MAX_LENGTH : Int32 = 8192
 
 ///|
 /// What an AT-URI points at. A record key without a collection is not a state
@@ -32,6 +32,16 @@ pub(all) enum AtUriPath {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AtUriPath with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AtUriPath with Debug::{to_repr}
+
+///|
 /// A syntactically valid AT-URI.
 pub struct AtUri {
   authority : AtIdentifier
@@ -42,9 +52,24 @@ pub struct AtUri {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AtUri with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AtUri with Debug::{to_repr}
+
+///|
 pub impl Show for AtUri with fn output(self, logger) {
   logger.write_string(self.to_string())
 }
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AtUri with Show::{output}
 
 ///|
 pub fn AtUri::to_string(self : Self) -> String {
@@ -264,7 +289,7 @@ fn is_hex_digit(unit : UInt16) -> Bool {
 ///|
 /// `[a-zA-Z0-9._~:@!$&'()*+,;=/\[\]-]`, i.e. the URI set without `%`, `#` and
 /// `?`. `%` is handled by the escape branch above.
-fn char_at_is_fragment_char(s : String, i : Int) -> Bool {
+fn char_at_is_fragment_char(s : String, i : Int32) -> Bool {
   let unit = s[i]
   if code_unit_is(unit, '#') ||
     code_unit_is(unit, '?') ||

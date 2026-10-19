@@ -26,6 +26,16 @@ pub(all) struct FeedPostgate {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedPostgate with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedPostgate with Debug::{to_repr}
+
+///|
 pub fn FeedPostgate::from_lex(
   value : @data.LexValue,
   path : String,
@@ -82,7 +92,7 @@ pub fn FeedPostgate::new(
   embedding_rules? : Array[
     ActorPostInteractionSettingsPrefPostgateEmbeddingRulesUnion,
   ],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedPostgate {
   { created_at, post, detached_embedding_uris, embedding_rules, extra, }
 }
@@ -95,6 +105,16 @@ pub(all) struct FeedPostgateDisableRule {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedPostgateDisableRule with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedPostgateDisableRule with Debug::{to_repr}
 
 ///|
 pub fn FeedPostgateDisableRule::from_lex(
@@ -115,7 +135,7 @@ pub fn FeedPostgateDisableRule::to_lex(self : Self) -> @data.LexValue {
 ///|
 /// Builds a `FeedPostgateDisableRule`.
 pub fn FeedPostgateDisableRule::new(
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedPostgateDisableRule {
   { extra, }
 }

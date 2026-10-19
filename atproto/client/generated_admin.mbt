@@ -90,7 +90,7 @@ pub async fn Client::admin_get_invite_codes_all(
   self : Self,
   sort? : @com_atproto.AdminGetInviteCodesParamsSort,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@com_atproto.ServerInviteCode] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -142,7 +142,7 @@ pub async fn Client::admin_search_accounts_all(
   self : Self,
   email? : String,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@com_atproto.AdminAccountView] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None

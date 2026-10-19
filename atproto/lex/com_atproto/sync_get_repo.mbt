@@ -15,6 +15,16 @@ pub(all) struct SyncGetRepoParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncGetRepoParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncGetRepoParams with Debug::{to_repr}
+
+///|
 pub fn SyncGetRepoParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -45,7 +55,7 @@ pub fn SyncGetRepoParams::to_lex(self : Self) -> @data.LexValue {
 pub fn SyncGetRepoParams::new(
   did~ : @syntax.Did,
   since? : @syntax.Tid,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncGetRepoParams {
   { did, since, extra, }
 }

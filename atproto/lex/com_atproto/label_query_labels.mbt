@@ -20,6 +20,16 @@ pub(all) struct LabelQueryLabelsParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelQueryLabelsParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelQueryLabelsParams with Debug::{to_repr}
+
+///|
 pub fn LabelQueryLabelsParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -60,7 +70,7 @@ pub fn LabelQueryLabelsParams::new(
   sources? : Array[@syntax.Did],
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> LabelQueryLabelsParams {
   { uri_patterns, sources, limit, cursor, extra, }
 }
@@ -75,6 +85,16 @@ pub(all) struct LabelQueryLabelsOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelQueryLabelsOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelQueryLabelsOutput with Debug::{to_repr}
 
 ///|
 pub fn LabelQueryLabelsOutput::from_lex(
@@ -103,7 +123,7 @@ pub fn LabelQueryLabelsOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn LabelQueryLabelsOutput::new(
   labels~ : Array[LabelLabel],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> LabelQueryLabelsOutput {
   { labels, cursor, extra, }
 }

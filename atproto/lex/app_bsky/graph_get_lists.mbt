@@ -11,6 +11,16 @@ pub(all) enum GraphGetListsParamsPurposes {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetListsParamsPurposes with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetListsParamsPurposes with Debug::{to_repr}
+
+///|
 pub fn GraphGetListsParamsPurposes::to_string(self : Self) -> String {
   match self {
     Modlist => "modlist"
@@ -53,6 +63,16 @@ pub(all) struct GraphGetListsParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetListsParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetListsParams with Debug::{to_repr}
+
+///|
 pub fn GraphGetListsParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -89,7 +109,7 @@ pub fn GraphGetListsParams::new(
   limit? : Int64,
   cursor? : String,
   purposes? : Array[GraphGetListsParamsPurposes],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetListsParams {
   { actor, limit, cursor, purposes, extra, }
 }
@@ -104,6 +124,16 @@ pub(all) struct GraphGetListsOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetListsOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetListsOutput with Debug::{to_repr}
 
 ///|
 pub fn GraphGetListsOutput::from_lex(
@@ -132,7 +162,7 @@ pub fn GraphGetListsOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn GraphGetListsOutput::new(
   lists~ : Array[GraphListView],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetListsOutput {
   { lists, cursor, extra, }
 }

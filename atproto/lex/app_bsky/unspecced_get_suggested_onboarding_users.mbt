@@ -14,6 +14,19 @@ pub(all) struct UnspeccedGetSuggestedOnboardingUsersParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetSuggestedOnboardingUsersParams with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetSuggestedOnboardingUsersParams with Debug::{to_repr}
+
+///|
 pub fn UnspeccedGetSuggestedOnboardingUsersParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -40,7 +53,7 @@ pub fn UnspeccedGetSuggestedOnboardingUsersParams::to_lex(
 pub fn UnspeccedGetSuggestedOnboardingUsersParams::new(
   category? : String,
   limit? : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestedOnboardingUsersParams {
   { category, limit, extra, }
 }
@@ -61,6 +74,19 @@ pub(all) struct UnspeccedGetSuggestedOnboardingUsersOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetSuggestedOnboardingUsersOutput with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetSuggestedOnboardingUsersOutput with Debug::{to_repr}
 
 ///|
 pub fn UnspeccedGetSuggestedOnboardingUsersOutput::from_lex(
@@ -94,7 +120,7 @@ pub fn UnspeccedGetSuggestedOnboardingUsersOutput::new(
   actors~ : Array[ActorProfileView],
   rec_id? : String,
   rec_id_str? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestedOnboardingUsersOutput {
   { actors, rec_id, rec_id_str, extra, }
 }

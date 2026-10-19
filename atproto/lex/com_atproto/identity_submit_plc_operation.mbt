@@ -12,6 +12,16 @@ pub(all) struct IdentitySubmitPlcOperationInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend IdentitySubmitPlcOperationInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend IdentitySubmitPlcOperationInput with Debug::{to_repr}
+
+///|
 pub fn IdentitySubmitPlcOperationInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -33,7 +43,7 @@ pub fn IdentitySubmitPlcOperationInput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `IdentitySubmitPlcOperationInput`.
 pub fn IdentitySubmitPlcOperationInput::new(
   operation~ : @data.LexValue,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> IdentitySubmitPlcOperationInput {
   { operation, extra, }
 }

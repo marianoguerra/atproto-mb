@@ -12,6 +12,16 @@ pub(all) struct ServerListAppPasswordsOutput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerListAppPasswordsOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerListAppPasswordsOutput with Debug::{to_repr}
+
+///|
 pub fn ServerListAppPasswordsOutput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -35,7 +45,7 @@ pub fn ServerListAppPasswordsOutput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ServerListAppPasswordsOutput`.
 pub fn ServerListAppPasswordsOutput::new(
   passwords~ : Array[ServerListAppPasswordsAppPassword],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerListAppPasswordsOutput {
   { passwords, extra, }
 }
@@ -56,6 +66,16 @@ pub(all) struct ServerListAppPasswordsAppPassword {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerListAppPasswordsAppPassword with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerListAppPasswordsAppPassword with Debug::{to_repr}
 
 ///|
 pub fn ServerListAppPasswordsAppPassword::from_lex(
@@ -89,7 +109,7 @@ pub fn ServerListAppPasswordsAppPassword::new(
   name~ : String,
   created_at~ : @syntax.Datetime,
   privileged? : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerListAppPasswordsAppPassword {
   { name, created_at, privileged, extra, }
 }

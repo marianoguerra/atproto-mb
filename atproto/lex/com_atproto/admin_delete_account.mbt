@@ -12,6 +12,16 @@ pub(all) struct AdminDeleteAccountInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminDeleteAccountInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminDeleteAccountInput with Debug::{to_repr}
+
+///|
 pub fn AdminDeleteAccountInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -35,7 +45,7 @@ pub fn AdminDeleteAccountInput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `AdminDeleteAccountInput`.
 pub fn AdminDeleteAccountInput::new(
   did~ : @syntax.Did,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AdminDeleteAccountInput {
   { did, extra, }
 }

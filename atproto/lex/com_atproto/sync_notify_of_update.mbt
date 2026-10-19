@@ -14,6 +14,16 @@ pub(all) struct SyncNotifyOfUpdateInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncNotifyOfUpdateInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncNotifyOfUpdateInput with Debug::{to_repr}
+
+///|
 pub fn SyncNotifyOfUpdateInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -35,7 +45,7 @@ pub fn SyncNotifyOfUpdateInput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `SyncNotifyOfUpdateInput`.
 pub fn SyncNotifyOfUpdateInput::new(
   hostname~ : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncNotifyOfUpdateInput {
   { hostname, extra, }
 }

@@ -13,6 +13,19 @@ pub(all) enum GraphGetRelationshipsOutputRelationshipsUnion {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetRelationshipsOutputRelationshipsUnion with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetRelationshipsOutputRelationshipsUnion with Debug::{to_repr}
+
+///|
 pub fn GraphGetRelationshipsOutputRelationshipsUnion::from_lex(
   value : @data.LexValue,
   path : String,
@@ -53,6 +66,16 @@ pub(all) struct GraphGetRelationshipsParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetRelationshipsParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetRelationshipsParams with Debug::{to_repr}
+
+///|
 pub fn GraphGetRelationshipsParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -85,7 +108,7 @@ pub fn GraphGetRelationshipsParams::to_lex(self : Self) -> @data.LexValue {
 pub fn GraphGetRelationshipsParams::new(
   actor~ : @syntax.AtIdentifier,
   others? : Array[@syntax.AtIdentifier],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetRelationshipsParams {
   { actor, others, extra, }
 }
@@ -100,6 +123,16 @@ pub(all) struct GraphGetRelationshipsOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetRelationshipsOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetRelationshipsOutput with Debug::{to_repr}
 
 ///|
 pub fn GraphGetRelationshipsOutput::from_lex(
@@ -138,7 +171,7 @@ pub fn GraphGetRelationshipsOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn GraphGetRelationshipsOutput::new(
   relationships~ : Array[GraphGetRelationshipsOutputRelationshipsUnion],
   actor? : @syntax.Did,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetRelationshipsOutput {
   { relationships, actor, extra, }
 }

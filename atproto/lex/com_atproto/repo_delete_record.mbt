@@ -23,6 +23,16 @@ pub(all) struct RepoDeleteRecordInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoDeleteRecordInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoDeleteRecordInput with Debug::{to_repr}
+
+///|
 pub fn RepoDeleteRecordInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -70,7 +80,7 @@ pub fn RepoDeleteRecordInput::new(
   rkey~ : @syntax.RecordKey,
   swap_record? : @syntax.Cid,
   swap_commit? : @syntax.Cid,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RepoDeleteRecordInput {
   { repo, collection, rkey, swap_record, swap_commit, extra, }
 }
@@ -84,6 +94,16 @@ pub(all) struct RepoDeleteRecordOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoDeleteRecordOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoDeleteRecordOutput with Debug::{to_repr}
 
 ///|
 pub fn RepoDeleteRecordOutput::from_lex(
@@ -112,7 +132,7 @@ pub fn RepoDeleteRecordOutput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `RepoDeleteRecordOutput`.
 pub fn RepoDeleteRecordOutput::new(
   commit? : RepoCommitMeta,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RepoDeleteRecordOutput {
   { commit, extra, }
 }

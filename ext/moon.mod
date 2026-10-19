@@ -9,7 +9,7 @@
 
 name = "marianoguerra/atproto-ext"
 
-version = "0.1.2"
+version = "0.1.3"
 
 license = "Apache-2.0"
 
@@ -18,8 +18,8 @@ preferred_target = "native"
 description = "Lexicon code generator, vendored lexicons, recorded-response conformance tests and demo CLIs for marianoguerra/atproto. Not published."
 
 import {
-  "marianoguerra/atproto@0.1.2",
-  "marianoguerra/atproto-http@0.1.2",
-  "moonbitlang/async@0.21.3",
-  "moonbitlang/x@0.5.1",
+  "marianoguerra/atproto@0.1.3",
+  "marianoguerra/atproto-http@0.1.3",
+  "moonbitlang/async@0.22.5",
+  "moonbitlang/x@0.5.5",
 }

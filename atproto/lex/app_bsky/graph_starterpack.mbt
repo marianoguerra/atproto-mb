@@ -21,6 +21,16 @@ pub(all) struct GraphStarterpack {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphStarterpack with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphStarterpack with Debug::{to_repr}
+
+///|
 pub fn GraphStarterpack::from_lex(
   value : @data.LexValue,
   path : String,
@@ -81,7 +91,7 @@ pub fn GraphStarterpack::new(
   description? : String,
   description_facets? : Array[RichtextFacet],
   feeds? : Array[GraphStarterpackFeedItem],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphStarterpack {
   { name, list, created_at, description, description_facets, feeds, extra, }
 }
@@ -94,6 +104,16 @@ pub(all) struct GraphStarterpackFeedItem {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphStarterpackFeedItem with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphStarterpackFeedItem with Debug::{to_repr}
 
 ///|
 pub fn GraphStarterpackFeedItem::from_lex(
@@ -119,7 +139,7 @@ pub fn GraphStarterpackFeedItem::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `GraphStarterpackFeedItem`.
 pub fn GraphStarterpackFeedItem::new(
   uri~ : @syntax.AtUri,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphStarterpackFeedItem {
   { uri, extra, }
 }

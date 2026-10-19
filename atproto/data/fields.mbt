@@ -31,7 +31,7 @@ pub fn fields_of(fields : Map[String, LexValue]) -> Map[String, LexValue] {
 /// The object's fields, or a decode error naming what arrived instead.
 pub fn object_fields(
   value : LexValue,
-  path? : String = "",
+  path~ : String = "",
 ) -> Map[String, LexValue] raise DecodeError {
   guard value.as_object() is Some(fields) else {
     raise DecodeError(path~, reason="expected object, got \{value.kind()}")
@@ -116,7 +116,7 @@ pub fn take_link(rest : Map[String, LexValue], key : String) -> @syntax.Cid? {
 pub fn[T] take_format(
   rest : Map[String, LexValue],
   key : String,
-  path? : String = "",
+  path~ : String = "",
   parse : (String) -> T raise @syntax.SyntaxError,
 ) -> T? raise DecodeError {
   guard take_string(rest, key) is Some(text) else { return None }
@@ -132,7 +132,7 @@ pub fn[T] take_format(
 pub fn[T] take_object(
   rest : Map[String, LexValue],
   key : String,
-  path? : String = "",
+  path~ : String = "",
   parse : (LexValue, String) -> T raise DecodeError,
 ) -> T? raise DecodeError {
   guard take_lex(rest, key) is Some(value) else { return None }
@@ -147,7 +147,7 @@ pub fn[T] take_object(
 pub fn[T] take_array(
   rest : Map[String, LexValue],
   key : String,
-  path? : String = "",
+  path~ : String = "",
   parse : (LexValue, String) -> T raise DecodeError,
 ) -> Array[T]? raise DecodeError {
   guard take_lex(rest, key) is Some(value) else { return None }
@@ -166,7 +166,7 @@ pub fn[T] take_array(
 pub fn take_string_array(
   rest : Map[String, LexValue],
   key : String,
-  path? : String = "",
+  path~ : String = "",
 ) -> Array[String]? raise DecodeError {
   take_array(rest, key, path~, (value, item_path) => {
     match value.as_string() {
@@ -184,7 +184,7 @@ pub fn take_string_array(
 pub fn require_string(
   rest : Map[String, LexValue],
   key : String,
-  path? : String = "",
+  path~ : String = "",
 ) -> String raise DecodeError {
   match take_string(rest, key) {
     Some(s) => s
@@ -196,7 +196,7 @@ pub fn require_string(
 pub fn require_int(
   rest : Map[String, LexValue],
   key : String,
-  path? : String = "",
+  path~ : String = "",
 ) -> Int64 raise DecodeError {
   match take_int(rest, key) {
     Some(i) => i
@@ -208,7 +208,7 @@ pub fn require_int(
 pub fn require_bool(
   rest : Map[String, LexValue],
   key : String,
-  path? : String = "",
+  path~ : String = "",
 ) -> Bool raise DecodeError {
   match take_bool(rest, key) {
     Some(b) => b
@@ -220,7 +220,7 @@ pub fn require_bool(
 pub fn require_bytes(
   rest : Map[String, LexValue],
   key : String,
-  path? : String = "",
+  path~ : String = "",
 ) -> Bytes raise DecodeError {
   match take_bytes(rest, key) {
     Some(b) => b
@@ -232,7 +232,7 @@ pub fn require_bytes(
 pub fn require_link(
   rest : Map[String, LexValue],
   key : String,
-  path? : String = "",
+  path~ : String = "",
 ) -> @syntax.Cid raise DecodeError {
   match take_link(rest, key) {
     Some(c) => c
@@ -244,7 +244,7 @@ pub fn require_link(
 pub fn require_lex(
   rest : Map[String, LexValue],
   key : String,
-  path? : String = "",
+  path~ : String = "",
 ) -> LexValue raise DecodeError {
   match take_lex(rest, key) {
     Some(value) => value
@@ -256,7 +256,7 @@ pub fn require_lex(
 pub fn[T] require_format(
   rest : Map[String, LexValue],
   key : String,
-  path? : String = "",
+  path~ : String = "",
   parse : (String) -> T raise @syntax.SyntaxError,
 ) -> T raise DecodeError {
   match take_format(rest, key, path~, parse) {
@@ -269,7 +269,7 @@ pub fn[T] require_format(
 pub fn[T] require_object(
   rest : Map[String, LexValue],
   key : String,
-  path? : String = "",
+  path~ : String = "",
   parse : (LexValue, String) -> T raise DecodeError,
 ) -> T raise DecodeError {
   match take_object(rest, key, path~, parse) {
@@ -282,7 +282,7 @@ pub fn[T] require_object(
 pub fn[T] require_array(
   rest : Map[String, LexValue],
   key : String,
-  path? : String = "",
+  path~ : String = "",
   parse : (LexValue, String) -> T raise DecodeError,
 ) -> Array[T] raise DecodeError {
   match take_array(rest, key, path~, parse) {

@@ -15,6 +15,16 @@ pub(all) struct UnspeccedGetConfigOutput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetConfigOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetConfigOutput with Debug::{to_repr}
+
+///|
 pub fn UnspeccedGetConfigOutput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -45,7 +55,7 @@ pub fn UnspeccedGetConfigOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn UnspeccedGetConfigOutput::new(
   check_email_confirmed? : Bool,
   live_now? : Array[UnspeccedGetConfigLiveNowConfig],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetConfigOutput {
   { check_email_confirmed, live_now, extra, }
 }
@@ -59,6 +69,16 @@ pub(all) struct UnspeccedGetConfigLiveNowConfig {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetConfigLiveNowConfig with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetConfigLiveNowConfig with Debug::{to_repr}
 
 ///|
 pub fn UnspeccedGetConfigLiveNowConfig::from_lex(
@@ -91,7 +111,7 @@ pub fn UnspeccedGetConfigLiveNowConfig::to_lex(self : Self) -> @data.LexValue {
 pub fn UnspeccedGetConfigLiveNowConfig::new(
   did~ : @syntax.Did,
   domains~ : Array[String],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetConfigLiveNowConfig {
   { did, domains, extra, }
 }

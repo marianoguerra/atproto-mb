@@ -17,6 +17,16 @@ pub(all) enum FeedPostViewEmbedUnion {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedPostViewEmbedUnion with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedPostViewEmbedUnion with Debug::{to_repr}
+
+///|
 pub fn FeedPostViewEmbedUnion::from_lex(
   value : @data.LexValue,
   path : String,
@@ -64,6 +74,16 @@ pub(all) enum FeedFeedViewPostReasonUnion {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedFeedViewPostReasonUnion with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedFeedViewPostReasonUnion with Debug::{to_repr}
+
+///|
 pub fn FeedFeedViewPostReasonUnion::from_lex(
   value : @data.LexValue,
   path : String,
@@ -98,6 +118,16 @@ pub(all) enum FeedReplyRefRootUnion {
   BlockedPost(FeedBlockedPost)
   Unknown(type_~ : String, value~ : @data.LexValue)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedReplyRefRootUnion with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedReplyRefRootUnion with Debug::{to_repr}
 
 ///|
 pub fn FeedReplyRefRootUnion::from_lex(
@@ -139,6 +169,16 @@ pub(all) enum FeedThreadViewPostParentUnion {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedThreadViewPostParentUnion with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedThreadViewPostParentUnion with Debug::{to_repr}
+
+///|
 pub fn FeedThreadViewPostParentUnion::from_lex(
   value : @data.LexValue,
   path : String,
@@ -174,6 +214,16 @@ pub(all) enum FeedGeneratorViewContentMode {
   AppBskyFeedDefsContentModeVideo
   Other(String)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGeneratorViewContentMode with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGeneratorViewContentMode with Debug::{to_repr}
 
 ///|
 pub fn FeedGeneratorViewContentMode::to_string(self : Self) -> String {
@@ -213,6 +263,16 @@ pub(all) enum FeedSkeletonFeedPostReasonUnion {
   SkeletonReasonPin(FeedSkeletonReasonPin)
   Unknown(type_~ : String, value~ : @data.LexValue)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedSkeletonFeedPostReasonUnion with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedSkeletonFeedPostReasonUnion with Debug::{to_repr}
 
 ///|
 pub fn FeedSkeletonFeedPostReasonUnion::from_lex(
@@ -257,6 +317,16 @@ pub(all) enum FeedInteractionEvent {
   AppBskyFeedDefsInteractionShare
   Other(String)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedInteractionEvent with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedInteractionEvent with Debug::{to_repr}
 
 ///|
 pub fn FeedInteractionEvent::to_string(self : Self) -> String {
@@ -334,6 +404,16 @@ pub(all) struct FeedPostView {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedPostView with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedPostView with Debug::{to_repr}
 
 ///|
 pub fn FeedPostView::from_lex(
@@ -456,7 +536,7 @@ pub fn FeedPostView::new(
   labels? : Array[@com_atproto.LabelLabel],
   threadgate? : FeedThreadgateView,
   debug? : @data.LexValue,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedPostView {
   {
     uri,
@@ -497,6 +577,16 @@ pub(all) struct FeedViewerState {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedViewerState with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedViewerState with Debug::{to_repr}
 
 ///|
 pub fn FeedViewerState::from_lex(
@@ -563,7 +653,7 @@ pub fn FeedViewerState::new(
   reply_disabled? : Bool,
   embedding_disabled? : Bool,
   pinned? : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedViewerState {
   {
     repost,
@@ -587,6 +677,16 @@ pub(all) struct FeedThreadContext {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedThreadContext with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedThreadContext with Debug::{to_repr}
 
 ///|
 pub fn FeedThreadContext::from_lex(
@@ -614,7 +714,7 @@ pub fn FeedThreadContext::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `FeedThreadContext`.
 pub fn FeedThreadContext::new(
   root_author_like? : @syntax.AtUri,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedThreadContext {
   { root_author_like, extra, }
 }
@@ -637,6 +737,16 @@ pub(all) struct FeedFeedViewPost {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedFeedViewPost with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedFeedViewPost with Debug::{to_repr}
 
 ///|
 pub fn FeedFeedViewPost::from_lex(
@@ -679,7 +789,7 @@ pub fn FeedFeedViewPost::new(
   reason? : FeedFeedViewPostReasonUnion,
   feed_context? : String,
   req_id? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedFeedViewPost {
   { post, reply, reason, feed_context, req_id, extra, }
 }
@@ -695,6 +805,16 @@ pub(all) struct FeedReplyRef {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedReplyRef with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedReplyRef with Debug::{to_repr}
 
 ///|
 pub fn FeedReplyRef::from_lex(
@@ -741,7 +861,7 @@ pub fn FeedReplyRef::new(
   root~ : FeedReplyRefRootUnion,
   parent~ : FeedReplyRefRootUnion,
   grandparent_author? : ActorProfileViewBasic,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedReplyRef {
   { root, parent, grandparent_author, extra, }
 }
@@ -758,6 +878,16 @@ pub(all) struct FeedReasonRepost {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedReasonRepost with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedReasonRepost with Debug::{to_repr}
 
 ///|
 pub fn FeedReasonRepost::from_lex(
@@ -801,7 +931,7 @@ pub fn FeedReasonRepost::new(
   indexed_at~ : @syntax.Datetime,
   uri? : @syntax.AtUri,
   cid? : @syntax.Cid,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedReasonRepost {
   { by, indexed_at, uri, cid, extra, }
 }
@@ -813,6 +943,16 @@ pub(all) struct FeedReasonPin {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedReasonPin with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedReasonPin with Debug::{to_repr}
 
 ///|
 pub fn FeedReasonPin::from_lex(
@@ -833,7 +973,7 @@ pub fn FeedReasonPin::to_lex(self : Self) -> @data.LexValue {
 ///|
 /// Builds a `FeedReasonPin`.
 pub fn FeedReasonPin::new(
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedReasonPin {
   { extra, }
 }
@@ -850,6 +990,16 @@ pub(all) struct FeedThreadViewPost {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedThreadViewPost with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedThreadViewPost with Debug::{to_repr}
 
 ///|
 pub fn FeedThreadViewPost::from_lex(
@@ -896,7 +1046,7 @@ pub fn FeedThreadViewPost::new(
   parent? : FeedThreadViewPostParentUnion,
   replies? : Array[FeedThreadViewPostParentUnion],
   thread_context? : FeedThreadContext,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedThreadViewPost {
   { post, parent, replies, thread_context, extra, }
 }
@@ -911,6 +1061,16 @@ pub(all) struct FeedNotFoundPost {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedNotFoundPost with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedNotFoundPost with Debug::{to_repr}
 
 ///|
 pub fn FeedNotFoundPost::from_lex(
@@ -939,7 +1099,7 @@ pub fn FeedNotFoundPost::to_lex(self : Self) -> @data.LexValue {
 pub fn FeedNotFoundPost::new(
   uri~ : @syntax.AtUri,
   not_found~ : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedNotFoundPost {
   { uri, not_found, extra, }
 }
@@ -954,6 +1114,16 @@ pub(all) struct FeedBlockedPost {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedBlockedPost with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedBlockedPost with Debug::{to_repr}
 
 ///|
 pub fn FeedBlockedPost::from_lex(
@@ -990,7 +1160,7 @@ pub fn FeedBlockedPost::new(
   uri~ : @syntax.AtUri,
   blocked~ : Bool,
   author~ : FeedBlockedAuthor,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedBlockedPost {
   { uri, blocked, author, extra, }
 }
@@ -1004,6 +1174,16 @@ pub(all) struct FeedBlockedAuthor {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedBlockedAuthor with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedBlockedAuthor with Debug::{to_repr}
 
 ///|
 pub fn FeedBlockedAuthor::from_lex(
@@ -1037,7 +1217,7 @@ pub fn FeedBlockedAuthor::to_lex(self : Self) -> @data.LexValue {
 pub fn FeedBlockedAuthor::new(
   did~ : @syntax.Did,
   viewer? : ActorViewerState,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedBlockedAuthor {
   { did, viewer, extra, }
 }
@@ -1069,6 +1249,16 @@ pub(all) struct FeedGeneratorView {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGeneratorView with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGeneratorView with Debug::{to_repr}
 
 ///|
 pub fn FeedGeneratorView::from_lex(
@@ -1189,7 +1379,7 @@ pub fn FeedGeneratorView::new(
   labels? : Array[@com_atproto.LabelLabel],
   viewer? : FeedGeneratorViewerState,
   content_mode? : FeedGeneratorViewContentMode,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGeneratorView {
   {
     uri,
@@ -1220,6 +1410,16 @@ pub(all) struct FeedGeneratorViewerState {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGeneratorViewerState with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGeneratorViewerState with Debug::{to_repr}
+
+///|
 pub fn FeedGeneratorViewerState::from_lex(
   value : @data.LexValue,
   path : String,
@@ -1245,7 +1445,7 @@ pub fn FeedGeneratorViewerState::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `FeedGeneratorViewerState`.
 pub fn FeedGeneratorViewerState::new(
   like? : @syntax.AtUri,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGeneratorViewerState {
   { like, extra, }
 }
@@ -1263,6 +1463,16 @@ pub(all) struct FeedSkeletonFeedPost {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedSkeletonFeedPost with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedSkeletonFeedPost with Debug::{to_repr}
 
 ///|
 pub fn FeedSkeletonFeedPost::from_lex(
@@ -1301,7 +1511,7 @@ pub fn FeedSkeletonFeedPost::new(
   post~ : @syntax.AtUri,
   reason? : FeedSkeletonFeedPostReasonUnion,
   feed_context? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedSkeletonFeedPost {
   { post, reason, feed_context, extra, }
 }
@@ -1314,6 +1524,16 @@ pub(all) struct FeedSkeletonReasonRepost {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedSkeletonReasonRepost with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedSkeletonReasonRepost with Debug::{to_repr}
 
 ///|
 pub fn FeedSkeletonReasonRepost::from_lex(
@@ -1339,7 +1559,7 @@ pub fn FeedSkeletonReasonRepost::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `FeedSkeletonReasonRepost`.
 pub fn FeedSkeletonReasonRepost::new(
   repost~ : @syntax.AtUri,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedSkeletonReasonRepost {
   { repost, extra, }
 }
@@ -1351,6 +1571,16 @@ pub(all) struct FeedSkeletonReasonPin {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedSkeletonReasonPin with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedSkeletonReasonPin with Debug::{to_repr}
 
 ///|
 pub fn FeedSkeletonReasonPin::from_lex(
@@ -1371,7 +1601,7 @@ pub fn FeedSkeletonReasonPin::to_lex(self : Self) -> @data.LexValue {
 ///|
 /// Builds a `FeedSkeletonReasonPin`.
 pub fn FeedSkeletonReasonPin::new(
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedSkeletonReasonPin {
   { extra, }
 }
@@ -1387,6 +1617,16 @@ pub(all) struct FeedThreadgateView {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedThreadgateView with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedThreadgateView with Debug::{to_repr}
 
 ///|
 pub fn FeedThreadgateView::from_lex(
@@ -1427,7 +1667,7 @@ pub fn FeedThreadgateView::new(
   cid? : @syntax.Cid,
   record? : @data.LexValue,
   lists? : Array[GraphListViewBasic],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedThreadgateView {
   { uri, cid, record, lists, extra, }
 }
@@ -1449,6 +1689,16 @@ pub(all) struct FeedInteraction {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedInteraction with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedInteraction with Debug::{to_repr}
 
 ///|
 pub fn FeedInteraction::from_lex(
@@ -1492,7 +1742,7 @@ pub fn FeedInteraction::new(
   event? : FeedInteractionEvent,
   feed_context? : String,
   req_id? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedInteraction {
   { item, event, feed_context, req_id, extra, }
 }

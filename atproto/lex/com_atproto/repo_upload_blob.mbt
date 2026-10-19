@@ -12,6 +12,16 @@ pub(all) struct RepoUploadBlobOutput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoUploadBlobOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoUploadBlobOutput with Debug::{to_repr}
+
+///|
 pub fn RepoUploadBlobOutput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -35,7 +45,7 @@ pub fn RepoUploadBlobOutput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `RepoUploadBlobOutput`.
 pub fn RepoUploadBlobOutput::new(
   blob~ : @data.BlobRef,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RepoUploadBlobOutput {
   { blob, extra, }
 }

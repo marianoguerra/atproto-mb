@@ -9,14 +9,14 @@ fn nsid(text : String) -> @syntax.Nsid raise Error {
 ///|
 /// A query is a GET and a procedure is a POST, and nothing else decides it.
 test "the path is /xrpc/<nsid>, and the verb follows the def type" {
-  let get = build_request(
+  let get = @xrpc.build_request(
     "https://bsky.social",
     nsid("app.bsky.feed.getTimeline"),
     Query,
   )
   assert_eq(get.url, "https://bsky.social/xrpc/app.bsky.feed.getTimeline")
   assert_eq(get.http_method, "GET")
-  let post = build_request(
+  let post = @xrpc.build_request(
     "https://bsky.social",
     nsid("com.atproto.repo.createRecord"),
     Procedure,
@@ -29,7 +29,7 @@ test "the path is /xrpc/<nsid>, and the verb follows the def type" {
 /// Callers paste service URLs out of configuration, and one arriving with a
 /// trailing slash should not produce `//xrpc/`.
 test "a trailing slash on the service is tolerated" {
-  let request = build_request(
+  let request = @xrpc.build_request(
     "https://bsky.social/",
     nsid("com.atproto.server.describeServer"),
     Query,
@@ -44,7 +44,7 @@ test "a trailing slash on the service is tolerated" {
 /// Arrays are REPEATED KEYS. Not comma-joined, not `key[]` -- both of which are
 /// plausible and neither of which a PDS understands.
 test "arrays serialize as repeated keys" {
-  let params = Params::new()
+  let params = @xrpc.Params::new()
   params.put_strings("uris", Some(["at://a", "at://b"]))
   assert_eq(params.encode(), "uris=at%3A%2F%2Fa&uris=at%3A%2F%2Fb")
 }
@@ -53,7 +53,7 @@ test "arrays serialize as repeated keys" {
 /// Booleans are `true`/`false`. Slack accepts `1`/`0` too and this protocol
 /// does not, so there is no style to choose.
 test "booleans and integers take their obvious spellings" {
-  let params = Params::new()
+  let params = @xrpc.Params::new()
   params.put_bool("reverse", Some(true))
   params.put_bool("includePins", Some(false))
   params.put_int("limit", Some(50L))
@@ -65,7 +65,7 @@ test "booleans and integers take their obvious spellings" {
 /// rather than becoming an empty value. Every generated call is a column of
 /// these, and `?cursor=` would mean a cursor that is the empty string.
 test "absent arguments are dropped, not stringified" {
-  let params = Params::new()
+  let params = @xrpc.Params::new()
   params.put_string("actor", Some("alice.bsky.social"))
   params.put_string("cursor", None)
   params.put_int("limit", None)
@@ -81,23 +81,23 @@ test "absent arguments are dropped, not stringified" {
 /// Percent-encoding goes through UTF-8, not UTF-16 code units. Getting this
 /// wrong is invisible until somebody searches for a word with an accent in it.
 test "percent-encoding is over UTF-8 bytes" {
-  assert_eq(percent_encode("café"), "caf%C3%A9")
-  assert_eq(percent_encode("日本語"), "%E6%97%A5%E6%9C%AC%E8%AA%9E")
+  assert_eq(@xrpc.percent_encode("café"), "caf%C3%A9")
+  assert_eq(@xrpc.percent_encode("日本語"), "%E6%97%A5%E6%9C%AC%E8%AA%9E")
   // Outside the Basic Multilingual Plane, where a UTF-16 string holds a
   // surrogate PAIR and a naive encoder emits two broken sequences.
-  assert_eq(percent_encode("🦋"), "%F0%9F%A6%8B")
+  assert_eq(@xrpc.percent_encode("🦋"), "%F0%9F%A6%8B")
   // The unreserved set is left alone, `~` included.
-  assert_eq(percent_encode("aZ09-._~"), "aZ09-._~")
-  assert_eq(percent_encode("a b&c=d"), "a%20b%26c%3Dd")
+  assert_eq(@xrpc.percent_encode("aZ09-._~"), "aZ09-._~")
+  assert_eq(@xrpc.percent_encode("a b&c=d"), "a%20b%26c%3Dd")
 }
 
 ///|
 /// A procedure's `parameters` still go in the URL even though its input is a
 /// body -- which surprises people writing an XRPC client for the first time.
 test "a procedure carries both a query string and a body" {
-  let params = Params::new()
+  let params = @xrpc.Params::new()
   params.put_string("repo", Some("did:plc:abc"))
-  let request = build_request(
+  let request = @xrpc.build_request(
     "https://bsky.social",
     nsid("com.atproto.repo.createRecord"),
     Procedure,
@@ -116,7 +116,7 @@ test "a procedure carries both a query string and a body" {
 /// `Content-Length` is the UTF-8 byte count, not the string length. A body with
 /// one accented character disagrees with itself otherwise.
 test "content-length counts bytes, not characters" {
-  let request = build_request(
+  let request = @xrpc.build_request(
     "https://bsky.social",
     nsid("com.atproto.repo.createRecord"),
     Procedure,
@@ -131,7 +131,7 @@ test "content-length counts bytes, not characters" {
 /// A blob upload sends raw bytes with the caller's media type -- never guessed
 /// from the content, and never JSON-wrapped.
 test "a blob body is bytes with a declared type" {
-  let request = build_request(
+  let request = @xrpc.build_request(
     "https://bsky.social",
     nsid("com.atproto.repo.uploadBlob"),
     Procedure,
@@ -144,7 +144,7 @@ test "a blob body is bytes with a declared type" {
 
 ///|
 test "a bearer credential becomes an Authorization header" {
-  let request = build_request(
+  let request = @xrpc.build_request(
     "https://bsky.social",
     nsid("com.atproto.server.getSession"),
     Query,
@@ -155,7 +155,7 @@ test "a bearer credential becomes an Authorization header" {
   assert_false(request.url.contains("jwt-goes-here"))
   assert_eq(request.body_text(), "")
   // Anonymous is the default, and sends no header at all.
-  let open_ = build_request(
+  let open_ = @xrpc.build_request(
     "https://public.api.bsky.app",
     nsid("app.bsky.feed.getPosts"),
     Query,
@@ -169,7 +169,7 @@ test "a 2xx decodes" {
   let response = response_of(
     200, "{\"did\":\"did:plc:abc\",\"handle\":\"a.test\"}",
   )
-  let value = interpret(response)
+  let value = @xrpc.interpret(response)
   assert_eq(value.get("handle").unwrap().as_string(), Some("a.test"))
 }
 
@@ -177,14 +177,14 @@ test "a 2xx decodes" {
 /// A 2xx with no body is a call that returns nothing -- `deleteSession`,
 /// `updateHandle`. Null is the honest value, not a decode error.
 test "an empty 2xx body is null, not an error" {
-  assert_true(interpret(response_of(200, "")) is Null)
+  assert_true(@xrpc.interpret(response_of(200, "")) is Null)
 }
 
 ///|
 /// The error envelope is `{error, message}`; `error` is what to branch on.
 test "a non-2xx becomes a Status carrying the declared error name" {
   try
-    interpret(
+    @xrpc.interpret(
       response_of(
         400, "{\"error\":\"InvalidSwap\",\"message\":\"swapCommit did not match\"}",
       ),
@@ -209,7 +209,7 @@ test "a non-2xx becomes a Status carrying the declared error name" {
 /// only useful thing in it.
 test "a non-JSON error body does not hide the status" {
   try
-    interpret(response_of(502, "<html>502 Bad Gateway</html>")) |> ignore
+    @xrpc.interpret(response_of(502, "<html>502 Bad Gateway</html>")) |> ignore
   catch {
     e => {
       assert_eq(e.status(), Some(502))
@@ -221,7 +221,7 @@ test "a non-JSON error body does not hide the status" {
     _ => fail("expected a raise")
   }
   // ... and an empty body likewise.
-  try interpret(response_of(503, "")) |> ignore catch {
+  try @xrpc.interpret(response_of(503, "")) |> ignore catch {
     e => assert_eq(e.error_name(), "NotEnoughResources")
   } noraise {
     _ => fail("expected a raise")
@@ -232,12 +232,12 @@ test "a non-JSON error body does not hide the status" {
 /// A 429 is its own variant, because it is the one status a caller handles by
 /// waiting rather than by giving up.
 test "a 429 is a rate limit, with the wait if the server said" {
-  let response : HttpResponse = {
+  let response : @xrpc.HttpResponse = {
     status: 429,
     headers: { "retry-after": "30" },
     body: @utf8.encode("{\"error\":\"RateLimitExceeded\"}"),
   }
-  try interpret(response) |> ignore catch {
+  try @xrpc.interpret(response) |> ignore catch {
     e => {
       assert_true(e is RateLimited(..))
       assert_eq(e.retry_after_millis(), Some(30000L))
@@ -249,7 +249,7 @@ test "a 429 is a rate limit, with the wait if the server said" {
   }
   // Without the header there is no wait to report, and the caller uses its own
   // backoff rather than a guess from this library.
-  try interpret(response_of(429, "")) |> ignore catch {
+  try @xrpc.interpret(response_of(429, "")) |> ignore catch {
     e => {
       assert_true(e.retry_after_millis() is None)
       assert_eq(e.error_name(), "RateLimitExceeded")
@@ -264,12 +264,12 @@ test "a 429 is a rate limit, with the wait if the server said" {
 /// and this package does not have one -- so it degrades to "no advice" rather
 /// than to a wrong number.
 test "an HTTP-date Retry-After is declined, not misread" {
-  let response : HttpResponse = {
+  let response : @xrpc.HttpResponse = {
     status: 429,
     headers: { "retry-after": "Wed, 21 Oct 2015 07:28:00 GMT" },
     body: b"",
   }
-  try interpret(response) |> ignore catch {
+  try @xrpc.interpret(response) |> ignore catch {
     e => assert_true(e.retry_after_millis() is None)
   } noraise {
     _ => fail("expected a raise")
@@ -281,9 +281,9 @@ test "an HTTP-date Retry-After is declined, not misread" {
 /// and a client checking only the status would log the user out instead of
 /// refreshing.
 test "an expired token is a 401 OR a 400 that says so" {
-  fn expired(status : Int, body : String) -> Bool {
+  fn expired(status : Int32, body : String) -> Bool {
     try {
-      interpret(response_of(status, body)) |> ignore
+      @xrpc.interpret(response_of(status, body)) |> ignore
       false
     } catch {
       e => e.is_expired_token()
@@ -301,9 +301,9 @@ test "an expired token is a 401 OR a 400 that says so" {
 ///|
 /// The retryable set is upstream's `RETRYABLE_HTTP_STATUS_CODES`.
 test "only some failures are worth sending again" {
-  fn retryable(status : Int) -> Bool {
+  fn retryable(status : Int32) -> Bool {
     try {
-      interpret(response_of(status, "")) |> ignore
+      @xrpc.interpret(response_of(status, "")) |> ignore
       false
     } catch {
       e => e.should_retry()
@@ -317,23 +317,26 @@ test "only some failures are worth sending again" {
     assert_false(retryable(status), msg=status.to_string())
   }
   // A transport failure may never have reached the server.
-  assert_true(XrpcError::RequestFailed("connection refused").should_retry())
+  assert_true(
+    @xrpc.XrpcError::RequestFailed("connection refused").should_retry(),
+  )
   // A body that did not match the schema will not match it next time either.
-  assert_false(XrpcError::Encode("bad argument").should_retry())
+  assert_false(@xrpc.XrpcError::Encode("bad argument").should_retry())
 }
 
 ///|
 /// A 2xx whose body is not JSON is bytes, and the same status handling applies
 /// to it -- `getBlob` can be rate limited too.
 test "a non-JSON 2xx comes back as bytes" {
-  let response : HttpResponse = {
+  let response : @xrpc.HttpResponse = {
     status: 200,
     headers: { "content-type": "image/png" },
     body: b"\x89PNG",
   }
-  assert_eq(interpret_bytes(response), b"\x89PNG")
+  assert_eq(@xrpc.interpret_bytes(response), b"\x89PNG")
   try
-    interpret_bytes(response_of(404, "{\"error\":\"BlobNotFound\"}")) |> ignore
+    @xrpc.interpret_bytes(response_of(404, "{\"error\":\"BlobNotFound\"}"))
+    |> ignore
   catch {
     e => assert_eq(e.error_name(), "BlobNotFound")
   } noraise {
@@ -345,13 +348,13 @@ test "a non-JSON 2xx comes back as bytes" {
 /// The media type is read without its parameters, since servers vary on
 /// whether they send a charset.
 test "the content type drops its parameters" {
-  let with_charset : HttpResponse = {
+  let with_charset : @xrpc.HttpResponse = {
     status: 200,
     headers: { "content-type": "application/json; charset=utf-8" },
     body: b"",
   }
   assert_eq(with_charset.content_type(), Some("application/json"))
-  let bare : HttpResponse = {
+  let bare : @xrpc.HttpResponse = {
     status: 200,
     headers: { "content-type": "APPLICATION/JSON" },
     body: b"",
@@ -361,6 +364,6 @@ test "the content type drops its parameters" {
 }
 
 ///|
-fn response_of(status : Int, body : String) -> HttpResponse {
+fn response_of(status : Int32, body : String) -> @xrpc.HttpResponse {
   { status, headers: Map([]), body: @utf8.encode(body), }
 }

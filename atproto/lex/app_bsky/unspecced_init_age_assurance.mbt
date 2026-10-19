@@ -19,6 +19,16 @@ pub(all) struct UnspeccedInitAgeAssuranceInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedInitAgeAssuranceInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedInitAgeAssuranceInput with Debug::{to_repr}
+
+///|
 pub fn UnspeccedInitAgeAssuranceInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -46,7 +56,7 @@ pub fn UnspeccedInitAgeAssuranceInput::new(
   email~ : String,
   language~ : String,
   country_code~ : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedInitAgeAssuranceInput {
   { email, language, country_code, extra, }
 }

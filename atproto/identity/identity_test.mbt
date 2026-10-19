@@ -23,8 +23,8 @@ let example_doc : String =
   #|}
 
 ///|
-fn parse_doc(text : String) -> DidDocument raise Error {
-  DidDocument::from_lex(@data.LexValue::parse(text))
+fn parse_doc(text : String) -> @identity.DidDocument raise Error {
+  @identity.DidDocument::from_lex(@data.LexValue::parse(text))
 }
 
 ///|
@@ -151,7 +151,7 @@ test "a malformed alsoKnownAs entry is skipped, not fatal" {
 /// and a client that re-serializes one must not shorten it.
 test "the document round-trips, unknown members included" {
   let doc = parse_doc(example_doc)
-  let again = DidDocument::from_lex(doc.to_lex())
+  let again = @identity.DidDocument::from_lex(doc.to_lex())
   assert_eq(again, doc)
   assert_eq(again.pds_endpoint(), doc.pds_endpoint())
   // The unmodelled `@context` is still in the re-encoded form.
@@ -160,7 +160,9 @@ test "the document round-trips, unknown members included" {
 
 ///|
 test "a document without an id is refused" {
-  try DidDocument::from_lex(@data.LexValue::parse("{}")) |> ignore catch {
+  try
+    @identity.DidDocument::from_lex(@data.LexValue::parse("{}")) |> ignore
+  catch {
     // The raise type is `@data.DecodeError`, so this arm is exhaustive.
     e => assert_eq(e.describe_error(), "id: missing required field")
   } noraise {

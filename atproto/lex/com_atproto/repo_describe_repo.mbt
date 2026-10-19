@@ -13,6 +13,16 @@ pub(all) struct RepoDescribeRepoParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoDescribeRepoParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoDescribeRepoParams with Debug::{to_repr}
+
+///|
 pub fn RepoDescribeRepoParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -36,7 +46,7 @@ pub fn RepoDescribeRepoParams::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `RepoDescribeRepoParams`.
 pub fn RepoDescribeRepoParams::new(
   repo~ : @syntax.AtIdentifier,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RepoDescribeRepoParams {
   { repo, extra, }
 }
@@ -59,6 +69,16 @@ pub(all) struct RepoDescribeRepoOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoDescribeRepoOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoDescribeRepoOutput with Debug::{to_repr}
 
 ///|
 pub fn RepoDescribeRepoOutput::from_lex(
@@ -104,7 +124,7 @@ pub fn RepoDescribeRepoOutput::new(
   did_doc~ : @data.LexValue,
   collections~ : Array[@syntax.Nsid],
   handle_is_correct~ : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RepoDescribeRepoOutput {
   { handle, did, did_doc, collections, handle_is_correct, extra, }
 }

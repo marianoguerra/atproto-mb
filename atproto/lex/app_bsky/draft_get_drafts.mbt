@@ -13,6 +13,16 @@ pub(all) struct DraftGetDraftsParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftGetDraftsParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftGetDraftsParams with Debug::{to_repr}
+
+///|
 pub fn DraftGetDraftsParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -37,7 +47,7 @@ pub fn DraftGetDraftsParams::to_lex(self : Self) -> @data.LexValue {
 pub fn DraftGetDraftsParams::new(
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> DraftGetDraftsParams {
   { limit, cursor, extra, }
 }
@@ -52,6 +62,16 @@ pub(all) struct DraftGetDraftsOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftGetDraftsOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftGetDraftsOutput with Debug::{to_repr}
 
 ///|
 pub fn DraftGetDraftsOutput::from_lex(
@@ -80,7 +100,7 @@ pub fn DraftGetDraftsOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn DraftGetDraftsOutput::new(
   drafts~ : Array[DraftDraftView],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> DraftGetDraftsOutput {
   { drafts, cursor, extra, }
 }

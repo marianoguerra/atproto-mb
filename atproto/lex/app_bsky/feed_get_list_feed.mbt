@@ -15,6 +15,16 @@ pub(all) struct FeedGetListFeedParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetListFeedParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetListFeedParams with Debug::{to_repr}
+
+///|
 pub fn FeedGetListFeedParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -44,7 +54,7 @@ pub fn FeedGetListFeedParams::new(
   list~ : @syntax.AtUri,
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetListFeedParams {
   { list, limit, cursor, extra, }
 }
@@ -59,6 +69,16 @@ pub(all) struct FeedGetListFeedOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetListFeedOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetListFeedOutput with Debug::{to_repr}
 
 ///|
 pub fn FeedGetListFeedOutput::from_lex(
@@ -87,7 +107,7 @@ pub fn FeedGetListFeedOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn FeedGetListFeedOutput::new(
   feed~ : Array[FeedFeedViewPost],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetListFeedOutput {
   { feed, cursor, extra, }
 }

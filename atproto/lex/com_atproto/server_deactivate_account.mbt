@@ -15,6 +15,16 @@ pub(all) struct ServerDeactivateAccountInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerDeactivateAccountInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerDeactivateAccountInput with Debug::{to_repr}
+
+///|
 pub fn ServerDeactivateAccountInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -40,7 +50,7 @@ pub fn ServerDeactivateAccountInput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ServerDeactivateAccountInput`.
 pub fn ServerDeactivateAccountInput::new(
   delete_after? : @syntax.Datetime,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerDeactivateAccountInput {
   { delete_after, extra, }
 }

@@ -15,6 +15,16 @@ pub(all) struct SyncGetBlobParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncGetBlobParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncGetBlobParams with Debug::{to_repr}
+
+///|
 pub fn SyncGetBlobParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -43,7 +53,7 @@ pub fn SyncGetBlobParams::to_lex(self : Self) -> @data.LexValue {
 pub fn SyncGetBlobParams::new(
   did~ : @syntax.Did,
   cid~ : @syntax.Cid,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncGetBlobParams {
   { did, cid, extra, }
 }

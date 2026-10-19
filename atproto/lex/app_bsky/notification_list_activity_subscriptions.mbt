@@ -13,6 +13,19 @@ pub(all) struct NotificationListActivitySubscriptionsParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationListActivitySubscriptionsParams with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationListActivitySubscriptionsParams with Debug::{to_repr}
+
+///|
 pub fn NotificationListActivitySubscriptionsParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -39,7 +52,7 @@ pub fn NotificationListActivitySubscriptionsParams::to_lex(
 pub fn NotificationListActivitySubscriptionsParams::new(
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationListActivitySubscriptionsParams {
   { limit, cursor, extra, }
 }
@@ -54,6 +67,19 @@ pub(all) struct NotificationListActivitySubscriptionsOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationListActivitySubscriptionsOutput with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationListActivitySubscriptionsOutput with Debug::{to_repr}
 
 ///|
 pub fn NotificationListActivitySubscriptionsOutput::from_lex(
@@ -86,7 +112,7 @@ pub fn NotificationListActivitySubscriptionsOutput::to_lex(
 pub fn NotificationListActivitySubscriptionsOutput::new(
   subscriptions~ : Array[ActorProfileView],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationListActivitySubscriptionsOutput {
   { subscriptions, cursor, extra, }
 }

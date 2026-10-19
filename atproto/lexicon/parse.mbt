@@ -18,6 +18,16 @@ pub(all) suberror LexiconError {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexiconError with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexiconError with Debug::{to_repr}
+
+///|
 pub fn LexiconError::path(self : Self) -> String {
   match self {
     LexiconError(path~, ..) => path
@@ -49,6 +59,14 @@ pub impl Show for LexiconError with fn output(self, logger) {
 }
 
 ///|
+pub extend LexiconError with Show::{to_string}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexiconError with Show::{output}
+
+///|
 /// One Lexicon document.
 pub(all) struct LexiconDoc {
   id : @syntax.Nsid
@@ -57,6 +75,16 @@ pub(all) struct LexiconDoc {
   /// Ordered, so generated output follows the document.
   defs : Array[(String, LexType)]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexiconDoc with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexiconDoc with Debug::{to_repr}
 
 ///|
 /// The `main` def, which is where a record or a method must live.
@@ -132,7 +160,7 @@ pub fn document_of_lex(value : @data.LexValue) -> LexiconDoc raise LexiconError 
 fn type_of_lex(
   value : @data.LexValue,
   path : String,
-  top_level? : Bool = false,
+  top_level~ : Bool = false,
 ) -> LexType raise LexiconError {
   let fields = obj(value, path)
   let kind = require_str(fields, "type", path)
@@ -483,7 +511,7 @@ fn opt_int(fields : Map[String, @data.LexValue], key : String) -> Int64? {
 ///|
 /// Length bounds are `Int`, because a bound that does not fit in one is not a
 /// bound anyone meant.
-fn opt_small(fields : Map[String, @data.LexValue], key : String) -> Int? {
+fn opt_small(fields : Map[String, @data.LexValue], key : String) -> Int32? {
   match fields.get(key) {
     Some(Int(i)) => Some(i.to_int())
     _ => None

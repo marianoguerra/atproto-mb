@@ -36,7 +36,7 @@ pub async fn Client::contact_get_matches(
 pub async fn Client::contact_get_matches_all(
   self : Self,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.ActorProfileView] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None

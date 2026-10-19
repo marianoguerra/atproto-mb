@@ -48,7 +48,7 @@ async test "a scripted transport answers in order, behind a trait object" {
   assert_eq(fake.sent_count(), 2)
   assert_eq(fake.nsid_of(0), "com.atproto.server.getSession")
   assert_eq(fake.nsid_of(1), "com.atproto.identity.resolveHandle")
-  assert_eq(fake.describe(), "fake transport")
+  assert_eq(@xrpc.Transport::describe(fake), "fake transport")
 }
 
 ///|

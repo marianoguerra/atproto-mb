@@ -13,6 +13,16 @@ pub(all) struct TempDereferenceScopeParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempDereferenceScopeParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempDereferenceScopeParams with Debug::{to_repr}
+
+///|
 pub fn TempDereferenceScopeParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -34,7 +44,7 @@ pub fn TempDereferenceScopeParams::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `TempDereferenceScopeParams`.
 pub fn TempDereferenceScopeParams::new(
   scope~ : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> TempDereferenceScopeParams {
   { scope, extra, }
 }
@@ -49,6 +59,16 @@ pub(all) struct TempDereferenceScopeOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempDereferenceScopeOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempDereferenceScopeOutput with Debug::{to_repr}
 
 ///|
 pub fn TempDereferenceScopeOutput::from_lex(
@@ -72,7 +92,7 @@ pub fn TempDereferenceScopeOutput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `TempDereferenceScopeOutput`.
 pub fn TempDereferenceScopeOutput::new(
   scope~ : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> TempDereferenceScopeOutput {
   { scope, extra, }
 }

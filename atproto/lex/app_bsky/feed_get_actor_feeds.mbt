@@ -14,6 +14,16 @@ pub(all) struct FeedGetActorFeedsParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetActorFeedsParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetActorFeedsParams with Debug::{to_repr}
+
+///|
 pub fn FeedGetActorFeedsParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -43,7 +53,7 @@ pub fn FeedGetActorFeedsParams::new(
   actor~ : @syntax.AtIdentifier,
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetActorFeedsParams {
   { actor, limit, cursor, extra, }
 }
@@ -58,6 +68,16 @@ pub(all) struct FeedGetActorFeedsOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetActorFeedsOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetActorFeedsOutput with Debug::{to_repr}
 
 ///|
 pub fn FeedGetActorFeedsOutput::from_lex(
@@ -86,7 +106,7 @@ pub fn FeedGetActorFeedsOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn FeedGetActorFeedsOutput::new(
   feeds~ : Array[FeedGeneratorView],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetActorFeedsOutput {
   { feeds, cursor, extra, }
 }

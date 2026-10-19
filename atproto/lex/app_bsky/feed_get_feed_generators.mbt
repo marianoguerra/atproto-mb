@@ -12,6 +12,16 @@ pub(all) struct FeedGetFeedGeneratorsParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetFeedGeneratorsParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetFeedGeneratorsParams with Debug::{to_repr}
+
+///|
 pub fn FeedGetFeedGeneratorsParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -39,7 +49,7 @@ pub fn FeedGetFeedGeneratorsParams::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `FeedGetFeedGeneratorsParams`.
 pub fn FeedGetFeedGeneratorsParams::new(
   feeds~ : Array[@syntax.AtUri],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetFeedGeneratorsParams {
   { feeds, extra, }
 }
@@ -53,6 +63,16 @@ pub(all) struct FeedGetFeedGeneratorsOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetFeedGeneratorsOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetFeedGeneratorsOutput with Debug::{to_repr}
 
 ///|
 pub fn FeedGetFeedGeneratorsOutput::from_lex(
@@ -78,7 +98,7 @@ pub fn FeedGetFeedGeneratorsOutput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `FeedGetFeedGeneratorsOutput`.
 pub fn FeedGetFeedGeneratorsOutput::new(
   feeds~ : Array[FeedGeneratorView],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetFeedGeneratorsOutput {
   { feeds, extra, }
 }

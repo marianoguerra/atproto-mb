@@ -12,6 +12,16 @@ pub(all) struct AdminGetAccountInfoParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminGetAccountInfoParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminGetAccountInfoParams with Debug::{to_repr}
+
+///|
 pub fn AdminGetAccountInfoParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -35,7 +45,7 @@ pub fn AdminGetAccountInfoParams::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `AdminGetAccountInfoParams`.
 pub fn AdminGetAccountInfoParams::new(
   did~ : @syntax.Did,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AdminGetAccountInfoParams {
   { did, extra, }
 }

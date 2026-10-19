@@ -12,6 +12,16 @@ pub(all) struct GraphGetSuggestedFollowsByActorParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetSuggestedFollowsByActorParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetSuggestedFollowsByActorParams with Debug::{to_repr}
+
+///|
 pub fn GraphGetSuggestedFollowsByActorParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -37,7 +47,7 @@ pub fn GraphGetSuggestedFollowsByActorParams::to_lex(
 /// Builds a `GraphGetSuggestedFollowsByActorParams`.
 pub fn GraphGetSuggestedFollowsByActorParams::new(
   actor~ : @syntax.AtIdentifier,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetSuggestedFollowsByActorParams {
   { actor, extra, }
 }
@@ -62,6 +72,16 @@ pub(all) struct GraphGetSuggestedFollowsByActorOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetSuggestedFollowsByActorOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetSuggestedFollowsByActorOutput with Debug::{to_repr}
 
 ///|
 pub fn GraphGetSuggestedFollowsByActorOutput::from_lex(
@@ -102,7 +122,7 @@ pub fn GraphGetSuggestedFollowsByActorOutput::new(
   rec_id_str? : String,
   is_fallback? : Bool,
   rec_id? : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetSuggestedFollowsByActorOutput {
   { suggestions, rec_id_str, is_fallback, rec_id, extra, }
 }

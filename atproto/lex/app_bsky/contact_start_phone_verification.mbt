@@ -13,6 +13,16 @@ pub(all) struct ContactStartPhoneVerificationInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactStartPhoneVerificationInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactStartPhoneVerificationInput with Debug::{to_repr}
+
+///|
 pub fn ContactStartPhoneVerificationInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -36,7 +46,7 @@ pub fn ContactStartPhoneVerificationInput::to_lex(
 /// Builds a `ContactStartPhoneVerificationInput`.
 pub fn ContactStartPhoneVerificationInput::new(
   phone~ : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ContactStartPhoneVerificationInput {
   { phone, extra, }
 }
@@ -49,6 +59,16 @@ pub(all) struct ContactStartPhoneVerificationOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactStartPhoneVerificationOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactStartPhoneVerificationOutput with Debug::{to_repr}
 
 ///|
 pub fn ContactStartPhoneVerificationOutput::from_lex(
@@ -71,7 +91,7 @@ pub fn ContactStartPhoneVerificationOutput::to_lex(
 ///|
 /// Builds a `ContactStartPhoneVerificationOutput`.
 pub fn ContactStartPhoneVerificationOutput::new(
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ContactStartPhoneVerificationOutput {
   { extra, }
 }

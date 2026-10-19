@@ -16,10 +16,10 @@
 
 ///|
 /// The DNS cap, and the reason handles are bounded at all.
-const HANDLE_MAX_LENGTH : Int = 253
+const HANDLE_MAX_LENGTH : Int32 = 253
 
 ///|
-const HANDLE_MAX_LABEL_LENGTH : Int = 63
+const HANDLE_MAX_LABEL_LENGTH : Int32 = 63
 
 ///|
 /// What a PDS returns in place of a handle when it has one on file but could
@@ -48,9 +48,24 @@ pub let disallowed_tlds : Array[String] = [
 pub struct Handle(String) derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Handle with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Handle with Debug::{to_repr}
+
+///|
 pub impl Show for Handle with fn output(self, logger) {
   logger.write_string(self.0)
 }
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Handle with Show::{output}
 
 ///|
 pub fn Handle::to_string(self : Self) -> String {

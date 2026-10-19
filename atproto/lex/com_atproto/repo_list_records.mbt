@@ -20,6 +20,16 @@ pub(all) struct RepoListRecordsParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoListRecordsParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoListRecordsParams with Debug::{to_repr}
+
+///|
 pub fn RepoListRecordsParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -57,7 +67,7 @@ pub fn RepoListRecordsParams::new(
   limit? : Int64,
   cursor? : String,
   reverse? : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RepoListRecordsParams {
   { repo, collection, limit, cursor, reverse, extra, }
 }
@@ -72,6 +82,16 @@ pub(all) struct RepoListRecordsOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoListRecordsOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoListRecordsOutput with Debug::{to_repr}
 
 ///|
 pub fn RepoListRecordsOutput::from_lex(
@@ -100,7 +120,7 @@ pub fn RepoListRecordsOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn RepoListRecordsOutput::new(
   records~ : Array[RepoListRecordsRecord],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RepoListRecordsOutput {
   { records, cursor, extra, }
 }
@@ -115,6 +135,16 @@ pub(all) struct RepoListRecordsRecord {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoListRecordsRecord with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoListRecordsRecord with Debug::{to_repr}
 
 ///|
 pub fn RepoListRecordsRecord::from_lex(
@@ -148,7 +178,7 @@ pub fn RepoListRecordsRecord::new(
   uri~ : @syntax.AtUri,
   cid~ : @syntax.Cid,
   value~ : @data.LexValue,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RepoListRecordsRecord {
   { uri, cid, value, extra, }
 }

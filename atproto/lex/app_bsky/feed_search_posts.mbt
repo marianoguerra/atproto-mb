@@ -11,6 +11,16 @@ pub(all) enum FeedSearchPostsParamsSort {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedSearchPostsParamsSort with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedSearchPostsParamsSort with Debug::{to_repr}
+
+///|
 pub fn FeedSearchPostsParamsSort::to_string(self : Self) -> String {
   match self {
     Top => "top"
@@ -80,6 +90,16 @@ pub(all) struct FeedSearchPostsParams {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedSearchPostsParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedSearchPostsParams with Debug::{to_repr}
 
 ///|
 pub fn FeedSearchPostsParams::from_lex(
@@ -173,7 +193,7 @@ pub fn FeedSearchPostsParams::new(
   tag? : Array[String],
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedSearchPostsParams {
   {
     q,
@@ -208,6 +228,16 @@ pub(all) struct FeedSearchPostsOutput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedSearchPostsOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedSearchPostsOutput with Debug::{to_repr}
+
+///|
 pub fn FeedSearchPostsOutput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -239,7 +269,7 @@ pub fn FeedSearchPostsOutput::new(
   posts~ : Array[FeedPostView],
   cursor? : String,
   hits_total? : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedSearchPostsOutput {
   { posts, cursor, hits_total, extra, }
 }

@@ -14,6 +14,16 @@ pub(all) enum FeedGetAuthorFeedParamsFilter {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetAuthorFeedParamsFilter with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetAuthorFeedParamsFilter with Debug::{to_repr}
+
+///|
 pub fn FeedGetAuthorFeedParamsFilter::to_string(self : Self) -> String {
   match self {
     PostsWithReplies => "posts_with_replies"
@@ -62,6 +72,16 @@ pub(all) struct FeedGetAuthorFeedParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetAuthorFeedParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetAuthorFeedParams with Debug::{to_repr}
+
+///|
 pub fn FeedGetAuthorFeedParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -104,7 +124,7 @@ pub fn FeedGetAuthorFeedParams::new(
   cursor? : String,
   filter? : FeedGetAuthorFeedParamsFilter,
   include_pins? : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetAuthorFeedParams {
   { actor, limit, cursor, filter, include_pins, extra, }
 }
@@ -119,6 +139,16 @@ pub(all) struct FeedGetAuthorFeedOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetAuthorFeedOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGetAuthorFeedOutput with Debug::{to_repr}
 
 ///|
 pub fn FeedGetAuthorFeedOutput::from_lex(
@@ -147,7 +177,7 @@ pub fn FeedGetAuthorFeedOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn FeedGetAuthorFeedOutput::new(
   feed~ : Array[FeedFeedViewPost],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGetAuthorFeedOutput {
   { feed, cursor, extra, }
 }

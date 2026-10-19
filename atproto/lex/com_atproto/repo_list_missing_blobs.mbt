@@ -13,6 +13,16 @@ pub(all) struct RepoListMissingBlobsParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoListMissingBlobsParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoListMissingBlobsParams with Debug::{to_repr}
+
+///|
 pub fn RepoListMissingBlobsParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -37,7 +47,7 @@ pub fn RepoListMissingBlobsParams::to_lex(self : Self) -> @data.LexValue {
 pub fn RepoListMissingBlobsParams::new(
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RepoListMissingBlobsParams {
   { limit, cursor, extra, }
 }
@@ -52,6 +62,16 @@ pub(all) struct RepoListMissingBlobsOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoListMissingBlobsOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoListMissingBlobsOutput with Debug::{to_repr}
 
 ///|
 pub fn RepoListMissingBlobsOutput::from_lex(
@@ -80,7 +100,7 @@ pub fn RepoListMissingBlobsOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn RepoListMissingBlobsOutput::new(
   blobs~ : Array[RepoListMissingBlobsRecordBlob],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RepoListMissingBlobsOutput {
   { blobs, cursor, extra, }
 }
@@ -95,6 +115,16 @@ pub(all) struct RepoListMissingBlobsRecordBlob {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoListMissingBlobsRecordBlob with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoListMissingBlobsRecordBlob with Debug::{to_repr}
 
 ///|
 pub fn RepoListMissingBlobsRecordBlob::from_lex(
@@ -125,7 +155,7 @@ pub fn RepoListMissingBlobsRecordBlob::to_lex(self : Self) -> @data.LexValue {
 pub fn RepoListMissingBlobsRecordBlob::new(
   cid~ : @syntax.Cid,
   record_uri~ : @syntax.AtUri,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RepoListMissingBlobsRecordBlob {
   { cid, record_uri, extra, }
 }

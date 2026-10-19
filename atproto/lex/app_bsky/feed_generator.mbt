@@ -11,6 +11,16 @@ pub(all) enum FeedGeneratorContentMode {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGeneratorContentMode with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGeneratorContentMode with Debug::{to_repr}
+
+///|
 pub fn FeedGeneratorContentMode::to_string(self : Self) -> String {
   match self {
     AppBskyFeedDefsContentModeUnspecified =>
@@ -63,6 +73,16 @@ pub(all) struct FeedGenerator {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGenerator with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedGenerator with Debug::{to_repr}
 
 ///|
 pub fn FeedGenerator::from_lex(
@@ -147,7 +167,7 @@ pub fn FeedGenerator::new(
   accepts_interactions? : Bool,
   labels? : FeedPostLabelsUnion,
   content_mode? : FeedGeneratorContentMode,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedGenerator {
   {
     did,

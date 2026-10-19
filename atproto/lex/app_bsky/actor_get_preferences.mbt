@@ -11,6 +11,16 @@ pub(all) struct ActorGetPreferencesParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorGetPreferencesParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorGetPreferencesParams with Debug::{to_repr}
+
+///|
 pub fn ActorGetPreferencesParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -29,7 +39,7 @@ pub fn ActorGetPreferencesParams::to_lex(self : Self) -> @data.LexValue {
 ///|
 /// Builds a `ActorGetPreferencesParams`.
 pub fn ActorGetPreferencesParams::new(
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorGetPreferencesParams {
   { extra, }
 }
@@ -43,6 +53,16 @@ pub(all) struct ActorGetPreferencesOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorGetPreferencesOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorGetPreferencesOutput with Debug::{to_repr}
 
 ///|
 pub fn ActorGetPreferencesOutput::from_lex(
@@ -71,7 +91,7 @@ pub fn ActorGetPreferencesOutput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ActorGetPreferencesOutput`.
 pub fn ActorGetPreferencesOutput::new(
   preferences~ : ActorPreferences,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorGetPreferencesOutput {
   { preferences, extra, }
 }

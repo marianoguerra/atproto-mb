@@ -20,6 +20,16 @@ pub(all) struct RepoGetRecordParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoGetRecordParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoGetRecordParams with Debug::{to_repr}
+
+///|
 pub fn RepoGetRecordParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -58,7 +68,7 @@ pub fn RepoGetRecordParams::new(
   collection~ : @syntax.Nsid,
   rkey~ : @syntax.RecordKey,
   cid? : @syntax.Cid,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RepoGetRecordParams {
   { repo, collection, rkey, cid, extra, }
 }
@@ -74,6 +84,16 @@ pub(all) struct RepoGetRecordOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoGetRecordOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoGetRecordOutput with Debug::{to_repr}
 
 ///|
 pub fn RepoGetRecordOutput::from_lex(
@@ -107,7 +127,7 @@ pub fn RepoGetRecordOutput::new(
   uri~ : @syntax.AtUri,
   value~ : @data.LexValue,
   cid? : @syntax.Cid,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RepoGetRecordOutput {
   { uri, value, cid, extra, }
 }

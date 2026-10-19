@@ -13,6 +13,16 @@ pub(all) struct AdminUpdateAccountHandleInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminUpdateAccountHandleInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminUpdateAccountHandleInput with Debug::{to_repr}
+
+///|
 pub fn AdminUpdateAccountHandleInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -41,7 +51,7 @@ pub fn AdminUpdateAccountHandleInput::to_lex(self : Self) -> @data.LexValue {
 pub fn AdminUpdateAccountHandleInput::new(
   did~ : @syntax.Did,
   handle~ : @syntax.Handle,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AdminUpdateAccountHandleInput {
   { did, handle, extra, }
 }

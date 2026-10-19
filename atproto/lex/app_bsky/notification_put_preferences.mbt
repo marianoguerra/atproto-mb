@@ -12,6 +12,16 @@ pub(all) struct NotificationPutPreferencesInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationPutPreferencesInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationPutPreferencesInput with Debug::{to_repr}
+
+///|
 pub fn NotificationPutPreferencesInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -33,7 +43,7 @@ pub fn NotificationPutPreferencesInput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `NotificationPutPreferencesInput`.
 pub fn NotificationPutPreferencesInput::new(
   priority~ : Bool,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationPutPreferencesInput {
   { priority, extra, }
 }

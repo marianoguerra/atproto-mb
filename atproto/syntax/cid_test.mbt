@@ -9,7 +9,7 @@
 test "a CIDv1 header is decoded, not assumed" {
   // sha256 of the empty byte string, raw codec -- pinned by rsky's own test for
   // `sha256_to_cid`.
-  let blob = Cid::parse(
+  let blob = @syntax.Cid::parse(
     "bafkreihdwdcefgh4dqkjv67uzcmw7ojee6xedzdetojuzjevtenxquvyku",
   )
   assert_eq(blob.version(), 1)
@@ -17,7 +17,7 @@ test "a CIDv1 header is decoded, not assumed" {
   assert_eq(blob.codec().code(), 0x55)
   assert_eq(blob.hash_code(), 0x12) // sha2-256
 
-  let record = Cid::parse(
+  let record = @syntax.Cid::parse(
     "bafyreidfayvfuwqa2to2ujkxmgphvzz5xshbeezm2mfpvfhhzuq6f4sxrq",
   )
   assert_eq(record.version(), 1)
@@ -31,16 +31,24 @@ test "a CIDv1 header is decoded, not assumed" {
 /// codec and hash are implied by the format, so they are asserted rather than
 /// read.
 test "a CIDv0 is recognised by shape" {
-  let v0 = Cid::parse("QmYwAPJzv5CZsnA625s3Xf2nemtYgPpHdWEz79ojWnPbdG")
+  let v0 = @syntax.Cid::parse("QmYwAPJzv5CZsnA625s3Xf2nemtYgPpHdWEz79ojWnPbdG")
   assert_eq(v0.version(), 0)
   assert_true(v0.codec() is DagPb)
   assert_eq(v0.hash_code(), 0x12)
   // 46 characters exactly, from the base58btc alphabet.
-  assert_false(Cid::is_valid("QmYwAPJzv5CZsnA625s3Xf2nemtYgPpHdWEz79ojWnPbd"))
-  assert_false(Cid::is_valid("QmYwAPJzv5CZsnA625s3Xf2nemtYgPpHdWEz79ojWnPbdGG"))
+  assert_false(
+    @syntax.Cid::is_valid("QmYwAPJzv5CZsnA625s3Xf2nemtYgPpHdWEz79ojWnPbd"),
+  )
+  assert_false(
+    @syntax.Cid::is_valid("QmYwAPJzv5CZsnA625s3Xf2nemtYgPpHdWEz79ojWnPbdGG"),
+  )
   // `0`, `O`, `I` and `l` are not in the alphabet.
-  assert_false(Cid::is_valid("Qm0wAPJzv5CZsnA625s3Xf2nemtYgPpHdWEz79ojWnPbdG"))
-  assert_false(Cid::is_valid("QmIwAPJzv5CZsnA625s3Xf2nemtYgPpHdWEz79ojWnPbdG"))
+  assert_false(
+    @syntax.Cid::is_valid("Qm0wAPJzv5CZsnA625s3Xf2nemtYgPpHdWEz79ojWnPbdG"),
+  )
+  assert_false(
+    @syntax.Cid::is_valid("QmIwAPJzv5CZsnA625s3Xf2nemtYgPpHdWEz79ojWnPbdG"),
+  )
 }
 
 ///|
@@ -50,7 +58,7 @@ test "a CIDv0 is recognised by shape" {
 test "a string that merely decodes is not a CID" {
   fn reason_for(text : String) -> String {
     try {
-      Cid::parse(text) |> ignore
+      @syntax.Cid::parse(text) |> ignore
       "no error"
     } catch {
       e => e.reason()
@@ -75,7 +83,9 @@ test "a string that merely decodes is not a CID" {
   )
   // Uppercase base32 is a different multibase (`B`) and is not accepted.
   assert_false(
-    Cid::is_valid("bAFKREIHDWDCEFGH4DQKJV67UZCMW7OJEE6XEDZDETOJUZJEVTENXQUVYKU"),
+    @syntax.Cid::is_valid(
+      "bAFKREIHDWDCEFGH4DQKJV67UZCMW7OJEE6XEDZDETOJUZJEVTENXQUVYKU",
+    ),
   )
 }
 
@@ -85,7 +95,7 @@ test "a string that merely decodes is not a CID" {
 /// to round-trip.
 test "an unknown codec is carried, not rejected" {
   // dag-json, 0x0129 -- a two-byte varint, which also exercises the decoder.
-  let dag_json = Cid::parse(
+  let dag_json = @syntax.Cid::parse(
     "baguqeerasords4njcts6vs7qvdjfcvgnume4hqohf65zsfguprqphs3icwea",
   )
   assert_eq(dag_json.version(), 1)
@@ -102,7 +112,7 @@ test "the original spelling survives" {
       "bafkreihdwdcefgh4dqkjv67uzcmw7ojee6xedzdetojuzjevtenxquvyku", "bafyreidfayvfuwqa2to2ujkxmgphvzz5xshbeezm2mfpvfhhzuq6f4sxrq",
       "QmYwAPJzv5CZsnA625s3Xf2nemtYgPpHdWEz79ojWnPbdG",
     ] {
-    assert_eq(Cid::parse(text).to_string(), text, msg=text)
+    assert_eq(@syntax.Cid::parse(text).to_string(), text, msg=text)
   }
 }
 
@@ -116,14 +126,14 @@ test "URIs are shaped, not validated" {
       "mailto:alice@example.com", "did:plc:7iza6de2dwap2sbkpav7c6c6", "at://alice.bsky.social/app.bsky.feed.post/abc",
       "ipfs://bafkreialpha", "x:y",
     ] {
-    assert_true(Uri::is_valid(uri), msg=uri)
+    assert_true(@syntax.Uri::is_valid(uri), msg=uri)
   }
   for
     uri in [
       "", "example.com", "://example.com", "https://", "https:///path", "https://exa mple.com",
       "https://example.com\n", "-scheme:host",
     ] {
-    assert_false(Uri::is_valid(uri), msg=uri)
+    assert_false(@syntax.Uri::is_valid(uri), msg=uri)
   }
 }
 
@@ -131,13 +141,13 @@ test "URIs are shaped, not validated" {
 /// The scheme is the part worth branching on, and it lower-cases -- schemes are
 /// case-insensitive even though the rest of a URI is not.
 test "the scheme comes out lower-cased" {
-  assert_eq(Uri::parse("https://example.com").scheme(), "https")
-  assert_eq(Uri::parse("HTTPS://example.com").scheme(), "https")
-  assert_eq(Uri::parse("mailto:alice@example.com").scheme(), "mailto")
-  assert_eq(Uri::parse("did:plc:abc").scheme(), "did")
+  assert_eq(@syntax.Uri::parse("https://example.com").scheme(), "https")
+  assert_eq(@syntax.Uri::parse("HTTPS://example.com").scheme(), "https")
+  assert_eq(@syntax.Uri::parse("mailto:alice@example.com").scheme(), "mailto")
+  assert_eq(@syntax.Uri::parse("did:plc:abc").scheme(), "did")
   // ... and the value itself is unchanged.
   assert_eq(
-    Uri::parse("HTTPS://example.com").to_string(),
+    @syntax.Uri::parse("HTTPS://example.com").to_string(),
     "HTTPS://example.com",
   )
 }

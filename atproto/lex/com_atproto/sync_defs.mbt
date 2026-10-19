@@ -14,6 +14,16 @@ pub(all) enum SyncHostStatus {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncHostStatus with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncHostStatus with Debug::{to_repr}
+
+///|
 pub fn SyncHostStatus::to_string(self : Self) -> String {
   match self {
     Active => "active"

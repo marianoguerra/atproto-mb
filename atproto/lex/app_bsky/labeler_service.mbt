@@ -29,6 +29,16 @@ pub(all) struct LabelerService {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelerService with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelerService with Debug::{to_repr}
+
+///|
 pub fn LabelerService::from_lex(
   value : @data.LexValue,
   path : String,
@@ -105,7 +115,7 @@ pub fn LabelerService::new(
   reason_types? : Array[@com_atproto.ModerationReasonType],
   subject_types? : Array[@com_atproto.ModerationSubjectType],
   subject_collections? : Array[@syntax.Nsid],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> LabelerService {
   {
     policies,

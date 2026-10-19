@@ -16,6 +16,16 @@ pub(all) struct TempCheckSignupQueueOutput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempCheckSignupQueueOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend TempCheckSignupQueueOutput with Debug::{to_repr}
+
+///|
 pub fn TempCheckSignupQueueOutput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -47,7 +57,7 @@ pub fn TempCheckSignupQueueOutput::new(
   activated~ : Bool,
   place_in_queue? : Int64,
   estimated_time_ms? : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> TempCheckSignupQueueOutput {
   { activated, place_in_queue, estimated_time_ms, extra, }
 }

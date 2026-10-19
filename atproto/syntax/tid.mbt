@@ -23,7 +23,7 @@
 // silently accepting it would let a dashed key reach a server that rejects it.
 
 ///|
-const TID_LENGTH : Int = 13
+const TID_LENGTH : Int32 = 13
 
 ///|
 /// Base 32, "sortable" ordering: the digits are in ASCII order, so comparing
@@ -42,9 +42,32 @@ const S32_ZERO : Char = '2'
 pub struct Tid(String) derive(Eq, Compare, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Tid with Eq::{not_equal, equal}
+
+///|
+pub extend Tid with Compare::{compare}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Tid with Compare::{op_lt, op_le, op_ge, op_gt}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Tid with Debug::{to_repr}
+
+///|
 pub impl Show for Tid with fn output(self, logger) {
   logger.write_string(self.0)
 }
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Tid with Show::{output}
 
 ///|
 pub fn Tid::to_string(self : Self) -> String {
@@ -98,7 +121,7 @@ pub fn Tid::timestamp(self : Self) -> Int64 {
 ///|
 /// The writer's random per-process identifier. Carries no meaning beyond
 /// breaking ties between two TIDs minted in the same microsecond.
-pub fn Tid::clock_id(self : Self) -> Int {
+pub fn Tid::clock_id(self : Self) -> Int32 {
   s32_decode(self.0, 11, 13).to_int()
 }
 
@@ -110,7 +133,7 @@ pub fn Tid::clock_id(self : Self) -> Int {
 ///
 /// `micros` is truncated to 53 bits and `clock_id` to 10, which is what makes
 /// this total: there is no input for which it produces an invalid TID.
-pub fn Tid::from_time(micros : Int64, clock_id : Int) -> Tid {
+pub fn Tid::from_time(micros : Int64, clock_id : Int32) -> Tid {
   let t = micros & 0x001FFFFFFFFFFFFFL
   let c = clock_id.to_int64() & 0x3FFL
   Tid(s32_encode(t, 11) + s32_encode(c, 2))
@@ -125,14 +148,14 @@ pub fn Tid::from_time(micros : Int64, clock_id : Int) -> Tid {
 /// it issued and steps past it, which costs a microsecond of drift and buys
 /// monotonicity.
 pub struct Ticker {
-  clock_id : Int
+  clock_id : Int32
   mut last : Int64
 }
 
 ///|
 /// `clock_id` should be random per process; this package will not draw it,
 /// because a random number needs a source and a source needs a platform.
-pub fn Ticker::new(clock_id : Int) -> Ticker {
+pub fn Ticker::new(clock_id : Int32) -> Ticker {
   { clock_id, last: 0L, }
 }
 
@@ -155,7 +178,7 @@ let s32_digits : Array[Char] = S32_ALPHABET.iter().collect()
 /// alphabet, which also makes the sortability visible: `2`-`7` are ASCII 0x32
 /// to 0x37 and `a`-`z` are 0x61 to 0x7A, both ascending and in that order, so
 /// ASCII order over these characters IS digit order.
-fn s32_digit(unit : UInt16) -> Int? {
+fn s32_digit(unit : UInt16) -> Int32? {
   let i = unit.to_int()
   if i >= '2'.to_int() && i <= '7'.to_int() {
     Some(i - '2'.to_int())
@@ -168,7 +191,7 @@ fn s32_digit(unit : UInt16) -> Int? {
 
 ///|
 /// Big-endian, left-padded to `width` digits with the alphabet's zero.
-fn s32_encode(value : Int64, width : Int) -> String {
+fn s32_encode(value : Int64, width : Int32) -> String {
   let digits = Array::make(width, S32_ZERO)
   let mut v = value
   for i = width - 1; i >= 0; i = i - 1 {
@@ -181,7 +204,7 @@ fn s32_encode(value : Int64, width : Int) -> String {
 ///|
 /// Decodes `s[start:end]`. Only ever called on a string `parse` has already
 /// checked, so an unknown digit cannot occur and contributes zero.
-fn s32_decode(s : String, start : Int, end : Int) -> Int64 {
+fn s32_decode(s : String, start : Int32, end : Int32) -> Int64 {
   let mut acc = 0L
   for i = start; i < end; i = i + 1 {
     let d = match s32_digit(s[i]) {

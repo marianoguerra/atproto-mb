@@ -22,7 +22,7 @@
 ///|
 /// Generous: the longest sensible value is about 35 characters. The cap exists
 /// to bound work on hostile input.
-const DATETIME_MAX_LENGTH : Int = 64
+const DATETIME_MAX_LENGTH : Int32 = 64
 
 ///|
 /// A syntactically and semantically valid RFC 3339 datetime, holding the exact
@@ -30,9 +30,24 @@ const DATETIME_MAX_LENGTH : Int = 64
 pub struct Datetime(String) derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Datetime with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Datetime with Debug::{to_repr}
+
+///|
 pub impl Show for Datetime with fn output(self, logger) {
   logger.write_string(self.0)
 }
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Datetime with Show::{output}
 
 ///|
 pub fn Datetime::to_string(self : Self) -> String {
@@ -58,18 +73,28 @@ pub fn Datetime::is_valid(value : String) -> Bool {
 /// The parsed pieces. Kept alongside the string rather than replacing it, so
 /// callers can do arithmetic without the value losing its original spelling.
 pub struct DatetimeParts {
-  year : Int
-  month : Int
-  day : Int
-  hour : Int
-  minute : Int
-  second : Int
+  year : Int32
+  month : Int32
+  day : Int32
+  hour : Int32
+  minute : Int32
+  second : Int32
   /// The fractional digits, without the dot, exactly as written -- so
   /// `.120` and `.12` stay distinguishable.
   fraction : String
   /// Minutes east of UTC. `Z` is zero.
-  offset_minutes : Int
+  offset_minutes : Int32
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DatetimeParts with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DatetimeParts with Debug::{to_repr}
 
 ///|
 pub fn Datetime::parts(self : Self) -> DatetimeParts {
@@ -256,7 +281,7 @@ fn scan(s : String) -> DatetimeParts? {
 /// Exactly `count` ASCII digits starting at `start`, as a number. `None` if any
 /// of them is not a digit or the string is too short -- which is what enforces
 /// the zero-padding the spec requires.
-fn digits(s : String, start : Int, count : Int) -> Int? {
+fn digits(s : String, start : Int32, count : Int32) -> Int32? {
   guard start + count <= s.length() else { return None }
   let mut acc = 0
   for i = start; i < start + count; i = i + 1 {
@@ -267,12 +292,12 @@ fn digits(s : String, start : Int, count : Int) -> Int? {
 }
 
 ///|
-fn is_leap_year(year : Int) -> Bool {
+fn is_leap_year(year : Int32) -> Bool {
   (year % 4 == 0 && year % 100 != 0) || year % 400 == 0
 }
 
 ///|
-fn days_in_month(year : Int, month : Int) -> Int {
+fn days_in_month(year : Int32, month : Int32) -> Int32 {
   match month {
     1 | 3 | 5 | 7 | 8 | 10 | 12 => 31
     4 | 6 | 9 | 11 => 30
@@ -285,7 +310,7 @@ fn days_in_month(year : Int, month : Int) -> Int {
 /// Days from 1970-01-01 to the given proleptic Gregorian date. Howard
 /// Hinnant's `days_from_civil`, which is exact for every year this type can
 /// hold and needs no table.
-fn days_from_civil(year : Int, month : Int, day : Int) -> Int64 {
+fn days_from_civil(year : Int32, month : Int32, day : Int32) -> Int64 {
   let y = if month <= 2 { year - 1 } else { year }
   let era = (if y >= 0 { y } else { y - 399 }) / 400
   let yoe = y - era * 400
@@ -297,7 +322,7 @@ fn days_from_civil(year : Int, month : Int, day : Int) -> Int64 {
 
 ///|
 /// The inverse of `days_from_civil`.
-fn civil_from_days(days : Int64) -> (Int, Int, Int) {
+fn civil_from_days(days : Int64) -> (Int32, Int32, Int32) {
   let z = days + 719468L
   let era = (if z >= 0L { z } else { z - 146096L }) / 146097L
   let doe = (z - era * 146097L).to_int()
@@ -311,7 +336,7 @@ fn civil_from_days(days : Int64) -> (Int, Int, Int) {
 }
 
 ///|
-fn pad(value : Int, width : Int) -> String {
+fn pad(value : Int32, width : Int32) -> String {
   let digits = value.to_string()
   if digits.length() >= width {
     return digits

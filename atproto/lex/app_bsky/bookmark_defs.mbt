@@ -12,6 +12,16 @@ pub(all) struct BookmarkBookmark {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend BookmarkBookmark with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend BookmarkBookmark with Debug::{to_repr}
+
+///|
 pub fn BookmarkBookmark::from_lex(
   value : @data.LexValue,
   path : String,
@@ -38,7 +48,7 @@ pub fn BookmarkBookmark::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `BookmarkBookmark`.
 pub fn BookmarkBookmark::new(
   subject~ : @com_atproto.RepoStrongRef,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> BookmarkBookmark {
   { subject, extra, }
 }
@@ -54,6 +64,16 @@ pub(all) struct BookmarkBookmarkView {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend BookmarkBookmarkView with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend BookmarkBookmarkView with Debug::{to_repr}
 
 ///|
 pub fn BookmarkBookmarkView::from_lex(
@@ -97,7 +117,7 @@ pub fn BookmarkBookmarkView::new(
   subject~ : @com_atproto.RepoStrongRef,
   item~ : FeedReplyRefRootUnion,
   created_at? : @syntax.Datetime,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> BookmarkBookmarkView {
   { subject, item, created_at, extra, }
 }

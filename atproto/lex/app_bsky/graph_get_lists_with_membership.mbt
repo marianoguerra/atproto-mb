@@ -11,6 +11,16 @@ pub(all) enum GraphGetListsWithMembershipParamsPurposes {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetListsWithMembershipParamsPurposes with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetListsWithMembershipParamsPurposes with Debug::{to_repr}
+
+///|
 pub fn GraphGetListsWithMembershipParamsPurposes::to_string(
   self : Self,
 ) -> String {
@@ -57,6 +67,16 @@ pub(all) struct GraphGetListsWithMembershipParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetListsWithMembershipParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetListsWithMembershipParams with Debug::{to_repr}
+
+///|
 pub fn GraphGetListsWithMembershipParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -97,7 +117,7 @@ pub fn GraphGetListsWithMembershipParams::new(
   limit? : Int64,
   cursor? : String,
   purposes? : Array[GraphGetListsWithMembershipParamsPurposes],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetListsWithMembershipParams {
   { actor, limit, cursor, purposes, extra, }
 }
@@ -113,6 +133,16 @@ pub(all) struct GraphGetListsWithMembershipOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetListsWithMembershipOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetListsWithMembershipOutput with Debug::{to_repr}
 
 ///|
 pub fn GraphGetListsWithMembershipOutput::from_lex(
@@ -152,7 +182,7 @@ pub fn GraphGetListsWithMembershipOutput::to_lex(self : Self) -> @data.LexValue 
 pub fn GraphGetListsWithMembershipOutput::new(
   lists_with_membership~ : Array[GraphGetListsWithMembershipListWithMembership],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetListsWithMembershipOutput {
   { lists_with_membership, cursor, extra, }
 }
@@ -169,6 +199,19 @@ pub(all) struct GraphGetListsWithMembershipListWithMembership {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetListsWithMembershipListWithMembership with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetListsWithMembershipListWithMembership with Debug::{to_repr}
 
 ///|
 pub fn GraphGetListsWithMembershipListWithMembership::from_lex(
@@ -202,7 +245,7 @@ pub fn GraphGetListsWithMembershipListWithMembership::to_lex(
 pub fn GraphGetListsWithMembershipListWithMembership::new(
   list~ : GraphListView,
   list_item? : GraphListItemView,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetListsWithMembershipListWithMembership {
   { list, list_item, extra, }
 }

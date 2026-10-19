@@ -34,6 +34,16 @@ pub(all) enum LexValue {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexValue with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LexValue with Debug::{to_repr}
+
+///|
 /// The kind name, for error messages. Matches the Lexicon spelling of each
 /// type, so a mismatch reads in the same vocabulary the schema uses.
 pub fn LexValue::kind(self : Self) -> String {

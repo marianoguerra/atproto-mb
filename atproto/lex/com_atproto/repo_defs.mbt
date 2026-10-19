@@ -12,6 +12,16 @@ pub(all) struct RepoCommitMeta {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoCommitMeta with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RepoCommitMeta with Debug::{to_repr}
+
+///|
 pub fn RepoCommitMeta::from_lex(
   value : @data.LexValue,
   path : String,
@@ -40,7 +50,7 @@ pub fn RepoCommitMeta::to_lex(self : Self) -> @data.LexValue {
 pub fn RepoCommitMeta::new(
   cid~ : @syntax.Cid,
   rev~ : @syntax.Tid,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RepoCommitMeta {
   { cid, rev, extra, }
 }

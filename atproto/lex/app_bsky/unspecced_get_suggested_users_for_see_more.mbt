@@ -14,6 +14,19 @@ pub(all) struct UnspeccedGetSuggestedUsersForSeeMoreParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetSuggestedUsersForSeeMoreParams with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetSuggestedUsersForSeeMoreParams with Debug::{to_repr}
+
+///|
 pub fn UnspeccedGetSuggestedUsersForSeeMoreParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -40,7 +53,7 @@ pub fn UnspeccedGetSuggestedUsersForSeeMoreParams::to_lex(
 pub fn UnspeccedGetSuggestedUsersForSeeMoreParams::new(
   category? : String,
   limit? : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestedUsersForSeeMoreParams {
   { category, limit, extra, }
 }
@@ -58,6 +71,19 @@ pub(all) struct UnspeccedGetSuggestedUsersForSeeMoreOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetSuggestedUsersForSeeMoreOutput with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetSuggestedUsersForSeeMoreOutput with Debug::{to_repr}
 
 ///|
 pub fn UnspeccedGetSuggestedUsersForSeeMoreOutput::from_lex(
@@ -88,7 +114,7 @@ pub fn UnspeccedGetSuggestedUsersForSeeMoreOutput::to_lex(
 pub fn UnspeccedGetSuggestedUsersForSeeMoreOutput::new(
   actors~ : Array[ActorProfileView],
   rec_id_str? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestedUsersForSeeMoreOutput {
   { actors, rec_id_str, extra, }
 }

@@ -20,6 +20,16 @@ pub(all) struct IdentitySignPlcOperationInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend IdentitySignPlcOperationInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend IdentitySignPlcOperationInput with Debug::{to_repr}
+
+///|
 pub fn IdentitySignPlcOperationInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -68,7 +78,7 @@ pub fn IdentitySignPlcOperationInput::new(
   also_known_as? : Array[String],
   verification_methods? : @data.LexValue,
   services? : @data.LexValue,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> IdentitySignPlcOperationInput {
   {
     token,
@@ -89,6 +99,16 @@ pub(all) struct IdentitySignPlcOperationOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend IdentitySignPlcOperationOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend IdentitySignPlcOperationOutput with Debug::{to_repr}
 
 ///|
 pub fn IdentitySignPlcOperationOutput::from_lex(
@@ -112,7 +132,7 @@ pub fn IdentitySignPlcOperationOutput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `IdentitySignPlcOperationOutput`.
 pub fn IdentitySignPlcOperationOutput::new(
   operation~ : @data.LexValue,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> IdentitySignPlcOperationOutput {
   { operation, extra, }
 }

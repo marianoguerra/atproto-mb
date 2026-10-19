@@ -16,9 +16,19 @@ pub(all) struct HttpRequest {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend HttpRequest with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend HttpRequest with Debug::{to_repr}
+
+///|
 /// The UTF-8 byte count, which is what `Content-Length` must be -- and is not
 /// the string length, because MoonBit strings are UTF-16.
-pub fn HttpRequest::content_length(self : Self) -> Int {
+pub fn HttpRequest::content_length(self : Self) -> Int32 {
   self.body.length()
 }
 
@@ -31,12 +41,22 @@ pub fn HttpRequest::body_text(self : Self) -> String {
 
 ///|
 pub(all) struct HttpResponse {
-  status : Int
+  status : Int32
   /// Header names MUST be lower-cased by the transport. Everything that reads
   /// one -- `retry-after`, `ratelimit-reset`, `content-type` -- assumes it.
   headers : Map[String, String]
   body : Bytes
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend HttpResponse with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend HttpResponse with Debug::{to_repr}
 
 ///|
 pub fn HttpResponse::header(self : Self, name : String) -> String? {

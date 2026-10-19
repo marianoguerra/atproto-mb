@@ -15,6 +15,16 @@ pub(all) enum SyncSubscribeReposAccountStatus {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncSubscribeReposAccountStatus with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncSubscribeReposAccountStatus with Debug::{to_repr}
+
+///|
 pub fn SyncSubscribeReposAccountStatus::to_string(self : Self) -> String {
   match self {
     Takendown => "takendown"
@@ -57,6 +67,16 @@ pub(all) enum SyncSubscribeReposInfoName {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncSubscribeReposInfoName with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncSubscribeReposInfoName with Debug::{to_repr}
+
+///|
 pub fn SyncSubscribeReposInfoName::to_string(self : Self) -> String {
   match self {
     OutdatedCursor => "OutdatedCursor"
@@ -89,6 +109,16 @@ pub(all) enum SyncSubscribeReposRepoOpAction {
   Delete
   Other(String)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncSubscribeReposRepoOpAction with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncSubscribeReposRepoOpAction with Debug::{to_repr}
 
 ///|
 pub fn SyncSubscribeReposRepoOpAction::to_string(self : Self) -> String {
@@ -156,6 +186,16 @@ pub(all) struct SyncSubscribeReposCommit {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncSubscribeReposCommit with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncSubscribeReposCommit with Debug::{to_repr}
 
 ///|
 pub fn SyncSubscribeReposCommit::from_lex(
@@ -240,9 +280,9 @@ pub fn SyncSubscribeReposCommit::new(
   ops~ : Array[SyncSubscribeReposRepoOp],
   blobs~ : Array[@syntax.Cid],
   time~ : @syntax.Datetime,
-  since? : @data.Nullable[@syntax.Tid] = Absent,
+  since~ : @data.Nullable[@syntax.Tid] = Absent,
   prev_data? : @syntax.Cid,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncSubscribeReposCommit {
   {
     seq,
@@ -286,6 +326,16 @@ pub(all) struct SyncSubscribeReposSync {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncSubscribeReposSync with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncSubscribeReposSync with Debug::{to_repr}
+
+///|
 pub fn SyncSubscribeReposSync::from_lex(
   value : @data.LexValue,
   path : String,
@@ -323,7 +373,7 @@ pub fn SyncSubscribeReposSync::new(
   blocks~ : Bytes,
   rev~ : String,
   time~ : @syntax.Datetime,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncSubscribeReposSync {
   { seq, did, blocks, rev, time, extra, }
 }
@@ -346,6 +396,16 @@ pub(all) struct SyncSubscribeReposIdentity {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncSubscribeReposIdentity with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncSubscribeReposIdentity with Debug::{to_repr}
 
 ///|
 pub fn SyncSubscribeReposIdentity::from_lex(
@@ -386,7 +446,7 @@ pub fn SyncSubscribeReposIdentity::new(
   did~ : @syntax.Did,
   time~ : @syntax.Datetime,
   handle? : @syntax.Handle,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncSubscribeReposIdentity {
   { seq, did, time, handle, extra, }
 }
@@ -412,6 +472,16 @@ pub(all) struct SyncSubscribeReposAccount {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncSubscribeReposAccount with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncSubscribeReposAccount with Debug::{to_repr}
 
 ///|
 pub fn SyncSubscribeReposAccount::from_lex(
@@ -456,7 +526,7 @@ pub fn SyncSubscribeReposAccount::new(
   time~ : @syntax.Datetime,
   active~ : Bool,
   status? : SyncSubscribeReposAccountStatus,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncSubscribeReposAccount {
   { seq, did, time, active, status, extra, }
 }
@@ -470,6 +540,16 @@ pub(all) struct SyncSubscribeReposInfo {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncSubscribeReposInfo with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncSubscribeReposInfo with Debug::{to_repr}
 
 ///|
 pub fn SyncSubscribeReposInfo::from_lex(
@@ -501,7 +581,7 @@ pub fn SyncSubscribeReposInfo::to_lex(self : Self) -> @data.LexValue {
 pub fn SyncSubscribeReposInfo::new(
   name~ : SyncSubscribeReposInfoName,
   message? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncSubscribeReposInfo {
   { name, message, extra, }
 }
@@ -518,6 +598,16 @@ pub(all) struct SyncSubscribeReposRepoOp {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncSubscribeReposRepoOp with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend SyncSubscribeReposRepoOp with Debug::{to_repr}
 
 ///|
 pub fn SyncSubscribeReposRepoOp::from_lex(
@@ -553,9 +643,9 @@ pub fn SyncSubscribeReposRepoOp::to_lex(self : Self) -> @data.LexValue {
 pub fn SyncSubscribeReposRepoOp::new(
   action~ : SyncSubscribeReposRepoOpAction,
   path~ : String,
-  cid? : @data.Nullable[@syntax.Cid] = Absent,
+  cid~ : @data.Nullable[@syntax.Cid] = Absent,
   prev? : @syntax.Cid,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> SyncSubscribeReposRepoOp {
   { action, path, cid, prev, extra, }
 }

@@ -17,6 +17,16 @@ pub(all) struct ServerUpdateEmailInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerUpdateEmailInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerUpdateEmailInput with Debug::{to_repr}
+
+///|
 pub fn ServerUpdateEmailInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -46,7 +56,7 @@ pub fn ServerUpdateEmailInput::new(
   email~ : String,
   email_auth_factor? : Bool,
   token? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerUpdateEmailInput {
   { email, email_auth_factor, token, extra, }
 }

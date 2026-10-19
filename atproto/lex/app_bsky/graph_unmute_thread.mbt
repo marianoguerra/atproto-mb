@@ -12,6 +12,16 @@ pub(all) struct GraphUnmuteThreadInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphUnmuteThreadInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphUnmuteThreadInput with Debug::{to_repr}
+
+///|
 pub fn GraphUnmuteThreadInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -35,7 +45,7 @@ pub fn GraphUnmuteThreadInput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `GraphUnmuteThreadInput`.
 pub fn GraphUnmuteThreadInput::new(
   root~ : @syntax.AtUri,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphUnmuteThreadInput {
   { root, extra, }
 }

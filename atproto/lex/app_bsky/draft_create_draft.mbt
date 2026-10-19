@@ -12,6 +12,16 @@ pub(all) struct DraftCreateDraftInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftCreateDraftInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftCreateDraftInput with Debug::{to_repr}
+
+///|
 pub fn DraftCreateDraftInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -33,7 +43,7 @@ pub fn DraftCreateDraftInput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `DraftCreateDraftInput`.
 pub fn DraftCreateDraftInput::new(
   draft~ : DraftDraft,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> DraftCreateDraftInput {
   { draft, extra, }
 }
@@ -48,6 +58,16 @@ pub(all) struct DraftCreateDraftOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftCreateDraftOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend DraftCreateDraftOutput with Debug::{to_repr}
 
 ///|
 pub fn DraftCreateDraftOutput::from_lex(
@@ -73,7 +93,7 @@ pub fn DraftCreateDraftOutput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `DraftCreateDraftOutput`.
 pub fn DraftCreateDraftOutput::new(
   id~ : @syntax.Tid,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> DraftCreateDraftOutput {
   { id, extra, }
 }

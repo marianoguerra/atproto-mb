@@ -22,6 +22,19 @@ pub(all) enum NotificationListNotificationsNotificationReason {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationListNotificationsNotificationReason with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationListNotificationsNotificationReason with Debug::{to_repr}
+
+///|
 pub fn NotificationListNotificationsNotificationReason::to_string(
   self : Self,
 ) -> String {
@@ -90,6 +103,16 @@ pub(all) struct NotificationListNotificationsParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationListNotificationsParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationListNotificationsParams with Debug::{to_repr}
+
+///|
 pub fn NotificationListNotificationsParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -133,7 +156,7 @@ pub fn NotificationListNotificationsParams::new(
   priority? : Bool,
   cursor? : String,
   seen_at? : @syntax.Datetime,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationListNotificationsParams {
   { reasons, limit, priority, cursor, seen_at, extra, }
 }
@@ -151,6 +174,16 @@ pub(all) struct NotificationListNotificationsOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationListNotificationsOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationListNotificationsOutput with Debug::{to_repr}
 
 ///|
 pub fn NotificationListNotificationsOutput::from_lex(
@@ -197,7 +230,7 @@ pub fn NotificationListNotificationsOutput::new(
   cursor? : String,
   priority? : Bool,
   seen_at? : @syntax.Datetime,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationListNotificationsOutput {
   { notifications, cursor, priority, seen_at, extra, }
 }
@@ -225,6 +258,16 @@ pub(all) struct NotificationListNotificationsNotification {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationListNotificationsNotification with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend NotificationListNotificationsNotification with Debug::{to_repr}
 
 ///|
 pub fn NotificationListNotificationsNotification::from_lex(
@@ -318,7 +361,7 @@ pub fn NotificationListNotificationsNotification::new(
   reason_subject? : @syntax.AtUri,
   starter_pack? : GraphStarterPackViewBasic,
   labels? : Array[@com_atproto.LabelLabel],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> NotificationListNotificationsNotification {
   {
     uri,

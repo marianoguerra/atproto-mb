@@ -18,14 +18,14 @@ pub fn interpret_bytes(HttpResponse) -> Bytes raise XrpcError
 
 pub fn percent_encode(String) -> String
 
-pub fn status_error_name(Int) -> String
+pub fn status_error_name(Int32) -> String
 
 pub fn to_xrpc_error(Error) -> XrpcError
 
 // Errors
 pub(all) suberror XrpcError {
   RequestFailed(String)
-  Status(status~ : Int, error~ : String, message~ : String?, headers~ : Map[String, String])
+  Status(status~ : Int32, error~ : String, message~ : String?, headers~ : Map[String, String])
   RateLimited(retry_after_millis~ : Int64?, error~ : String, message~ : String?)
   Decode(@data.DecodeError)
   Encode(String)
@@ -36,7 +36,8 @@ pub fn XrpcError::is_expired_token(Self) -> Bool
 pub fn XrpcError::message(Self) -> String?
 pub fn XrpcError::retry_after_millis(Self) -> Int64?
 pub fn XrpcError::should_retry(Self) -> Bool
-pub fn XrpcError::status(Self) -> Int?
+pub fn XrpcError::status(Self) -> Int32?
+pub fn XrpcError::to_string(Self) -> String
 pub impl Show for XrpcError
 
 // Types and methods
@@ -58,10 +59,10 @@ pub(all) struct HttpRequest {
   body : Bytes
 } derive(Eq, @debug.Debug)
 pub fn HttpRequest::body_text(Self) -> String
-pub fn HttpRequest::content_length(Self) -> Int
+pub fn HttpRequest::content_length(Self) -> Int32
 
 pub(all) struct HttpResponse {
-  status : Int
+  status : Int32
   headers : Map[String, String]
   body : Bytes
 } derive(Eq, @debug.Debug)
@@ -89,7 +90,7 @@ pub(all) struct Params {
 } derive(Eq, @debug.Debug)
 pub fn Params::encode(Self) -> String
 pub fn Params::is_empty(Self) -> Bool
-pub fn Params::length(Self) -> Int
+pub fn Params::length(Self) -> Int32
 pub fn Params::new() -> Self
 pub fn Params::of(Array[(String, ParamValue)]) -> Self
 pub fn Params::put(Self, String, ParamValue) -> Unit

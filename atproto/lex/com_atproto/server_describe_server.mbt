@@ -29,6 +29,16 @@ pub(all) struct ServerDescribeServerOutput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerDescribeServerOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerDescribeServerOutput with Debug::{to_repr}
+
+///|
 pub fn ServerDescribeServerOutput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -107,7 +117,7 @@ pub fn ServerDescribeServerOutput::new(
   blob_upload_limit? : Int64,
   links? : ServerDescribeServerLinks,
   contact? : ServerDescribeServerContact,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerDescribeServerOutput {
   {
     available_user_domains,
@@ -132,6 +142,16 @@ pub(all) struct ServerDescribeServerLinks {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerDescribeServerLinks with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerDescribeServerLinks with Debug::{to_repr}
 
 ///|
 pub fn ServerDescribeServerLinks::from_lex(
@@ -166,7 +186,7 @@ pub fn ServerDescribeServerLinks::to_lex(self : Self) -> @data.LexValue {
 pub fn ServerDescribeServerLinks::new(
   privacy_policy? : @syntax.Uri,
   terms_of_service? : @syntax.Uri,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerDescribeServerLinks {
   { privacy_policy, terms_of_service, extra, }
 }
@@ -179,6 +199,16 @@ pub(all) struct ServerDescribeServerContact {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerDescribeServerContact with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerDescribeServerContact with Debug::{to_repr}
 
 ///|
 pub fn ServerDescribeServerContact::from_lex(
@@ -202,7 +232,7 @@ pub fn ServerDescribeServerContact::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ServerDescribeServerContact`.
 pub fn ServerDescribeServerContact::new(
   email? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerDescribeServerContact {
   { email, extra, }
 }

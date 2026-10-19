@@ -21,7 +21,7 @@ pub(all) suberror XrpcError {
   RequestFailed(String)
   /// A non-2xx response.
   Status(
-    status~ : Int,
+    status~ : Int32,
     error~ : String,
     message~ : String?,
     headers~ : Map[String, String]
@@ -33,6 +33,11 @@ pub(all) suberror XrpcError {
   /// A request that could not be built -- an argument that will not encode.
   Encode(String)
 } derive(Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend XrpcError with Debug::{to_repr}
 
 ///|
 /// The machine-readable name: the `error` field of the body, or a name derived
@@ -48,7 +53,7 @@ pub fn XrpcError::error_name(self : Self) -> String {
 }
 
 ///|
-pub fn XrpcError::status(self : Self) -> Int? {
+pub fn XrpcError::status(self : Self) -> Int32? {
   match self {
     Status(status~, ..) => Some(status)
     RateLimited(..) => Some(429)
@@ -145,6 +150,14 @@ pub fn XrpcError::describe_error(self : Self) -> String {
 pub impl Show for XrpcError with fn output(self, logger) {
   logger.write_string(self.describe_error())
 }
+
+///|
+pub extend XrpcError with Show::{to_string}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend XrpcError with Show::{output}
 
 ///|
 /// Narrows a caught `Error` back to this taxonomy.

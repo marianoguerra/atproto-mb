@@ -17,6 +17,16 @@ pub(all) enum FeedPostEmbedUnion {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedPostEmbedUnion with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedPostEmbedUnion with Debug::{to_repr}
+
+///|
 pub fn FeedPostEmbedUnion::from_lex(
   value : @data.LexValue,
   path : String,
@@ -58,6 +68,16 @@ pub(all) enum FeedPostLabelsUnion {
   SelfLabels(@com_atproto.LabelSelfLabels)
   Unknown(type_~ : String, value~ : @data.LexValue)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedPostLabelsUnion with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedPostLabelsUnion with Debug::{to_repr}
 
 ///|
 pub fn FeedPostLabelsUnion::from_lex(
@@ -104,6 +124,16 @@ pub(all) struct FeedPost {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedPost with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedPost with Debug::{to_repr}
 
 ///|
 pub fn FeedPost::from_lex(
@@ -198,7 +228,7 @@ pub fn FeedPost::new(
   langs? : Array[@syntax.Language],
   labels? : FeedPostLabelsUnion,
   tags? : Array[String],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedPost {
   {
     text,
@@ -223,6 +253,16 @@ pub(all) struct FeedPostReplyRef {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedPostReplyRef with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedPostReplyRef with Debug::{to_repr}
 
 ///|
 pub fn FeedPostReplyRef::from_lex(
@@ -259,7 +299,7 @@ pub fn FeedPostReplyRef::to_lex(self : Self) -> @data.LexValue {
 pub fn FeedPostReplyRef::new(
   root~ : @com_atproto.RepoStrongRef,
   parent~ : @com_atproto.RepoStrongRef,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedPostReplyRef {
   { root, parent, extra, }
 }
@@ -277,6 +317,16 @@ pub(all) struct FeedPostEntity {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedPostEntity with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedPostEntity with Debug::{to_repr}
 
 ///|
 pub fn FeedPostEntity::from_lex(
@@ -311,7 +361,7 @@ pub fn FeedPostEntity::new(
   index~ : FeedPostTextSlice,
   type_~ : String,
   value~ : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedPostEntity {
   { index, type_, value, extra, }
 }
@@ -327,6 +377,16 @@ pub(all) struct FeedPostTextSlice {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedPostTextSlice with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend FeedPostTextSlice with Debug::{to_repr}
 
 ///|
 pub fn FeedPostTextSlice::from_lex(
@@ -353,7 +413,7 @@ pub fn FeedPostTextSlice::to_lex(self : Self) -> @data.LexValue {
 pub fn FeedPostTextSlice::new(
   start~ : Int64,
   end~ : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> FeedPostTextSlice {
   { start, end, extra, }
 }

@@ -12,6 +12,16 @@ pub(all) struct ServerRequestPasswordResetInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerRequestPasswordResetInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerRequestPasswordResetInput with Debug::{to_repr}
+
+///|
 pub fn ServerRequestPasswordResetInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -33,7 +43,7 @@ pub fn ServerRequestPasswordResetInput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ServerRequestPasswordResetInput`.
 pub fn ServerRequestPasswordResetInput::new(
   email~ : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerRequestPasswordResetInput {
   { email, extra, }
 }

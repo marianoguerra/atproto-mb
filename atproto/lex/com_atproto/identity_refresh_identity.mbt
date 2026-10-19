@@ -12,6 +12,16 @@ pub(all) struct IdentityRefreshIdentityInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend IdentityRefreshIdentityInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend IdentityRefreshIdentityInput with Debug::{to_repr}
+
+///|
 pub fn IdentityRefreshIdentityInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -35,7 +45,7 @@ pub fn IdentityRefreshIdentityInput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `IdentityRefreshIdentityInput`.
 pub fn IdentityRefreshIdentityInput::new(
   identifier~ : @syntax.AtIdentifier,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> IdentityRefreshIdentityInput {
   { identifier, extra, }
 }

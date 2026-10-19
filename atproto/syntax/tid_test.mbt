@@ -34,7 +34,7 @@ let tid_invalid : String =
 
 ///|
 test "the interop corpus" {
-  check_corpus(tid_valid, tid_invalid, s => Tid::parse(s) |> ignore)
+  check_corpus(tid_valid, tid_invalid, s => @syntax.Tid::parse(s) |> ignore)
 }
 
 ///|
@@ -42,14 +42,14 @@ test "the interop corpus" {
 /// and it is the one that catches a validator written as "13 characters from
 /// the alphabet". `k` is digit 16, so it sets the bit that must be zero.
 test "the first digit carries the always-zero high bit" {
-  assert_true(Tid::is_valid("j222222222222"))
-  assert_false(Tid::is_valid("k222222222222"))
+  assert_true(@syntax.Tid::is_valid("j222222222222"))
+  assert_false(@syntax.Tid::is_valid("k222222222222"))
   // Every digit from `k` up is refused in first position and accepted after it.
   for c in "klmnopqrstuvwxyz".iter() {
     let first = String::from_array([c]) + "222222222222"
-    assert_false(Tid::is_valid(first), msg=first)
+    assert_false(@syntax.Tid::is_valid(first), msg=first)
     let later = "3" + String::from_array([c]) + "22222222222"
-    assert_true(Tid::is_valid(later), msg=later)
+    assert_true(@syntax.Tid::is_valid(later), msg=later)
   }
 }
 
@@ -57,9 +57,9 @@ test "the first digit carries the always-zero high bit" {
 /// The property the whole format exists for. If this fails, record ordering is
 /// wrong everywhere and nothing else in the library will notice.
 test "lexicographic order is chronological order" {
-  let a = Tid::from_time(1_700_000_000_000_000L, 42)
-  let b = Tid::from_time(1_700_000_000_000_001L, 7)
-  let c = Tid::from_time(1_800_000_000_000_000L, 0)
+  let a = @syntax.Tid::from_time(1_700_000_000_000_000L, 42)
+  let b = @syntax.Tid::from_time(1_700_000_000_000_001L, 7)
+  let c = @syntax.Tid::from_time(1_800_000_000_000_000L, 0)
   assert_true(a < b)
   assert_true(b < c)
   // ... and as strings, which is how a server sorts them.
@@ -70,9 +70,9 @@ test "lexicographic order is chronological order" {
 ///|
 test "a generated TID round-trips through its own accessors" {
   let micros = 1_700_000_000_123_456L
-  let tid = Tid::from_time(micros, 517)
+  let tid = @syntax.Tid::from_time(micros, 517)
   assert_eq(tid.to_string().length(), 13)
-  assert_true(Tid::is_valid(tid.to_string()))
+  assert_true(@syntax.Tid::is_valid(tid.to_string()))
   assert_eq(tid.timestamp(), micros)
   assert_eq(tid.clock_id(), 517)
 }
@@ -83,12 +83,12 @@ test "a generated TID round-trips through its own accessors" {
 /// position then reads the wrong digits -- which is a live bug in rsky's
 /// `TID::from_time`.
 test "small timestamps are padded, not shortened" {
-  let tid = Tid::from_time(1L, 0)
+  let tid = @syntax.Tid::from_time(1L, 0)
   assert_eq(tid.to_string(), "2222222222322")
   assert_eq(tid.to_string().length(), 13)
   assert_eq(tid.timestamp(), 1L)
   assert_eq(tid.clock_id(), 0)
-  assert_eq(Tid::from_time(0L, 0).to_string(), "2222222222222")
+  assert_eq(@syntax.Tid::from_time(0L, 0).to_string(), "2222222222222")
 }
 
 ///|
@@ -97,8 +97,8 @@ test "small timestamps are padded, not shortened" {
 test "out-of-range inputs are masked, not rejected" {
   for micros in [0L, 1L, -1L, 9_223_372_036_854_775_807L] {
     for clock in [0, 1, 1023, 1024, 99999] {
-      let tid = Tid::from_time(micros, clock)
-      assert_true(Tid::is_valid(tid.to_string()), msg=tid.to_string())
+      let tid = @syntax.Tid::from_time(micros, clock)
+      assert_true(@syntax.Tid::is_valid(tid.to_string()), msg=tid.to_string())
     }
   }
 }
@@ -108,7 +108,7 @@ test "out-of-range inputs are masked, not rejected" {
 /// This is what stops two records written in the same microsecond from
 /// colliding on their key.
 test "the ticker is monotonic across a stalled and a reversed clock" {
-  let ticker = Ticker::new(42)
+  let ticker = @syntax.Ticker::new(42)
   let stalled = []
   for _ in 0..<5 {
     stalled.push(ticker.next(1_700_000_000_000_000L))
@@ -127,9 +127,9 @@ test "the ticker is monotonic across a stalled and a reversed clock" {
 ///|
 test "the clock id distinguishes writers within one microsecond" {
   let now = 1_700_000_000_000_000L
-  assert_not_eq(Tid::from_time(now, 1), Tid::from_time(now, 2))
+  assert_not_eq(@syntax.Tid::from_time(now, 1), @syntax.Tid::from_time(now, 2))
   assert_eq(
-    Tid::from_time(now, 1).timestamp(),
-    Tid::from_time(now, 2).timestamp(),
+    @syntax.Tid::from_time(now, 1).timestamp(),
+    @syntax.Tid::from_time(now, 2).timestamp(),
   )
 }

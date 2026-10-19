@@ -33,7 +33,7 @@ pub async fn Client::draft_get_drafts(
 pub async fn Client::draft_get_drafts_all(
   self : Self,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@app_bsky.DraftDraftView] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None

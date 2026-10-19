@@ -11,6 +11,16 @@ pub(all) struct EmbedImages {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedImages with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedImages with Debug::{to_repr}
+
+///|
 pub fn EmbedImages::from_lex(
   value : @data.LexValue,
   path : String,
@@ -34,7 +44,7 @@ pub fn EmbedImages::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `EmbedImages`.
 pub fn EmbedImages::new(
   images~ : Array[EmbedImagesImage],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedImages {
   { images, extra, }
 }
@@ -52,6 +62,16 @@ pub(all) struct EmbedImagesImage {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedImagesImage with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedImagesImage with Debug::{to_repr}
 
 ///|
 pub fn EmbedImagesImage::from_lex(
@@ -88,7 +108,7 @@ pub fn EmbedImagesImage::new(
   image~ : @data.BlobRef,
   alt~ : String,
   aspect_ratio? : EmbedAspectRatio,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedImagesImage {
   { image, alt, aspect_ratio, extra, }
 }
@@ -101,6 +121,16 @@ pub(all) struct EmbedImagesView {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedImagesView with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedImagesView with Debug::{to_repr}
 
 ///|
 pub fn EmbedImagesView::from_lex(
@@ -126,7 +156,7 @@ pub fn EmbedImagesView::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `EmbedImagesView`.
 pub fn EmbedImagesView::new(
   images~ : Array[EmbedImagesViewImage],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedImagesView {
   { images, extra, }
 }
@@ -149,6 +179,16 @@ pub(all) struct EmbedImagesViewImage {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedImagesViewImage with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend EmbedImagesViewImage with Debug::{to_repr}
 
 ///|
 pub fn EmbedImagesViewImage::from_lex(
@@ -190,7 +230,7 @@ pub fn EmbedImagesViewImage::new(
   fullsize~ : @syntax.Uri,
   alt~ : String,
   aspect_ratio? : EmbedAspectRatio,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> EmbedImagesViewImage {
   { thumb, fullsize, alt, aspect_ratio, extra, }
 }

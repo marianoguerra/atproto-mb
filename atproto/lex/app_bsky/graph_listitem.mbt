@@ -18,6 +18,16 @@ pub(all) struct GraphListitem {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphListitem with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphListitem with Debug::{to_repr}
+
+///|
 pub fn GraphListitem::from_lex(
   value : @data.LexValue,
   path : String,
@@ -52,7 +62,7 @@ pub fn GraphListitem::new(
   subject~ : @syntax.Did,
   list~ : @syntax.AtUri,
   created_at~ : @syntax.Datetime,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphListitem {
   { subject, list, created_at, extra, }
 }

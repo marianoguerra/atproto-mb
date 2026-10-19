@@ -13,6 +13,16 @@ pub(all) struct GraphGetListBlocksParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetListBlocksParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetListBlocksParams with Debug::{to_repr}
+
+///|
 pub fn GraphGetListBlocksParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -37,7 +47,7 @@ pub fn GraphGetListBlocksParams::to_lex(self : Self) -> @data.LexValue {
 pub fn GraphGetListBlocksParams::new(
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetListBlocksParams {
   { limit, cursor, extra, }
 }
@@ -52,6 +62,16 @@ pub(all) struct GraphGetListBlocksOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetListBlocksOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend GraphGetListBlocksOutput with Debug::{to_repr}
 
 ///|
 pub fn GraphGetListBlocksOutput::from_lex(
@@ -80,7 +100,7 @@ pub fn GraphGetListBlocksOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn GraphGetListBlocksOutput::new(
   lists~ : Array[GraphListView],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> GraphGetListBlocksOutput {
   { lists, cursor, extra, }
 }

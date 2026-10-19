@@ -10,6 +10,16 @@ pub(all) enum ActorStatusStatus {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorStatusStatus with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorStatusStatus with Debug::{to_repr}
+
+///|
 pub fn ActorStatusStatus::to_string(self : Self) -> String {
   match self {
     AppBskyActorStatusLive => "app.bsky.actor.status#live"
@@ -42,6 +52,16 @@ pub(all) enum ActorStatusEmbedUnion {
   External(EmbedExternal)
   Unknown(type_~ : String, value~ : @data.LexValue)
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorStatusEmbedUnion with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorStatusEmbedUnion with Debug::{to_repr}
 
 ///|
 pub fn ActorStatusEmbedUnion::from_lex(
@@ -80,6 +100,16 @@ pub(all) struct ActorStatus {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorStatus with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ActorStatus with Debug::{to_repr}
 
 ///|
 pub fn ActorStatus::from_lex(
@@ -127,7 +157,7 @@ pub fn ActorStatus::new(
   created_at~ : @syntax.Datetime,
   embed? : ActorStatusEmbedUnion,
   duration_minutes? : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ActorStatus {
   { status, created_at, embed, duration_minutes, extra, }
 }

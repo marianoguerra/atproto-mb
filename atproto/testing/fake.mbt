@@ -17,14 +17,14 @@ pub struct FakeTransport {
   /// Every request that was sent, so a test can assert on what went OUT --
   /// which is usually the more interesting half.
   sent : Array[@xrpc.HttpRequest]
-  mut index : Int
+  mut index : Int32
   description : String
 }
 
 ///|
 pub fn FakeTransport::new(
   responses : Array[@xrpc.HttpResponse],
-  description? : String = "fake transport",
+  description~ : String = "fake transport",
 ) -> FakeTransport {
   { responses, sent: [], index: 0, description, }
 }
@@ -44,8 +44,8 @@ pub fn FakeTransport::empty() -> FakeTransport {
 ///|
 pub fn json_response(
   body : String,
-  status? : Int = 200,
-  headers? : Array[(String, String)] = [],
+  status~ : Int32 = 200,
+  headers~ : Array[(String, String)] = [],
 ) -> @xrpc.HttpResponse {
   let all : Array[(String, String)] = [("content-type", "application/json")]
   for header in headers {
@@ -59,9 +59,9 @@ pub fn json_response(
 /// contract requires of a real implementation and a fake that did not would let
 /// a bug through.
 pub fn response(
-  status : Int,
+  status : Int32,
   body : String,
-  headers? : Array[(String, String)] = [],
+  headers~ : Array[(String, String)] = [],
 ) -> @xrpc.HttpResponse {
   let map : Map[String, String] = Map([])
   for header in headers {
@@ -73,7 +73,7 @@ pub fn response(
 ///|
 /// The XRPC error envelope, which is the shape every failure has.
 pub fn error_response(
-  status : Int,
+  status : Int32,
   error : String,
   message? : String,
 ) -> @xrpc.HttpResponse {
@@ -85,21 +85,21 @@ pub fn error_response(
 }
 
 ///|
-pub fn rate_limited(retry_after_seconds : Int) -> @xrpc.HttpResponse {
+pub fn rate_limited(retry_after_seconds : Int32) -> @xrpc.HttpResponse {
   json_response("{\"error\":\"RateLimitExceeded\"}", status=429, headers=[
     ("retry-after", retry_after_seconds.to_string()),
   ])
 }
 
 ///|
-pub fn FakeTransport::sent_count(self : Self) -> Int {
+pub fn FakeTransport::sent_count(self : Self) -> Int32 {
   self.sent.length()
 }
 
 ///|
 /// Aborts out of range: a test asking for a request that was never sent has a
 /// bug, and an option would let it pass quietly.
-pub fn FakeTransport::request(self : Self, n : Int) -> @xrpc.HttpRequest {
+pub fn FakeTransport::request(self : Self, n : Int32) -> @xrpc.HttpRequest {
   if n < 0 || n >= self.sent.length() {
     abort(
       "FakeTransport: asked for request \{n}, but only \{self.sent.length()} were sent",
@@ -120,7 +120,7 @@ pub fn FakeTransport::last_request(self : Self) -> @xrpc.HttpRequest? {
 ///|
 /// The NSID of the nth request, from its path. What a test usually wants to
 /// assert first, and tedious to pick out of a URL by hand.
-pub fn FakeTransport::nsid_of(self : Self, n : Int) -> String {
+pub fn FakeTransport::nsid_of(self : Self, n : Int32) -> String {
   let url = self.request(n).url
   let without_query = match url.split_once("?") {
     Some((head, _)) => head.to_owned()
@@ -134,7 +134,7 @@ pub fn FakeTransport::nsid_of(self : Self, n : Int) -> String {
 
 ///|
 /// The query string of the nth request, or `""`.
-pub fn FakeTransport::query_of(self : Self, n : Int) -> String {
+pub fn FakeTransport::query_of(self : Self, n : Int32) -> String {
   match self.request(n).url.split_once("?") {
     Some((_, query)) => query.to_owned()
     None => ""
@@ -142,12 +142,16 @@ pub fn FakeTransport::query_of(self : Self, n : Int) -> String {
 }
 
 ///|
-pub fn FakeTransport::body_of(self : Self, n : Int) -> String {
+pub fn FakeTransport::body_of(self : Self, n : Int32) -> String {
   self.request(n).body_text()
 }
 
 ///|
-pub fn FakeTransport::header_of(self : Self, n : Int, name : String) -> String? {
+pub fn FakeTransport::header_of(
+  self : Self,
+  n : Int32,
+  name : String,
+) -> String? {
   self.request(n).headers.get(name)
 }
 
@@ -163,6 +167,9 @@ pub impl @xrpc.Transport for FakeTransport with fn send(self, request) {
   self.index = self.index + 1
   response
 }
+
+///|
+pub extend FakeTransport with @xrpc.Transport::{describe, send}
 
 ///|
 pub impl @xrpc.Transport for FakeTransport with fn describe(self) {

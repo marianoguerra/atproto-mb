@@ -16,6 +16,19 @@ pub(all) struct UnspeccedGetSuggestedStarterPacksSkeletonParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetSuggestedStarterPacksSkeletonParams with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetSuggestedStarterPacksSkeletonParams with Debug::{to_repr}
+
+///|
 pub fn UnspeccedGetSuggestedStarterPacksSkeletonParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -46,7 +59,7 @@ pub fn UnspeccedGetSuggestedStarterPacksSkeletonParams::to_lex(
 pub fn UnspeccedGetSuggestedStarterPacksSkeletonParams::new(
   viewer? : @syntax.Did,
   limit? : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestedStarterPacksSkeletonParams {
   { viewer, limit, extra, }
 }
@@ -61,6 +74,19 @@ pub(all) struct UnspeccedGetSuggestedStarterPacksSkeletonOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetSuggestedStarterPacksSkeletonOutput with Eq::{
+  not_equal,
+  equal,
+}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend UnspeccedGetSuggestedStarterPacksSkeletonOutput with Debug::{to_repr}
 
 ///|
 pub fn UnspeccedGetSuggestedStarterPacksSkeletonOutput::from_lex(
@@ -92,7 +118,7 @@ pub fn UnspeccedGetSuggestedStarterPacksSkeletonOutput::to_lex(
 /// Builds a `UnspeccedGetSuggestedStarterPacksSkeletonOutput`.
 pub fn UnspeccedGetSuggestedStarterPacksSkeletonOutput::new(
   starter_packs~ : Array[@syntax.AtUri],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> UnspeccedGetSuggestedStarterPacksSkeletonOutput {
   { starter_packs, extra, }
 }

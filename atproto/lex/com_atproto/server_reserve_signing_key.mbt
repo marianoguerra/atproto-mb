@@ -13,6 +13,16 @@ pub(all) struct ServerReserveSigningKeyInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerReserveSigningKeyInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerReserveSigningKeyInput with Debug::{to_repr}
+
+///|
 pub fn ServerReserveSigningKeyInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -36,7 +46,7 @@ pub fn ServerReserveSigningKeyInput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ServerReserveSigningKeyInput`.
 pub fn ServerReserveSigningKeyInput::new(
   did? : @syntax.Did,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerReserveSigningKeyInput {
   { did, extra, }
 }
@@ -52,6 +62,16 @@ pub(all) struct ServerReserveSigningKeyOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerReserveSigningKeyOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerReserveSigningKeyOutput with Debug::{to_repr}
 
 ///|
 pub fn ServerReserveSigningKeyOutput::from_lex(
@@ -75,7 +95,7 @@ pub fn ServerReserveSigningKeyOutput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `ServerReserveSigningKeyOutput`.
 pub fn ServerReserveSigningKeyOutput::new(
   signing_key~ : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerReserveSigningKeyOutput {
   { signing_key, extra, }
 }

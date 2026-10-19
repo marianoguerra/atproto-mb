@@ -13,6 +13,16 @@ pub(all) struct AdminStatusAttr {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminStatusAttr with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminStatusAttr with Debug::{to_repr}
+
+///|
 pub fn AdminStatusAttr::from_lex(
   value : @data.LexValue,
   path : String,
@@ -37,7 +47,7 @@ pub fn AdminStatusAttr::to_lex(self : Self) -> @data.LexValue {
 pub fn AdminStatusAttr::new(
   applied~ : Bool,
   ref_? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AdminStatusAttr {
   { applied, ref_, extra, }
 }
@@ -69,6 +79,16 @@ pub(all) struct AdminAccountView {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminAccountView with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminAccountView with Debug::{to_repr}
 
 ///|
 pub fn AdminAccountView::from_lex(
@@ -176,7 +196,7 @@ pub fn AdminAccountView::new(
   invite_note? : String,
   deactivated_at? : @syntax.Datetime,
   threat_signatures? : Array[AdminThreatSignature],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AdminAccountView {
   {
     did,
@@ -205,6 +225,16 @@ pub(all) struct AdminRepoRef {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminRepoRef with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminRepoRef with Debug::{to_repr}
+
+///|
 pub fn AdminRepoRef::from_lex(
   value : @data.LexValue,
   path : String,
@@ -228,7 +258,7 @@ pub fn AdminRepoRef::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `AdminRepoRef`.
 pub fn AdminRepoRef::new(
   did~ : @syntax.Did,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AdminRepoRef {
   { did, extra, }
 }
@@ -244,6 +274,16 @@ pub(all) struct AdminRepoBlobRef {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminRepoBlobRef with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminRepoBlobRef with Debug::{to_repr}
 
 ///|
 pub fn AdminRepoBlobRef::from_lex(
@@ -281,7 +321,7 @@ pub fn AdminRepoBlobRef::new(
   did~ : @syntax.Did,
   cid~ : @syntax.Cid,
   record_uri? : @syntax.AtUri,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AdminRepoBlobRef {
   { did, cid, record_uri, extra, }
 }
@@ -295,6 +335,16 @@ pub(all) struct AdminThreatSignature {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminThreatSignature with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminThreatSignature with Debug::{to_repr}
 
 ///|
 pub fn AdminThreatSignature::from_lex(
@@ -321,7 +371,7 @@ pub fn AdminThreatSignature::to_lex(self : Self) -> @data.LexValue {
 pub fn AdminThreatSignature::new(
   property~ : String,
   value~ : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AdminThreatSignature {
   { property, value, extra, }
 }

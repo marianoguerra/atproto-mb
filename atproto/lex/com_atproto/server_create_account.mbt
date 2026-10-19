@@ -31,6 +31,16 @@ pub(all) struct ServerCreateAccountInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerCreateAccountInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerCreateAccountInput with Debug::{to_repr}
+
+///|
 pub fn ServerCreateAccountInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -99,7 +109,7 @@ pub fn ServerCreateAccountInput::new(
   password? : String,
   recovery_key? : String,
   plc_op? : @data.LexValue,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerCreateAccountInput {
   {
     handle,
@@ -132,6 +142,16 @@ pub(all) struct ServerCreateAccountOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerCreateAccountOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ServerCreateAccountOutput with Debug::{to_repr}
 
 ///|
 pub fn ServerCreateAccountOutput::from_lex(
@@ -171,7 +191,7 @@ pub fn ServerCreateAccountOutput::new(
   handle~ : @syntax.Handle,
   did~ : @syntax.Did,
   did_doc? : @data.LexValue,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ServerCreateAccountOutput {
   { access_jwt, refresh_jwt, handle, did, did_doc, extra, }
 }

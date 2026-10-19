@@ -154,7 +154,7 @@ pub async fn Client::repo_list_records_all(
   collection~ : @syntax.Nsid,
   limit? : Int64,
   reverse? : Bool,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@com_atproto.RepoListRecordsRecord] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None
@@ -271,7 +271,7 @@ pub async fn Client::repo_list_missing_blobs(
 pub async fn Client::repo_list_missing_blobs_all(
   self : Self,
   limit? : Int64,
-  max_pages? : Int = 100,
+  max_pages~ : Int32 = 100,
 ) -> Array[@com_atproto.RepoListMissingBlobsRecordBlob] raise @xrpc.XrpcError {
   let collected = []
   let mut cursor : String? = None

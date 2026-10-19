@@ -11,6 +11,16 @@ pub(all) enum AdminGetInviteCodesParamsSort {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminGetInviteCodesParamsSort with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminGetInviteCodesParamsSort with Debug::{to_repr}
+
+///|
 pub fn AdminGetInviteCodesParamsSort::to_string(self : Self) -> String {
   match self {
     Recent => "recent"
@@ -49,6 +59,16 @@ pub(all) struct AdminGetInviteCodesParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminGetInviteCodesParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminGetInviteCodesParams with Debug::{to_repr}
+
+///|
 pub fn AdminGetInviteCodesParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -81,7 +101,7 @@ pub fn AdminGetInviteCodesParams::new(
   sort? : AdminGetInviteCodesParamsSort,
   limit? : Int64,
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AdminGetInviteCodesParams {
   { sort, limit, cursor, extra, }
 }
@@ -96,6 +116,16 @@ pub(all) struct AdminGetInviteCodesOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminGetInviteCodesOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminGetInviteCodesOutput with Debug::{to_repr}
 
 ///|
 pub fn AdminGetInviteCodesOutput::from_lex(
@@ -124,7 +154,7 @@ pub fn AdminGetInviteCodesOutput::to_lex(self : Self) -> @data.LexValue {
 pub fn AdminGetInviteCodesOutput::new(
   codes~ : Array[ServerInviteCode],
   cursor? : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AdminGetInviteCodesOutput {
   { codes, cursor, extra, }
 }

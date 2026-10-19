@@ -15,6 +15,16 @@ pub(all) struct ContactSendNotificationInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactSendNotificationInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactSendNotificationInput with Debug::{to_repr}
+
+///|
 pub fn ContactSendNotificationInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -43,7 +53,7 @@ pub fn ContactSendNotificationInput::to_lex(self : Self) -> @data.LexValue {
 pub fn ContactSendNotificationInput::new(
   from~ : @syntax.Did,
   to~ : @syntax.Did,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ContactSendNotificationInput {
   { from, to, extra, }
 }
@@ -56,6 +66,16 @@ pub(all) struct ContactSendNotificationOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactSendNotificationOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend ContactSendNotificationOutput with Debug::{to_repr}
 
 ///|
 pub fn ContactSendNotificationOutput::from_lex(
@@ -76,7 +96,7 @@ pub fn ContactSendNotificationOutput::to_lex(self : Self) -> @data.LexValue {
 ///|
 /// Builds a `ContactSendNotificationOutput`.
 pub fn ContactSendNotificationOutput::new(
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> ContactSendNotificationOutput {
   { extra, }
 }

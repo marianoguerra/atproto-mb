@@ -14,6 +14,16 @@ pub(all) enum RichtextFacetFeaturesUnion {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RichtextFacetFeaturesUnion with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RichtextFacetFeaturesUnion with Debug::{to_repr}
+
+///|
 pub fn RichtextFacetFeaturesUnion::from_lex(
   value : @data.LexValue,
   path : String,
@@ -51,6 +61,16 @@ pub(all) struct RichtextFacet {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RichtextFacet with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RichtextFacet with Debug::{to_repr}
+
+///|
 pub fn RichtextFacet::from_lex(
   value : @data.LexValue,
   path : String,
@@ -82,7 +102,7 @@ pub fn RichtextFacet::to_lex(self : Self) -> @data.LexValue {
 pub fn RichtextFacet::new(
   index~ : RichtextFacetByteSlice,
   features~ : Array[RichtextFacetFeaturesUnion],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RichtextFacet {
   { index, features, extra, }
 }
@@ -97,6 +117,16 @@ pub(all) struct RichtextFacetMention {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RichtextFacetMention with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RichtextFacetMention with Debug::{to_repr}
 
 ///|
 pub fn RichtextFacetMention::from_lex(
@@ -122,7 +152,7 @@ pub fn RichtextFacetMention::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `RichtextFacetMention`.
 pub fn RichtextFacetMention::new(
   did~ : @syntax.Did,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RichtextFacetMention {
   { did, extra, }
 }
@@ -137,6 +167,16 @@ pub(all) struct RichtextFacetLink {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RichtextFacetLink with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RichtextFacetLink with Debug::{to_repr}
 
 ///|
 pub fn RichtextFacetLink::from_lex(
@@ -162,7 +202,7 @@ pub fn RichtextFacetLink::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `RichtextFacetLink`.
 pub fn RichtextFacetLink::new(
   uri~ : @syntax.Uri,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RichtextFacetLink {
   { uri, extra, }
 }
@@ -177,6 +217,16 @@ pub(all) struct RichtextFacetTag {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RichtextFacetTag with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RichtextFacetTag with Debug::{to_repr}
 
 ///|
 pub fn RichtextFacetTag::from_lex(
@@ -200,7 +250,7 @@ pub fn RichtextFacetTag::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `RichtextFacetTag`.
 pub fn RichtextFacetTag::new(
   tag~ : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RichtextFacetTag {
   { tag, extra, }
 }
@@ -221,6 +271,16 @@ pub(all) struct RichtextFacetByteSlice {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RichtextFacetByteSlice with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend RichtextFacetByteSlice with Debug::{to_repr}
 
 ///|
 pub fn RichtextFacetByteSlice::from_lex(
@@ -247,7 +307,7 @@ pub fn RichtextFacetByteSlice::to_lex(self : Self) -> @data.LexValue {
 pub fn RichtextFacetByteSlice::new(
   byte_start~ : Int64,
   byte_end~ : Int64,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> RichtextFacetByteSlice {
   { byte_start, byte_end, extra, }
 }

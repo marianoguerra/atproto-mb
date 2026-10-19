@@ -18,6 +18,16 @@ pub(all) enum AccountStatus {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AccountStatus with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AccountStatus with Debug::{to_repr}
+
+///|
 pub fn AccountStatus::of_string(text : String) -> AccountStatus {
   match text {
     "takendown" => Takendown
@@ -60,6 +70,16 @@ pub(all) struct Session {
   /// when the DID document is absent or does not name a PDS.
   service : String
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Session with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend Session with Debug::{to_repr}
 
 ///|
 /// Where this session's requests belong: the PDS from the DID document, or the

@@ -12,6 +12,16 @@ pub(all) struct AdminGetAccountInfosParams {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminGetAccountInfosParams with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminGetAccountInfosParams with Debug::{to_repr}
+
+///|
 pub fn AdminGetAccountInfosParams::from_lex(
   value : @data.LexValue,
   path : String,
@@ -39,7 +49,7 @@ pub fn AdminGetAccountInfosParams::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `AdminGetAccountInfosParams`.
 pub fn AdminGetAccountInfosParams::new(
   dids~ : Array[@syntax.Did],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AdminGetAccountInfosParams {
   { dids, extra, }
 }
@@ -53,6 +63,16 @@ pub(all) struct AdminGetAccountInfosOutput {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminGetAccountInfosOutput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminGetAccountInfosOutput with Debug::{to_repr}
 
 ///|
 pub fn AdminGetAccountInfosOutput::from_lex(
@@ -78,7 +98,7 @@ pub fn AdminGetAccountInfosOutput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `AdminGetAccountInfosOutput`.
 pub fn AdminGetAccountInfosOutput::new(
   infos~ : Array[AdminAccountView],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AdminGetAccountInfosOutput {
   { infos, extra, }
 }

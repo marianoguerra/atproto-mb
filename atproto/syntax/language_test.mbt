@@ -78,11 +78,11 @@ let language_parse_invalid : String =
 ///|
 test "the interop corpus: well-formed and valid" {
   check_corpus(language_valid, language_syntax_invalid, s => {
-    Language::parse(s) |> ignore
+    @syntax.Language::parse(s) |> ignore
   })
   // Everything valid is also well-formed, by definition.
   for tag in read_lines(language_valid) {
-    assert_true(Language::is_well_formed(tag), msg=tag)
+    assert_true(@syntax.Language::is_well_formed(tag), msg=tag)
   }
 }
 
@@ -93,10 +93,13 @@ test "the interop corpus: well-formed and valid" {
 test "the interop corpus: well-formed but not valid" {
   for tag in read_lines(language_parse_invalid) {
     assert_true(
-      Language::is_well_formed(tag),
+      @syntax.Language::is_well_formed(tag),
       msg="should be well-formed: \{tag}",
     )
-    assert_false(Language::is_valid(tag), msg="should not be valid: \{tag}")
+    assert_false(
+      @syntax.Language::is_valid(tag),
+      msg="should not be valid: \{tag}",
+    )
   }
 }
 
@@ -106,7 +109,7 @@ test "the interop corpus: well-formed but not valid" {
 test "the strict rules, one at a time" {
   fn reason_for(tag : String) -> String {
     try {
-      Language::parse(tag) |> ignore
+      @syntax.Language::parse(tag) |> ignore
       "no error"
     } catch {
       e => e.reason()
@@ -130,8 +133,8 @@ test "the strict rules, one at a time" {
     "language has a repeated extension singleton subtag",
   )
   // Distinct variants and distinct singletons are fine; it is only repeats.
-  assert_true(Language::is_valid("sl-rozaj-biske"))
-  assert_true(Language::is_valid("en-u-co-phonebk-t-en-US"))
+  assert_true(@syntax.Language::is_valid("sl-rozaj-biske"))
+  assert_true(@syntax.Language::is_valid("en-u-co-phonebk-t-en-US"))
 }
 
 ///|
@@ -140,11 +143,11 @@ test "the strict rules, one at a time" {
 /// its second region-shaped subtag.
 test "grandfathered tags bypass the grammar" {
   for tag in ["i-default", "i-navajo", "zh-hakka", "sgn-BE-NL", "en-GB-oed"] {
-    assert_true(Language::is_valid(tag), msg=tag)
+    assert_true(@syntax.Language::is_valid(tag), msg=tag)
   }
   // Matched case-insensitively, as RFC 5646 requires.
-  assert_true(Language::is_valid("I-DEFAULT"))
-  assert_true(Language::is_valid("Sgn-Be-Nl"))
+  assert_true(@syntax.Language::is_valid("I-DEFAULT"))
+  assert_true(@syntax.Language::is_valid("Sgn-Be-Nl"))
 }
 
 ///|
@@ -152,25 +155,28 @@ test "grandfathered tags bypass the grammar" {
 /// apply to it -- and `X-fr-CH` in the valid corpus is there to say the `x` is
 /// case-insensitive too.
 test "private-use tags name no language" {
-  assert_true(Language::is_valid("X-fr-CH"))
-  assert_true(Language::is_valid("x-whatever"))
-  assert_true(Language::is_valid("de-X-foo"))
-  assert_true(Language::parse("X-fr-CH").primary() is None)
-  assert_eq(Language::parse("de-X-foo").primary(), Some("de"))
+  assert_true(@syntax.Language::is_valid("X-fr-CH"))
+  assert_true(@syntax.Language::is_valid("x-whatever"))
+  assert_true(@syntax.Language::is_valid("de-X-foo"))
+  assert_true(@syntax.Language::parse("X-fr-CH").primary() is None)
+  assert_eq(@syntax.Language::parse("de-X-foo").primary(), Some("de"))
   // An `x` with nothing after it is not a private-use section.
-  assert_false(Language::is_well_formed("x"))
-  assert_false(Language::is_well_formed("de-x"))
+  assert_false(@syntax.Language::is_well_formed("x"))
+  assert_false(@syntax.Language::is_well_formed("de-x"))
 }
 
 ///|
 test "the subtags are recognised for what they are" {
   assert_eq(
-    Language::parse("en-GB-boont-r-extended-sequence-x-private").primary(),
+    @syntax.Language::parse("en-GB-boont-r-extended-sequence-x-private").primary(),
     Some("en"),
   )
-  assert_eq(Language::parse("hy-Latn-IT-arevela").primary(), Some("hy"))
-  assert_eq(Language::parse("es-419").primary(), Some("es"))
-  assert_eq(Language::parse("qaa-Qaaa-QM-x-southern").primary(), Some("qaa"))
+  assert_eq(@syntax.Language::parse("hy-Latn-IT-arevela").primary(), Some("hy"))
+  assert_eq(@syntax.Language::parse("es-419").primary(), Some("es"))
+  assert_eq(
+    @syntax.Language::parse("qaa-Qaaa-QM-x-southern").primary(),
+    Some("qaa"),
+  )
 }
 
 ///|
@@ -178,8 +184,8 @@ test "the subtags are recognised for what they are" {
 /// because a record carries the bytes it was written with.
 test "the original spelling survives" {
   for tag in read_lines(language_valid) {
-    assert_eq(Language::parse(tag).to_string(), tag, msg=tag)
+    assert_eq(@syntax.Language::parse(tag).to_string(), tag, msg=tag)
   }
-  assert_eq(Language::parse("X-fr-CH").to_string(), "X-fr-CH")
-  assert_eq(Language::parse("zh-Hant").to_string(), "zh-Hant")
+  assert_eq(@syntax.Language::parse("X-fr-CH").to_string(), "X-fr-CH")
+  assert_eq(@syntax.Language::parse("zh-Hant").to_string(), "zh-Hant")
 }

@@ -19,6 +19,16 @@ pub(all) struct LabelerLabelerView {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelerLabelerView with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelerLabelerView with Debug::{to_repr}
+
+///|
 pub fn LabelerLabelerView::from_lex(
   value : @data.LexValue,
   path : String,
@@ -80,7 +90,7 @@ pub fn LabelerLabelerView::new(
   like_count? : Int64,
   viewer? : LabelerLabelerViewerState,
   labels? : Array[@com_atproto.LabelLabel],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> LabelerLabelerView {
   { uri, cid, creator, indexed_at, like_count, viewer, labels, extra, }
 }
@@ -116,6 +126,16 @@ pub(all) struct LabelerLabelerViewDetailed {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelerLabelerViewDetailed with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelerLabelerViewDetailed with Debug::{to_repr}
 
 ///|
 pub fn LabelerLabelerViewDetailed::from_lex(
@@ -228,7 +248,7 @@ pub fn LabelerLabelerViewDetailed::new(
   reason_types? : Array[@com_atproto.ModerationReasonType],
   subject_types? : Array[@com_atproto.ModerationSubjectType],
   subject_collections? : Array[@syntax.Nsid],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> LabelerLabelerViewDetailed {
   {
     uri,
@@ -256,6 +276,16 @@ pub(all) struct LabelerLabelerViewerState {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelerLabelerViewerState with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelerLabelerViewerState with Debug::{to_repr}
+
+///|
 pub fn LabelerLabelerViewerState::from_lex(
   value : @data.LexValue,
   path : String,
@@ -281,7 +311,7 @@ pub fn LabelerLabelerViewerState::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `LabelerLabelerViewerState`.
 pub fn LabelerLabelerViewerState::new(
   like? : @syntax.AtUri,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> LabelerLabelerViewerState {
   { like, extra, }
 }
@@ -301,6 +331,16 @@ pub(all) struct LabelerLabelerPolicies {
   /// Fields this version does not model, kept so the value round-trips.
   extra : Map[String, @data.LexValue]
 } derive(Eq, Debug)
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelerLabelerPolicies with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend LabelerLabelerPolicies with Debug::{to_repr}
 
 ///|
 pub fn LabelerLabelerPolicies::from_lex(
@@ -340,7 +380,7 @@ pub fn LabelerLabelerPolicies::to_lex(self : Self) -> @data.LexValue {
 pub fn LabelerLabelerPolicies::new(
   label_values~ : Array[@com_atproto.LabelLabelValue],
   label_value_definitions? : Array[@com_atproto.LabelLabelValueDefinition],
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> LabelerLabelerPolicies {
   { label_values, label_value_definitions, extra, }
 }

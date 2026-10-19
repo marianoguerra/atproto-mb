@@ -13,6 +13,16 @@ pub(all) struct IdentityUpdateHandleInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend IdentityUpdateHandleInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend IdentityUpdateHandleInput with Debug::{to_repr}
+
+///|
 pub fn IdentityUpdateHandleInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -36,7 +46,7 @@ pub fn IdentityUpdateHandleInput::to_lex(self : Self) -> @data.LexValue {
 /// Builds a `IdentityUpdateHandleInput`.
 pub fn IdentityUpdateHandleInput::new(
   handle~ : @syntax.Handle,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> IdentityUpdateHandleInput {
   { handle, extra, }
 }

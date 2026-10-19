@@ -13,6 +13,16 @@ pub(all) struct AdminUpdateAccountPasswordInput {
 } derive(Eq, Debug)
 
 ///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminUpdateAccountPasswordInput with Eq::{not_equal, equal}
+
+///|
+#deprecated(skip_current_package=true)
+#doc(hidden)
+pub extend AdminUpdateAccountPasswordInput with Debug::{to_repr}
+
+///|
 pub fn AdminUpdateAccountPasswordInput::from_lex(
   value : @data.LexValue,
   path : String,
@@ -39,7 +49,7 @@ pub fn AdminUpdateAccountPasswordInput::to_lex(self : Self) -> @data.LexValue {
 pub fn AdminUpdateAccountPasswordInput::new(
   did~ : @syntax.Did,
   password~ : String,
-  extra? : Map[String, @data.LexValue] = Map([]),
+  extra~ : Map[String, @data.LexValue] = Map([]),
 ) -> AdminUpdateAccountPasswordInput {
   { did, password, extra, }
 }
